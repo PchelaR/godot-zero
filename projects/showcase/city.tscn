@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://city.gd" id="1"]
 [ext_resource type="PackedScene" path="res://vehicle.tscn" id="2"]
@@ -10,6 +10,7 @@
 [ext_resource type="Script" path="res://traffic_lights.gd" id="8"]
 [ext_resource type="Script" path="res://skid_marks.gd" id="9"]
 [ext_resource type="PackedScene" path="res://hud.tscn" id="10"]
+[ext_resource type="Script" path="res://metro.gd" id="11"]
 
 [node name="City" type="Node2D"]
 script = ExtResource("1")
@@ -32,7 +33,10 @@ script = ExtResource("8")
 
 [node name="Roofs" type="Node2D" parent="."]
 
-[node name="Overhead" type="Node2D" parent="."]
+[node name="Underground" type="Node2D" parent="."]
+
+[node name="Metro" type="Node2D" parent="Underground"]
+script = ExtResource("11")
 
 [node name="Camera" type="Camera2D" parent="."]
 limit_left = 0

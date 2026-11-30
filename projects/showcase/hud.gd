@@ -13,6 +13,7 @@ var district_fade: Tween
 @onready var hint: Label = $Bar/Hint
 @onready var stars: Control = $Bar/Stars
 @onready var health_fill: ColorRect = $Bar/Health/Fill
+@onready var ammo: Label = $Bar/Ammo
 @onready var message: Label = $Message
 @onready var district: Label = $District
 
@@ -46,6 +47,10 @@ func show_money(amount: int) -> void:
 
 func show_health(health: float) -> void:
 	health_fill.scale.x = clampf(health / 100.0, 0.0, 1.0)
+
+
+func show_ammo(rounds: int, capacity: int) -> void:
+	ammo.text = "%02d / %02d" % [rounds, capacity]
 
 
 func show_stars(count: int, flashing: bool) -> void:

@@ -24,7 +24,7 @@ func _physics_process(delta: float) -> void:
 	if car != null:
 		wanted_position += car.linear_velocity * 0.35
 		wanted_zoom = lerpf(drive_zoom, fast_zoom, minf(car.speed() / fast_speed, 1.0))
-	elif not Engine.get_meta("touch", false):
+	elif not Engine.get_meta("touch", false) and not (target is Player and target.underground):
 		wanted_position += ((get_global_mouse_position() - target.global_position) * peek).limit_length(peek_limit)
 	global_position = global_position.lerp(wanted_position, 1.0 - exp(-smoothing * delta))
 	zoom = zoom.lerp(Vector2.ONE * wanted_zoom, 1.0 - exp(-zoom_smoothing * delta))

@@ -14,10 +14,12 @@ const FLOOR: Color = Palette.WINDOW
 const FURNITURE: Color = Palette.MUTED
 const DOOR: Color = Palette.ACCENT
 const WALL: float = 8.0
+const METRO_WALL_LAYER: int = 32
+const METRO_CITIZEN_LAYER: int = 64
 const DOORWAY: float = 32.0
 const DASH: float = 28.0
 const ALLEY: float = 36.0
-const BRIDGES: Array[Vector4i] = [Vector4i(3, 0, 3, 1), Vector4i(1, 4, 2, 4), Vector4i(5, 4, 6, 4)]
+const NORTH_STATION_BLOCK: int = 2
 
 var roads: RoadMap
 var ground: Node2D
@@ -26,11 +28,14 @@ var lights: TrafficLights
 var random: RandomNumberGenerator
 var parking: Array[Transform2D] = []
 var garage: Rect2 = Rect2()
-var overhead: Node2D
-var covers: Array[Rect2] = []
+var underground: Node2D
+var rail_crossing: Vector2
 var roof_layer: Node2D
 var roofs: Array[Polygon2D] = []
 var rooms: Array[Rect2] = []
+var room_entries: Array[Vector2] = []
+var room_doors: Array[Vector2] = []
+var room_door_walls: Array[Rect2] = []
 var current_lot: Rect2 = Rect2()
 
 
@@ -45,14 +50,18 @@ func _init(
 
 
 func build() -> void:
+	rail_crossing = Vector2(
+		roads.line_x[4] + RoadMap.COLUMN_ROADS[4] / 2.0 + RoadMap.CELL_WIDTHS[4] * 0.5,
+		roads.line_y[2] + RoadMap.ROW_ROADS[2] / 2.0 + RoadMap.CELL_HEIGHTS[2] * 0.5
+	)
 	rect(Rect2(Vector2.ZERO, roads.size), FIELD, ground)
 	build_roads()
 	for index: int in RoadMap.BLOCKS.size():
 		build_block(index)
 	build_outskirts()
 	build_border()
-	if overhead != null:
-		build_overhead()
+	if underground != null:
+		_build_railway_tunnels()
 
 
 func build_roads() -> void:
@@ -104,14 +113,7 @@ func build_block(index: int) -> void:
 	var lot: Rect2 = area.grow(-RoadMap.SIDEWALK)
 	match roads.block_kind(index):
 		"P":
-			rect(lot, PARK, ground)
-			var center: Vector2 = lot.get_center()
-			strip(center, Vector2.RIGHT, lot.size.x, 22.0, ROAD, ground)
-			strip(center, Vector2.DOWN, lot.size.y, 22.0, ROAD, ground)
-			for count: int in 12:
-				var spot: Vector2 = random_point(lot.grow(-30.0))
-				if absf(spot.x - center.x) > 40.0 and absf(spot.y - center.y) > 40.0:
-					tree(spot)
+			_build_park(lot, index == NORTH_STATION_BLOCK and underground != null and roof_layer != null)
 		"S":
 			rect(lot, ROAD, ground)
 			var center: Vector2 = lot.get_center()
@@ -147,6 +149,24 @@ func build_block(index: int) -> void:
 		_:
 			current_lot = lot
 			fill_buildings(lot)
+
+
+func _build_park(lot: Rect2, has_station: bool) -> void:
+	rect(lot, PARK, ground)
+	var center: Vector2 = lot.get_center()
+	strip(center, Vector2.RIGHT, lot.size.x, 22.0, ROAD, ground)
+	strip(center, Vector2.DOWN, lot.size.y, 22.0, ROAD, ground)
+	var station: Rect2 = Rect2()
+	if has_station:
+		station = Rect2(rail_crossing.x - 116.0, lot.position.y, 112.0, 104.0)
+	for count: int in 12:
+		var spot: Vector2 = random_point(lot.grow(-30.0))
+		if absf(spot.x - center.x) > 40.0 and absf(spot.y - center.y) > 40.0:
+			if not has_station or not station.grow(32.0).has_point(spot):
+				tree(spot)
+	if has_station:
+		current_lot = station
+		interior(station)
 
 
 func fill_buildings(lot: Rect2) -> void:
@@ -191,36 +211,20 @@ func building(area: Rect2) -> void:
 	body.get_child(1).scale = (area.size - Vector2(3.0, 3.0)) / area.size
 
 
-func build_overhead() -> void:
-	var rail_y: float = roads.line_y[2] + RoadMap.ROW_ROADS[2] / 2.0 + RoadMap.CELL_HEIGHTS[2] * 0.5
-	var rail_x: float = roads.line_x[4] + RoadMap.COLUMN_ROADS[4] / 2.0 + RoadMap.CELL_WIDTHS[4] * 0.5
-	railway(Vector2(roads.size.x / 2.0, rail_y), Vector2.RIGHT, roads.size.x)
-	railway(Vector2(rail_x, roads.size.y / 2.0), Vector2.DOWN, roads.size.y)
-	for bridge: Vector4i in BRIDGES:
-		var a: Vector2 = roads.node_position(Vector2i(bridge.x, bridge.y))
-		var b: Vector2 = roads.node_position(Vector2i(bridge.z, bridge.w))
-		var along: Vector2 = (b - a).normalized()
-		var across: Vector2 = along.orthogonal()
-		var width: float = roads.road_width(Vector2i(bridge.x, bridge.y), Vector2i(along)) + RoadMap.SIDEWALK * 2.0
-		var middle: Vector2 = (a + b) / 2.0
-		strip(middle, across, width, 34.0, PAVEMENT, overhead)
-		for side: float in [-17.0, 17.0]:
-			strip(middle + along * side, across, width, 3.0, LINE, overhead)
-		var half: Vector2 = (across * width + along * 34.0).abs() / 2.0
-		covers.append(Rect2(middle - half, half * 2.0))
+func _build_railway_tunnels() -> void:
+	rect(Rect2(Vector2.ZERO, roads.size), Palette.WINDOW, underground)
+	railway(Vector2(roads.size.x / 2.0, rail_crossing.y), Vector2.RIGHT, roads.size.x)
+	railway(Vector2(rail_crossing.x, roads.size.y / 2.0), Vector2.DOWN, roads.size.y)
 
 
 func railway(middle: Vector2, along: Vector2, length: float) -> void:
 	var across: Vector2 = along.orthogonal()
-	strip(middle, along, length, 48.0, BUILDING, overhead)
 	for side: float in [-14.0, 14.0]:
-		strip(middle + across * side, along, length, 3.0, LINE, overhead)
+		strip(middle + across * side, along, length, 3.0, LINE, underground)
 	var distance: float = -length / 2.0
 	while distance < length / 2.0:
-		strip(middle + along * distance, across, 40.0, 4.0, LINE, overhead)
+		strip(middle + along * distance, across, 40.0, 4.0, LINE, underground)
 		distance += 26.0
-	var half: Vector2 = (along * length + across * 48.0).abs() / 2.0
-	covers.append(Rect2(middle - half, half * 2.0))
 
 
 func interior(area: Rect2) -> void:
@@ -240,30 +244,41 @@ func interior(area: Rect2) -> void:
 	var door: int = maxi(touching.find(true), 0)
 	rect(area, FLOOR, ground)
 	for index: int in 4:
-		var wall: Rect2 = walls[index]
 		if index != door:
-			solid(wall, BUILDING)
-		elif index < 2:
-			var piece: float = (wall.size.x - DOORWAY) / 2.0
-			solid(Rect2(wall.position, Vector2(piece, WALL)), BUILDING)
-			solid(Rect2(wall.end.x - piece, wall.position.y, piece, WALL), BUILDING)
-		else:
-			var piece: float = (wall.size.y - DOORWAY) / 2.0
-			solid(Rect2(wall.position, Vector2(WALL, piece)), BUILDING)
-			solid(Rect2(wall.position.x, wall.end.y - piece, WALL, piece), BUILDING)
+			solid(walls[index], BUILDING)
 	var doorstop: StaticBody2D = solid(walls[door], BUILDING)
 	doorstop.collision_layer = 16
 	doorstop.get_child(1).visible = false
 	var outside: Vector2 = sides[door]
-	var mark: Vector2 = walls[door].get_center() + outside * (WALL / 2.0 + 3.0)
-	strip(mark, outside.orthogonal(), DOORWAY + 6.0, 5.0, DOOR, ground)
-	furnish(area.grow(-WALL - 8.0), outside)
 	rect(area, BUILDING, roof_layer)
 	roofs.append(roof_layer.get_child(-1) as Polygon2D)
 	rooms.append(area)
+	room_entries.append(walls[door].get_center() - outside * 22.0)
+	room_doors.append(outside)
+	room_door_walls.append(walls[door])
 
 
-func furnish(room: Rect2, outside: Vector2) -> void:
+func finish_rooms(station_entrances: Dictionary[int, Vector2]) -> void:
+	for index: int in rooms.size():
+		var outside: Vector2 = room_doors[index]
+		var entrance: Vector2 = station_entrances.get(index, room_entries[index])
+		var wall: Rect2 = room_door_walls[index]
+		var along: Vector2 = outside.orthogonal().abs()
+		var center: Vector2 = entrance + outside * 22.0
+		var before: float = (center - wall.position).dot(along) - DOORWAY * 0.5
+		var after: float = (wall.end - center).dot(along) - DOORWAY * 0.5
+		var before_size: Vector2 = along * before + outside.abs() * WALL
+		var after_size: Vector2 = along * after + outside.abs() * WALL
+		solid(Rect2(wall.position, before_size), BUILDING)
+		solid(Rect2(wall.end - after_size, after_size), BUILDING)
+		var mark: Vector2 = center + outside * (WALL / 2.0 + 3.0)
+		var is_station: bool = station_entrances.has(index)
+		strip(mark, along, DOORWAY if is_station else DOORWAY + 6.0, 5.0, DOOR, ground)
+		if not is_station:
+			_furnish(rooms[index].grow(-WALL - 8.0), outside)
+
+
+func _furnish(room: Rect2, outside: Vector2) -> void:
 	var center: Vector2 = room.get_center()
 	solid(Rect2(center - Vector2(22.0, 14.0), Vector2(44.0, 28.0)), FURNITURE)
 	for offset: Vector2 in [Vector2(-32.0, 0.0), Vector2(32.0, 0.0), Vector2(0.0, -24.0), Vector2(0.0, 24.0)]:
@@ -341,16 +356,17 @@ func strip(middle: Vector2, along: Vector2, length: float, width: float, color: 
 	return shape
 
 
-func solid(area: Rect2, color: Color) -> StaticBody2D:
+func solid(area: Rect2, color: Color, parent: Node2D = null, layer: int = 1) -> StaticBody2D:
 	var body: StaticBody2D = StaticBody2D.new()
 	body.position = area.get_center()
+	body.collision_layer = layer
 	var shape: CollisionShape2D = CollisionShape2D.new()
 	var box: RectangleShape2D = RectangleShape2D.new()
 	box.size = area.size
 	shape.shape = box
 	body.add_child(shape)
 	rect(Rect2(-area.size / 2.0, area.size), color, body)
-	world.add_child(body)
+	(world if parent == null else parent).add_child(body)
 	return body
 
 

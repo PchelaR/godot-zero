@@ -2,6 +2,7 @@ extends Node2D
 
 const HEAT_STARS: Array[float] = [40.0, 140.0, 300.0, 520.0, 800.0]
 const RESPRAY_PRICE: int = 250
+const DEATH_MESSAGE: String = "Потрачено"
 const DISTRICTS: Array[String] = [
 	"Квартал Узлов",
 	"Сигнальная слобода",
@@ -47,7 +48,6 @@ var manage_timer: float = 0.0
 var frozen: float = 0.0
 var theme_timer: float = 0.0
 var garage: Rect2 = Rect2()
-var covers: Array[Rect2] = []
 var car_map: RID
 var roofs: Array[Polygon2D] = []
 var rooms: Array[Rect2] = []
@@ -58,7 +58,8 @@ var district: int = -2
 @onready var skid_marks: Node2D = $SkidMarks
 @onready var lights: TrafficLights = $Lights
 @onready var world: Node2D = $World
-@onready var overhead: Node2D = $Overhead
+@onready var underground: Node2D = $Underground
+@onready var metro: Metro = $Underground/Metro
 @onready var roof_layer: Node2D = $Roofs
 @onready var player: Player = $World/Player
 @onready var camera: CityCamera = $Camera
@@ -68,13 +69,15 @@ var district: int = -2
 func _ready() -> void:
 	random.seed = city_seed
 	var builder: CityBuilder = CityBuilder.new(roads, ground, world, lights, random)
-	builder.overhead = overhead
+	builder.underground = underground
 	builder.roof_layer = roof_layer
 	builder.build()
 	garage = builder.garage
-	covers = builder.covers
 	roofs = builder.roofs
 	rooms = builder.rooms
+	underground.move_child(metro, -1)
+	metro.setup(builder, player, world)
+	underground.hide()
 	_bake_navigation()
 	for spot: Transform2D in builder.parking:
 		if random.randf() < 0.6:
@@ -86,6 +89,7 @@ func _ready() -> void:
 	lights.refresh()
 	player.fired.connect(_on_player_fired)
 	player.hurt.connect(_on_player_hurt)
+	player.ammo_changed.connect(hud.show_ammo)
 	camera.limit_right = int(roads.size.x)
 	camera.limit_bottom = int(roads.size.y)
 	respawn()
@@ -94,13 +98,15 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	var under: bool = false
-	for cover: Rect2 in covers:
-		if cover.has_point(controlled().global_position):
-			under = true
-	overhead.modulate.a = lerpf(overhead.modulate.a, 0.35 if under else 1.0, 1.0 - exp(-8.0 * delta))
+	var below_street: bool = player.underground
+	underground.visible = below_street
+	ground.visible = not below_street
+	world.visible = not below_street
+	skid_marks.visible = not below_street
+	lights.visible = not below_street
+	roof_layer.visible = not below_street
 	for index: int in roofs.size():
-		var inside: bool = driving == null and rooms[index].has_point(player.global_position)
+		var inside: bool = driving == null and not below_street and rooms[index].has_point(player.global_position)
 		roofs[index].modulate.a = lerpf(roofs[index].modulate.a, 0.0 if inside else 1.0, 1.0 - exp(-10.0 * delta))
 	theme_timer -= delta
 	if theme_timer <= 0.0:
@@ -128,7 +134,8 @@ func _physics_process(delta: float) -> void:
 		if frozen <= 0.0:
 			respawn()
 		return
-	var nearby: Vehicle = player.nearest_vehicle() if driving == null else null
+	var metro_hint: String = metro.hint() if driving == null else ""
+	var nearby: Vehicle = player.nearest_vehicle() if driving == null and not player.underground else null
 	if Input.is_action_just_pressed("interact"):
 		if driving != null:
 			_leave_vehicle()
@@ -143,10 +150,12 @@ func _physics_process(delta: float) -> void:
 		hud.show_hint("WASD — РУЛЬ · ПРОБЕЛ — РУЧНИК · E — ВЫЙТИ")
 		if garage.has_point(driving.global_position) and heat > 0.0:
 			_respray()
+	elif not metro_hint.is_empty():
+		hud.show_hint(metro_hint)
 	elif nearby != null:
 		hud.show_hint("E — УГНАТЬ МАШИНУ" if nearby.has_driver else "E — СЕСТЬ В МАШИНУ")
 	else:
-		hud.show_hint("WASD — ИДТИ · МЫШЬ — ПРИЦЕЛ · ЛКМ — ОГОНЬ")
+		hud.show_hint("WASD — ИДТИ · МЫШЬ — ПРИЦЕЛ · ЛКМ — ОГОНЬ · R — ПЕРЕЗАРЯДКА")
 	_update_wanted(delta)
 	manage_timer -= delta
 	if manage_timer <= 0.0:
@@ -171,10 +180,10 @@ func crime(amount: float) -> void:
 	crime_timer = 6.0
 
 
-func award(amount: int, at: Vector2) -> void:
+func award(amount: int, at: Vector2, parent: Node2D = null) -> void:
 	money += amount
 	hud.show_money(money)
-	_popup("+$%d" % amount, at)
+	_popup("+$%d" % amount, at, parent)
 
 
 func game_over(text: String, color: Color) -> void:
@@ -182,6 +191,8 @@ func game_over(text: String, color: Color) -> void:
 		return
 	frozen = 2.5
 	hud.announce(text, color)
+	if text == DEATH_MESSAGE:
+		player.modulate.a = 0.5
 	money = int(money * 0.9)
 	hud.show_money(money)
 	heat = 0.0
@@ -201,6 +212,7 @@ func respawn() -> void:
 		driving.player_driven = false
 		driving.repaint()
 		driving = null
+	metro.reset_player()
 	player.set_active(true)
 	player.reset()
 	player.global_position = roads.corner_position(RoadMap.START_BLOCK, 0)
@@ -372,10 +384,12 @@ func _update_wanted(delta: float) -> void:
 	crime_timer -= delta
 	var seen: bool = false
 	var target: Node2D = controlled()
-	for group: String in ["police", "cops"]:
-		for node: Node in get_tree().get_nodes_in_group(group):
-			if (node as Node2D).global_position.distance_to(target.global_position) < 500.0:
-				seen = true
+	var on_street: bool = not player.underground
+	if on_street:
+		for group: String in ["police", "cops"]:
+			for node: Node in get_tree().get_nodes_in_group(group):
+				if (node as Node2D).global_position.distance_to(target.global_position) < 500.0:
+					seen = true
 	if crime_timer <= 0.0 and not seen:
 		heat = maxf(heat - 10.0 * delta, 0.0)
 	var level: int = stars()
@@ -385,7 +399,9 @@ func _update_wanted(delta: float) -> void:
 	var speed: float = driving.speed() if driving != null else player.velocity.length()
 	for node: Node in get_tree().get_nodes_in_group("police"):
 		var car: Vehicle = node as Vehicle
-		car.autopilot.target = target if level > 0 and car.has_driver else null
+		car.autopilot.target = target if on_street and level > 0 and car.has_driver else null
+		if not on_street:
+			continue
 		var distance: float = car.global_position.distance_to(target.global_position)
 		var stop: bool = (level >= 2 and distance < 320.0) or (level == 1 and distance < 220.0 and speed < 60.0)
 		if stop and car.has_driver and not car.has_meta("cops_out"):
@@ -401,7 +417,7 @@ func _update_wanted(delta: float) -> void:
 			car.add_to_group("abandoned")
 	for node: Node in get_tree().get_nodes_in_group("cops"):
 		var cop: Citizen = node as Citizen
-		if level > 0:
+		if on_street and level > 0:
 			cop.pursue(target, level >= 2)
 		elif cop.quarry != null:
 			cop.calm()
@@ -426,10 +442,10 @@ func _manage_population() -> void:
 			car.autopilot.agent.set_navigation_map(car_map)
 			car.autopilot.setup(roads, lights, from, direction)
 	var here: Vector2 = controlled().global_position
-	for group: String in ["police", "cops", "wrecks", "abandoned"]:
+	for group: String in ["police", "cops", "abandoned"]:
 		for node: Node in get_tree().get_nodes_in_group(group):
 			var thing: Node2D = node as Node2D
-			var gone: bool = group in ["wrecks", "abandoned"] or wanted == 0
+			var gone: bool = group == "abandoned" or wanted == 0
 			if gone and thing.global_position.distance_to(here) > 1400.0 and thing != driving:
 				thing.queue_free()
 
@@ -455,25 +471,30 @@ func _bake_navigation() -> void:
 			region.set_navigation_map(car_map)
 
 
-func _shoot(origin: Vector2, direction: Vector2, ignore: Array[RID], damage: float, by_player: bool) -> void:
+func _shoot(shooter: CharacterBody2D, origin: Vector2, direction: Vector2, damage: float, by_player: bool) -> bool:
 	var bullet: Bullet = bullet_scene.instantiate()
-	world.add_child(bullet)
+	var below_street: bool = shooter == player and player.underground
+	if below_street:
+		bullet.collision_mask = CityBuilder.METRO_WALL_LAYER | CityBuilder.METRO_CITIZEN_LAYER
+		bullet.z_index = 2
+	(underground if below_street else world).add_child(bullet)
 	Palette.paint(bullet)
 	bullet.damage = damage
 	bullet.by_player = by_player
-	bullet.launch(origin, direction, ignore)
 	bullet.hit.connect(_on_bullet_hit)
+	return bullet.launch(shooter.global_position, origin, direction, [shooter.get_rid()])
 
 
-func _burst(at: Vector2, small: bool) -> void:
+func _burst(at: Vector2, small: bool, parent: Node2D = null) -> void:
 	var effect: Node2D = burst_scene.instantiate()
 	effect.set("small", small)
 	effect.position = at
-	world.add_child(effect)
+	effect.z_index = 2 if parent == underground else 0
+	(world if parent == null else parent).add_child(effect)
 	Palette.paint(effect)
 
 
-func _popup(text: String, at: Vector2) -> void:
+func _popup(text: String, at: Vector2, parent: Node2D = null) -> void:
 	var label: Label = Label.new()
 	label.text = text
 	label.add_theme_font_size_override("font_size", 18)
@@ -481,7 +502,8 @@ func _popup(text: String, at: Vector2) -> void:
 	label.add_theme_color_override("font_outline_color", Palette.tint(Palette.PAPER))
 	label.add_theme_constant_override("outline_size", 6)
 	label.position = at + Vector2(-30.0, -40.0)
-	world.add_child(label)
+	label.z_index = 2 if parent == underground else 0
+	(world if parent == null else parent).add_child(label)
 	var tween: Tween = label.create_tween()
 	tween.tween_property(label, "position:y", label.position.y - 40.0, 0.9)
 	tween.parallel().tween_property(label, "modulate:a", 0.0, 0.9)
@@ -491,7 +513,7 @@ func _popup(text: String, at: Vector2) -> void:
 func _provoke_near(point: Vector2, radius: float) -> void:
 	for node: Node in get_tree().get_nodes_in_group("citizens"):
 		var person: Citizen = node as Citizen
-		if person.global_position.distance_to(point) < radius:
+		if not person.on_metro and person.global_position.distance_to(point) < radius:
 			if random.randf() < provoke_chance:
 				person.provoke(controlled())
 			else:
@@ -521,24 +543,25 @@ func _explode(car: Vehicle) -> void:
 		elif body == player:
 			player.take_damage(90.0 * power)
 	if car == driving:
-		game_over("WASTED", Palette.tint(Palette.ACCENT))
+		game_over(DEATH_MESSAGE, Palette.tint(Palette.ACCENT))
 
 
 func _on_player_fired(origin: Vector2, direction: Vector2) -> void:
-	var ignore: Array[RID] = [player.get_rid()]
-	_shoot(origin, direction, ignore, 0.0, true)
+	player.clear_muzzle = _shoot(player, origin, direction, 0.0, true)
+	if not player.clear_muzzle:
+		player.flash.hide()
 	camera.shake(0.08)
 	crime(3.0)
-	_provoke_near(origin, 300.0)
+	if not player.underground:
+		_provoke_near(origin, 300.0)
 
 
 func _on_person_fired(origin: Vector2, direction: Vector2, shooter: Citizen) -> void:
-	var ignore: Array[RID] = [shooter.get_rid()]
-	_shoot(origin, direction, ignore, 6.0 if shooter.police else 5.0, false)
+	_shoot(shooter, origin, direction, 6.0 if shooter.police else 5.0, false)
 
 
 func _on_bullet_hit(bullet: Bullet, collider: Object, point: Vector2) -> void:
-	_burst(point, true)
+	_burst(point, true, bullet.get_parent())
 	if collider is Citizen:
 		(collider as Citizen).shot(bullet.direction, bullet.by_player)
 	elif collider == player:
@@ -555,25 +578,26 @@ func _on_bullet_hit(bullet: Bullet, collider: Object, point: Vector2) -> void:
 func _on_player_hurt(health: float) -> void:
 	hud.show_health(health)
 	if health <= 0.0:
-		game_over("WASTED", Palette.tint(Palette.ACCENT))
+		game_over(DEATH_MESSAGE, Palette.tint(Palette.ACCENT))
 
 
 func _on_person_died(person: Citizen, by_player: bool) -> void:
 	if not by_player:
 		return
+	var parent: Node2D = underground if person.on_metro else world
 	if person.police:
 		crime(80.0)
-		award(50, person.global_position)
+		award(50, person.global_position, parent)
 	else:
 		crime(25.0)
-		award(10, person.global_position)
-	_provoke_near(person.global_position, 200.0)
+		award(10, person.global_position, parent)
+	if not person.on_metro:
+		_provoke_near(person.global_position, 200.0)
 
 
 func _on_vehicle_exploded(car: Vehicle) -> void:
 	for group: String in ["traffic", "police", "abandoned"]:
 		car.remove_from_group(group)
-	car.add_to_group("wrecks")
 	if car.global_position.distance_to(controlled().global_position) < 600.0:
 		award(250 if car.police else 100, car.global_position)
 		crime(150.0 if car.police else 60.0)
@@ -582,4 +606,4 @@ func _on_vehicle_exploded(car: Vehicle) -> void:
 
 
 func _on_cop_caught() -> void:
-	game_over("BUSTED", Palette.tint(Palette.LILAC))
+	game_over("Сломано", Palette.tint(Palette.LILAC))

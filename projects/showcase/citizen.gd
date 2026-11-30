@@ -5,14 +5,14 @@ signal died(citizen: Citizen, by_player: bool)
 signal caught
 signal fired(origin: Vector2, direction: Vector2, shooter: Citizen)
 
-enum State { WALK, WAIT, FLEE, DEAD, CHASE, FIGHT }
+enum State { WALK, WAIT, FLEE, DEAD, CHASE, FIGHT, STATION }
 
 @export var walk_speed: float = 45.0
 @export var run_speed: float = 170.0
 @export var scary_speed: float = 150.0
 @export var flee_duration: float = 1.4
 @export var catch_distance: float = 24.0
-@export var fade_time: float = 15.0
+@export var fade_time: float = 5.0
 @export var fight_range: float = 340.0
 @export var keep_near: float = 170.0
 @export var keep_far: float = 260.0
@@ -39,6 +39,11 @@ var spread: float = 0.12
 var strafe: float = 1.0
 var repath: float = 0.0
 var stepping: bool = false
+var detour_side: float = 1.0
+var obstacle_hit: KinematicCollision2D = KinematicCollision2D.new()
+var on_metro: bool = false
+var metro_cooldown: float = 0.0
+var knockback_bounds: Rect2
 
 @onready var shape: CollisionShape2D = $Shape
 @onready var look: Node2D = $Look
@@ -51,6 +56,7 @@ func _ready() -> void:
 	add_to_group("people")
 	Palette.set_light(body_look, "color", Palette.LILAC if police else Palette.MUTED)
 	strafe = 1.0 if randf() < 0.5 else -1.0
+	detour_side = strafe
 	fear.body_entered.connect(_on_fear_body_entered)
 	fear.body_exited.connect(_on_fear_body_exited)
 	agent.velocity_computed.connect(_on_agent_velocity_computed)
@@ -70,6 +76,7 @@ func _physics_process(delta: float) -> void:
 	if state == State.DEAD or NavigationServer2D.map_get_iteration_id(agent.get_navigation_map()) == 0:
 		return
 	cooldown -= delta
+	metro_cooldown -= delta
 	repath -= delta
 	stepping = false
 	agent.velocity = Vector2.ZERO
@@ -88,6 +95,9 @@ func _physics_process(delta: float) -> void:
 			_walk(run_speed)
 			return
 		rejoin()
+	if state == State.STATION:
+		_walk(speed)
+		return
 	if state == State.WAIT:
 		timer -= delta
 		if timer > 0.0 or (crossing_axis >= 0 and not lights.walk_allowed(crossing_axis)):
@@ -105,9 +115,22 @@ func _go(point: Vector2) -> void:
 func _walk(pace: float) -> bool:
 	if agent.is_navigation_finished():
 		return true
-	agent.velocity = (agent.get_next_path_position() - global_position).normalized() * pace
-	stepping = true
+	_move((agent.get_next_path_position() - global_position).normalized() * pace)
 	return false
+
+
+func _move(desired: Vector2) -> void:
+	stepping = true
+	var probe: Vector2 = desired.normalized() * 55.0
+	if test_move(global_transform, probe, obstacle_hit) and obstacle_hit.get_collider() is Vehicle:
+		for side: float in [detour_side, -detour_side]:
+			for turn: float in [PI / 3.0, PI / 2.0, PI * 2.0 / 3.0]:
+				var angle: float = turn * side
+				if not test_move(global_transform, probe.rotated(angle) * 0.65):
+					detour_side = side
+					agent.velocity = desired.rotated(angle)
+					return
+	agent.velocity = desired
 
 
 func _follow(point: Vector2) -> void:
@@ -130,6 +153,9 @@ func _fight(delta: float) -> void:
 	if quarry == null or not is_instance_valid(quarry):
 		calm()
 		return
+	if quarry is Player and quarry.underground:
+		calm()
+		return
 	if not police:
 		hostile_time -= delta
 		if hostile_time <= 0.0:
@@ -145,11 +171,7 @@ func _fight(delta: float) -> void:
 		var move: Vector2 = offset.normalized().orthogonal() * strafe * 0.6
 		if distance < keep_near:
 			move = -offset.normalized()
-		velocity = move * run_speed * 0.8
-		move_and_slide()
-		if get_slide_collision_count() > 0:
-			strafe = -strafe
-	_face(offset)
+		_move(move * run_speed * 0.8)
 	if seen and cooldown <= 0.0:
 		cooldown = fire_interval * randf_range(0.8, 1.3)
 		var aim: Vector2 = offset.normalized()
@@ -236,6 +258,27 @@ func is_dead() -> bool:
 	return state == State.DEAD
 
 
+func go_to_station(entrance: Vector2) -> void:
+	state = State.STATION
+	_go(entrance)
+
+
+func set_metro_floor(below_street: bool) -> void:
+	on_metro = below_street
+	z_index = 2 if below_street else 0
+	collision_layer = CityBuilder.METRO_CITIZEN_LAYER if below_street else 8
+	collision_mask = 0 if below_street else 5
+	agent.avoidance_enabled = not below_street
+	fear.set_deferred("monitoring", not below_street)
+	threats.clear()
+	stepping = false
+	velocity = Vector2.ZERO
+	set_physics_process(not below_street)
+	if not below_street:
+		metro_cooldown = 30.0
+		rejoin()
+
+
 func _face(direction: Vector2) -> void:
 	if direction.length() > 8.0:
 		look.rotation = lerp_angle(look.rotation, direction.angle(), 0.2)
@@ -274,14 +317,17 @@ func die(push: Vector2, by_player: bool) -> void:
 	modulate.a = 0.35
 	for group: String in ["people", "citizens", "cops"]:
 		remove_from_group(group)
+	var landing: Vector2 = position + push.normalized() * 30.0
+	if knockback_bounds.has_area():
+		landing = landing.clamp(knockback_bounds.position, knockback_bounds.end)
 	var tween: Tween = create_tween()
-	tween.tween_property(self, "position", position + push.normalized() * 30.0, 0.2)
-	get_tree().create_timer(fade_time).timeout.connect(queue_free)
+	tween.tween_property(self, "position", landing, 0.2)
+	get_tree().create_timer(fade_time, false).timeout.connect(queue_free)
 	died.emit(self, by_player)
 
 
 func hit_by_car(car: Vehicle) -> void:
-	if state == State.DEAD:
+	if state == State.DEAD or car.speed() < 1.0:
 		return
 	if car.speed() > car.knock_speed:
 		die(car.linear_velocity, car.player_driven)
@@ -298,9 +344,14 @@ func _on_agent_velocity_computed(safe: Vector2) -> void:
 	if not stepping or state == State.DEAD:
 		return
 	stepping = false
-	velocity = velocity.lerp(safe, 0.3)
-	_face(velocity)
+	velocity = safe
 	move_and_slide()
+	if state == State.FIGHT and is_instance_valid(quarry):
+		if get_slide_collision_count() > 0:
+			strafe = -strafe
+		_face(quarry.global_position - global_position)
+	else:
+		_face(velocity)
 
 
 func _on_fear_body_entered(body: Node2D) -> void:

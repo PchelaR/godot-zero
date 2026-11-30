@@ -4,6 +4,8 @@ extends RigidBody2D
 signal exploded(vehicle: Vehicle)
 signal skidded(left: Vector2, right: Vector2)
 
+const WRECK_LIFETIME: float = 5.0
+
 @export var max_speed: float = 520.0
 @export var reverse_speed: float = 180.0
 @export var acceleration: float = 520.0
@@ -31,7 +33,6 @@ var health: float = 100.0
 var last_velocity: Vector2 = Vector2.ZERO
 var skid_timer: float = 0.0
 var siren_timer: float = 0.0
-var burn_timer: float = 0.0
 var fuse: float = 0.0
 
 @onready var look: Polygon2D = $Look
@@ -76,8 +77,7 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 
 func _physics_process(delta: float) -> void:
 	last_velocity = linear_velocity
-	smoke.emitting = health < max_health * 0.4 or burn_timer > 0.0
-	burn_timer -= delta
+	smoke.emitting = health < max_health * 0.4
 	if not wrecked and health < max_health * 0.2:
 		fuse += delta
 		Palette.set_light(smoke, "color", Palette.ACCENT)
@@ -109,10 +109,10 @@ func damage(amount: float) -> void:
 		has_driver = false
 		throttle = 0.0
 		steer = 0.0
-		burn_timer = 8.0
 		siren.visible = false
 		Palette.set_light(smoke, "color", Palette.MUTED)
 		repaint()
+		get_tree().create_timer(WRECK_LIFETIME, false).timeout.connect(queue_free)
 		exploded.emit(self)
 
 

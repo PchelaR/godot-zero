@@ -316,7 +316,7 @@ def visit_godot_demo_html(self, node: godot_demo) -> None:
     hint = f"Godot загрузится прямо в браузере.{camera}"
     if node.get("hint"):
         hint = self.encode(node["hint"])
-    if node.get("hint") and node.get("touch_hint"):
+    if node.get("touch_hint"):
         hint = (
             f'<span class="godot-demo-mouse">{hint}</span>'
             f'<span class="godot-demo-touch">{self.encode(node["touch_hint"])}</span>'

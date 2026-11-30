@@ -46,7 +46,9 @@ def test_search_form_points_to_search_page(page):
 
 
 def test_navigation_contains_chapters(page):
-    links = [a.get_text(strip=True) for a in page("index.html").select("nav.site-nav a")]
+    nav = page("index.html").select_one("nav.site-nav")
+    chapters, reference = nav.select(".caption + ul")
+    links = [a.get_text(strip=True) for a in chapters.select("a")]
     assert "0. Знакомство с Godot" in links
     assert "1. GDScript" in links
     assert "0.1. Движок Godot" in links
@@ -93,17 +95,21 @@ def test_navigation_contains_chapters(page):
     assert "4.1. Замысел игры" in links
     assert "4.13. Солдаты возвращаются" in links
     assert "4.21. Эффекты" in links
-    assert "5. Рецепты" in links
-    assert "5.1. Движение" in links
-    assert "5.1.3. Платформер" in links
-    assert "5.2. Враги" in links
-    assert "5.3. Камера" in links
-    assert "5.4. Атака" in links
-    assert "5.5. Строительство" in links
-    assert "5.6. Шейдеры" in links
-    assert "Восемь направлений" in links
-    assert "Глоссарий" in links
-    assert "Трофеи" in links
+    assert chapters.select_one('a[href="recipes/index.html"]') is None
+    reference_links = {a.get_text(strip=True) for a in reference.select("a")}
+    assert {
+        "Рецепты",
+        "Движение",
+        "Платформер",
+        "Враги",
+        "Камера",
+        "Атака",
+        "Строительство",
+        "Шейдеры",
+        "Восемь направлений",
+        "Глоссарий",
+        "Трофеи",
+    } <= reference_links
 
 
 def test_current_page_is_marked(page):

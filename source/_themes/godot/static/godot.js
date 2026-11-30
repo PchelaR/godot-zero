@@ -442,7 +442,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const trophies = [
     { id: "first", name: "Первый шаг", text: "Прочитана первая статья.", icon: "flag" },
     ...sectionTrophies,
-    { id: "all", name: "Нулевой уровень пройден", text: "Прочитана вся документация.", icon: "crown" },
+    { id: "all", name: "Нулевой уровень пройден", text: "Прочитаны все обязательные статьи.", icon: "crown" },
     { id: "demo", name: "Нажми старт", text: "Запущен первый пример в Godot.", icon: "play" },
     { id: "demos", name: "Испытатель", text: "Запущено десять разных примеров.", icon: "joystick" },
     { id: "download", name: "Сохранение", text: "Скачан первый проект.", icon: "download" },
@@ -474,17 +474,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const leafLinks = navLinks.filter((link) => !link.parentElement.querySelector(":scope > ul"));
   const leafPages = [...new Set(leafLinks.map((link) => pagePath(link.href)))];
+  const recipesPath = pagePath(new URL("recipes/", document.querySelector(".site-brand").href));
+  const requiredPages = leafPages.filter((page) => !page.startsWith(recipesPath));
   const hiscore = document.querySelector(".site-hiscore");
   const pad = (value) => String(value).padStart(3, "0");
   const checkProgress = () => {
-    const finished = leafPages.filter((page) => done.has(page)).length;
-    if (hiscore && leafPages.length) {
-      const left = leafPages.length - finished;
+    const finished = requiredPages.filter((page) => done.has(page)).length;
+    const left = requiredPages.length - finished;
+    if (hiscore && requiredPages.length) {
       hiscore.textContent = left
-        ? `ПРОЙДЕНО ${pad(finished)} / ${pad(leafPages.length)} · ДО КОНЦА НУЛЕВОГО УРОВНЯ: ${left}`
+        ? `ПРОЙДЕНО ${pad(finished)} / ${pad(requiredPages.length)} · ДО КОНЦА НУЛЕВОГО УРОВНЯ: ${left}`
         : "НУЛЕВОЙ УРОВЕНЬ ПРОЙДЕН";
     }
-    if (finished >= 1) {
+    if (leafPages.some((page) => done.has(page))) {
       unlock("first");
     }
     for (const item of navSections) {
@@ -494,7 +496,7 @@ document.addEventListener("DOMContentLoaded", () => {
         unlock(`section:${pagePath(head.href)}`);
       }
     }
-    if (leafPages.length && finished === leafPages.length) {
+    if (requiredPages.length && left === 0) {
       unlock("all");
     }
     renderLevel();

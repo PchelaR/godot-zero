@@ -17,6 +17,7 @@ var cooldown: float = 0.0
 var mouse_idle: float = 10.0
 var down_time: float = 0.0
 var health: float = 100.0
+var touch: bool = false
 
 @onready var look: Node2D = $Look
 @onready var muzzle: Marker2D = $Look/Muzzle
@@ -24,8 +25,14 @@ var health: float = 100.0
 @onready var reach: Area2D = $Reach
 
 
+func _ready() -> void:
+	if OS.has_feature("web"):
+		touch = JavaScriptBridge.eval("matchMedia('(pointer: coarse)').matches ? 1 : 0") == 1
+	Engine.set_meta("touch", touch)
+
+
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventMouseMotion:
+	if event is InputEventMouseMotion and not touch:
 		mouse_idle = 0.0
 
 
@@ -53,6 +60,9 @@ func _physics_process(delta: float) -> void:
 func aim_direction(direction: Vector2) -> Vector2:
 	if mouse_idle < 2.0:
 		return (get_global_mouse_position() - global_position).normalized()
+	var facing: Vector2 = direction.normalized() if direction != Vector2.ZERO else aim
+	if not Input.is_action_pressed("shoot"):
+		return facing
 	var best: Node2D = null
 	for node: Node in get_tree().get_nodes_in_group("people"):
 		var person: Citizen = node as Citizen
@@ -63,7 +73,7 @@ func aim_direction(direction: Vector2) -> Vector2:
 			best = person
 	if best != null:
 		return (best.global_position - global_position).normalized()
-	return direction.normalized() if direction != Vector2.ZERO else aim
+	return facing
 
 
 func nearest_vehicle() -> Vehicle:

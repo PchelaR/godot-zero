@@ -64,12 +64,12 @@ Godot: нулевой уровень
       Tower defense по мотивам Kingdom Rush: волны врагов, три вида башен,
       деньги, звёзды за прохождение и выбор уровня.
 
-   .. grid-item-card:: 5. Рецепты
+   .. grid-item-card:: Рецепты для своих игр
       :link: recipes/index
       :link-type: doc
 
-      Готовые приёмы для своих игр: движение в разных жанрах, враги, камера,
-      атака, строительство и шейдеры.
+      Справочник по движению, врагам, камере, атаке, строительству и шейдерам.
+      Выбирайте рецепт под задачу своей игры.
 
 .. toctree::
    :hidden:
@@ -80,11 +80,11 @@ Godot: нулевой уровень
    basics/index
    game/index
    defense/index
-   recipes/index
 
 .. toctree::
    :hidden:
    :caption: Справочник
 
+   recipes/index
    appendix/glossary
    appendix/trophies

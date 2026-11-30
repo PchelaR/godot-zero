@@ -7,6 +7,7 @@
 
 .. godot-demo:: recipes/movement/mouse_aim
    :title: Поворот к мыши
+   :touch-hint: Крестовина — ходьба. Касание экрана — куда смотреть.
 
 
 Сцена

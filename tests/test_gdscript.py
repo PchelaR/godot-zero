@@ -20,7 +20,7 @@ RUNNER = "tools/runner.gd"
 MARKER = "@@@ "
 FAILED = "@@@FAIL"
 SCOPE = os.environ.get("GODOT_SCOPE", "")
-THREE_D = ("dungeon/", "examples/3d/")
+THREE_D = ("dungeon/", "grid/", "examples/3d/")
 
 
 def godot_binary() -> str | None:

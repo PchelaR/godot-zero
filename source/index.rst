@@ -56,6 +56,14 @@ Godot: нулевой уровень
       Скрипт и узел, сцены, координаты, ввод, сигналы, отладка, анимация, звук,
       интерфейс, смена сцен и сохранение.
 
+   .. grid-item-card:: Инструменты и ассеты
+      :link: resources/index
+      :link-type: doc
+      :class-card: card-notes
+
+      Чем рисовать спрайты, моделировать и делать звуки. Где брать бесплатные
+      ассеты и как проверять их лицензии.
+
 .. rubric:: 2D
    :class: site-part
 
@@ -109,7 +117,15 @@ Godot: нулевой уровень
       GridMap, персонаж, физика, лучи, навигация, шейдеры, импорт моделей и
       анимация.
 
-   .. grid-item-card:: 7. Разработка 3D-игры
+   .. grid-item-card:: 7. Разработка простой игры
+      :link: 3d/grid/index
+      :link-type: doc
+      :class-card: card-gamepad
+
+      GRID ZERO: расставляйте кабели на 3D-поле и подключите все здания,
+      пока хватает деталей.
+
+   .. grid-item-card:: 8. Разработка игры посложнее
       :link: 3d/dungeon/index
       :link-type: doc
       :class-card: card-gamepad
@@ -133,6 +149,7 @@ Godot: нулевой уровень
    intro/index
    gdscript/index
    basics/index
+   resources/index
 
 .. toctree::
    :hidden:
@@ -148,6 +165,7 @@ Godot: нулевой уровень
    :caption: 3D
 
    3d/basics/index
+   3d/grid/index
    3d/dungeon/index
    3d/recipes/index
 

@@ -476,7 +476,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const leafLinks = navLinks.filter((link) => !link.parentElement.querySelector(":scope > ul"));
   const leafPages = [...new Set(leafLinks.map((link) => pagePath(link.href)))];
-  const requiredPages = leafPages.filter((page) => !page.includes("/recipes/"));
+  const requiredPages = leafPages.filter((page) => !page.includes("/recipes/") && !page.endsWith("/resources/"));
   const hiscore = document.querySelector(".site-hiscore");
   const pad = (value) => String(value).padStart(3, "0");
   const checkProgress = () => {

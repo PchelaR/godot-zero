@@ -60,6 +60,7 @@ def test_navigation_contains_chapters(page):
     assert "1.1. Первый скрипт" in links
     assert "1.11. Классы" in links
     assert "2. Основы Godot" in links
+    assert "Инструменты и ассеты" in {a.get_text(strip=True) for a in common.select(":scope > li > a")}
     assert "2.1. Скрипт и узел" in links
     assert "2.2. Узлы и сцены" in links
     assert "2.3. Обращение к узлам" in links
@@ -109,8 +110,12 @@ def test_navigation_contains_chapters(page):
     assert "6.12. Импорт 3D-моделей" in links
     assert "6.13. Анимация в 3D" in links
     assert "6.14. Частицы в 3D" in links
-    assert "7. Разработка 3D-игры" in links
+    assert "7. Разработка простой игры" in links
     assert "7.1. Замысел игры" in links
+    assert "8. Разработка игры посложнее" in links
+    assert "8.1. Замысел игры" in links
+    three_d_links = [a.get_text(strip=True) for a in three_d.select(":scope > li > a")]
+    assert three_d_links.index("7. Разработка простой игры") < three_d_links.index("8. Разработка игры посложнее")
     assert {
         "Рецепты 2D",
         "Движение",
@@ -159,8 +164,20 @@ def test_mobile_menu_toggle(page):
 
 
 def test_cards_on_index(page):
-    cards = page("index.html").select(".sd-card")
-    assert len(cards) == 10
+    html = page("index.html")
+    assert len(html.select(".sd-card")) == 12
+    assert html.select_one('.sd-card a[href="resources/index.html"]') is not None
+
+
+def test_external_links_open_in_new_tabs(page):
+    for name in ("resources/index.html", "gdscript/operators.html"):
+        links = page(name).select("main a.reference.external")
+        assert links
+        assert all(link.get("target") == "_blank" and "noopener" in link.get("rel", []) for link in links)
+
+    internal = page("resources/index.html").select_one('a[href="../3d/basics/importing.html"]')
+    assert internal is not None
+    assert "target" not in internal.attrs
 
 
 def test_chapter_links_glossary(page):

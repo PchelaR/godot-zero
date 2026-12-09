@@ -18,12 +18,12 @@ TEMPLATES_DIR = $(HOME)/.local/share/godot/export_templates/$(GODOT_VERSION)
 endif
 SCOPE ?=
 ALL_GD := $(shell find projects -name '*.gd' -not -path '*/.godot/*')
-GD_3D = $(filter projects/dungeon/% projects/examples/3d/%,$(ALL_GD))
+GD_3D = $(filter projects/dungeon/% projects/grid/% projects/examples/3d/%,$(ALL_GD))
 GD_2D = $(filter-out $(GD_3D),$(ALL_GD))
 GD_FILES = $(if $(filter 2d,$(SCOPE)),$(GD_2D),$(if $(filter 3d,$(SCOPE)),$(GD_3D),$(ALL_GD)))
 PY_PATHS = source/_ext source/conf.py tests deploy
 PROJECTS_2D := $(patsubst %/project.godot,%,$(wildcard projects/maze/*/project.godot projects/defense/*/project.godot projects/showcase/project.godot))
-PROJECTS_3D := $(patsubst %/project.godot,%,$(wildcard projects/dungeon/*/project.godot))
+PROJECTS_3D := $(patsubst %/project.godot,%,$(wildcard projects/dungeon/*/project.godot projects/grid/*/project.godot))
 GAME_PROJECTS = $(if $(filter 2d,$(SCOPE)),$(PROJECTS_2D),$(if $(filter 3d,$(SCOPE)),$(PROJECTS_3D),$(PROJECTS_2D) $(PROJECTS_3D)))
 DEMO_SOURCES = $(shell find $(EXAMPLES) -type f -not -path '*/.godot/*' -not -name '*.out')
 TEMPLATES_URL = https://github.com/godotengine/godot-builds/releases/download/$(GODOT_RELEASE)/Godot_v$(GODOT_RELEASE)_export_templates.tpz

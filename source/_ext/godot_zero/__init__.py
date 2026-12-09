@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 from pathlib import Path
 
+from docutils import nodes
 from sphinx.application import Sphinx
 
 from godot_pygments import GodotLexer
@@ -59,6 +60,15 @@ def add_theme_script(app: Sphinx) -> None:
         app.add_js_file("page-moves.js", loading_method="defer", priority=490)
         app.add_js_file("godot.js", loading_method="defer")
         app.add_css_file("godot.css", priority=900)
+
+
+def open_external_links_in_new_tab(app: Sphinx, doctree: nodes.document, docname: str) -> None:
+    if app.builder.format != "html":
+        return
+    for link in doctree.findall(nodes.reference):
+        if not link.get("internal") and link.get("refuri", "").startswith(("https://", "http://", "//")):
+            link["target"] = "_blank"
+            link["rel"] = "noopener"
 
 
 EXTENSION_HASH = hashlib.sha256(
@@ -139,6 +149,7 @@ def setup(app: Sphinx) -> dict:
     app.add_directive("link-button", LinkButtonDirective)
     app.connect("builder-inited", add_theme_script)
     app.connect("config-inited", resolve_projects_dir)
+    app.connect("doctree-resolved", open_external_links_in_new_tab)
     app.connect("build-finished", pack_projects)
     app.connect("build-finished", write_redirects)
     app.connect("build-finished", write_offline_files)

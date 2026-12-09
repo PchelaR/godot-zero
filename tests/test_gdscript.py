@@ -19,6 +19,8 @@ ERRORS = ("SCRIPT ERROR", "Parse Error", "Compile Error")
 RUNNER = "tools/runner.gd"
 MARKER = "@@@ "
 FAILED = "@@@FAIL"
+SCOPE = os.environ.get("GODOT_SCOPE", "")
+THREE_D = ("dungeon/", "examples/3d/")
 
 
 def godot_binary() -> str | None:
@@ -28,12 +30,21 @@ def godot_binary() -> str | None:
     return None
 
 
+def in_scope(path: Path) -> bool:
+    if ".godot" in path.parts:
+        return False
+    if not SCOPE:
+        return True
+    is_3d = path.relative_to(PROJECTS).as_posix().startswith(THREE_D)
+    return is_3d == (SCOPE == "3d")
+
+
 def scripts() -> list[Path]:
-    return sorted(p for p in PROJECTS.rglob("*.gd") if ".godot" not in p.parts)
+    return sorted(p for p in PROJECTS.rglob("*.gd") if in_scope(p))
 
 
 def expected_outputs() -> list[Path]:
-    return sorted(p for p in PROJECTS.rglob("*.out") if ".godot" not in p.parts)
+    return sorted(p for p in PROJECTS.rglob("*.out") if in_scope(p))
 
 
 def project_of(path: Path) -> Path:

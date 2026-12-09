@@ -1,0 +1,97 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://recipes/attack/terrain_duel.gd" id="duel"]
+[ext_resource type="Script" path="res://recipes/attack/destructible_ground.gd" id="ground"]
+[ext_resource type="Theme" path="res://basics/ui/theme.tres" id="theme"]
+
+[node name="TerrainDuel" type="Node2D"]
+script = ExtResource("duel")
+
+[node name="Camera" type="Camera2D" parent="."]
+position = Vector2(576, 324)
+
+[node name="Ground" type="Sprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(2, 2)
+centered = false
+script = ExtResource("ground")
+
+[node name="Tank1" type="Node2D" parent="."]
+
+[node name="Body" type="Polygon2D" parent="Tank1"]
+color = Color(0.9098, 0.3333, 0.1843, 1)
+polygon = PackedVector2Array(-22, 0, 22, 0, 22, -14, 12, -22, -12, -22, -22, -14)
+
+[node name="Barrel" type="Polygon2D" parent="Tank1"]
+position = Vector2(0, -19)
+color = Color(0.1686, 0.1294, 0.1098, 1)
+polygon = PackedVector2Array(-5, -3, 25, -3, 25, 3, -5, 3)
+
+[node name="Tank2" type="Node2D" parent="."]
+
+[node name="Body" type="Polygon2D" parent="Tank2"]
+color = Color(0.7843, 0.651, 0.8627, 1)
+polygon = PackedVector2Array(-22, 0, 22, 0, 22, -14, 12, -22, -12, -22, -22, -14)
+
+[node name="Barrel" type="Polygon2D" parent="Tank2"]
+position = Vector2(0, -19)
+color = Color(0.1686, 0.1294, 0.1098, 1)
+polygon = PackedVector2Array(-5, -3, 25, -3, 25, 3, -5, 3)
+
+[node name="Shell" type="Polygon2D" parent="."]
+visible = false
+color = Color(0.1686, 0.1294, 0.1098, 1)
+polygon = PackedVector2Array(-5, 0, 0, -5, 5, 0, 0, 5)
+
+[node name="Panel" type="ColorRect" parent="."]
+offset_top = 568.0
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.9569, 0.8941, 0.7882, 1)
+theme = ExtResource("theme")
+
+[node name="Status" type="Label" parent="Panel"]
+offset_left = 20.0
+offset_right = 1132.0
+offset_bottom = 32.0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Controls" type="HBoxContainer" parent="Panel"]
+offset_left = 24.0
+offset_top = 32.0
+offset_right = 1128.0
+offset_bottom = 78.0
+theme_override_constants/separation = 16
+
+[node name="AngleLabel" type="Label" parent="Panel/Controls"]
+custom_minimum_size = Vector2(93, 0)
+layout_mode = 2
+
+[node name="Angle" type="HSlider" parent="Panel/Controls"]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 15.0
+max_value = 80.0
+value = 52.0
+
+[node name="PowerLabel" type="Label" parent="Panel/Controls"]
+custom_minimum_size = Vector2(112, 0)
+layout_mode = 2
+
+[node name="Power" type="HSlider" parent="Panel/Controls"]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 20.0
+max_value = 100.0
+value = 67.0
+
+[node name="Fire" type="Button" parent="Panel/Controls"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Выстрелить"
+
+[node name="Reset" type="Button" parent="Panel/Controls"]
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+text = "Заново"

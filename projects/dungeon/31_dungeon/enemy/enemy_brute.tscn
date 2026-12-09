@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://enemy/enemy.tscn" id="1"]
+[ext_resource type="Resource" path="res://items/great_sword.tres" id="2"]
+
+[node name="EnemyBrute" instance=ExtResource("1")]
+
+[node name="Equipment" parent="."]
+starting_weapon = ExtResource("2")

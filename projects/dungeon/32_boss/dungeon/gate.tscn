@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://dungeon/gate.gd" id="1"]
+[ext_resource type="StandardMaterial3D" path="res://materials/ink.tres" id="toon_ink"]
+
+[sub_resource type="BoxShape3D" id="GateShape"]
+size = Vector3(4.0, 3.2, 0.3)
+
+[sub_resource type="BoxMesh" id="Box_0_12_3_2_0_12_ink"]
+material = ExtResource("toon_ink")
+size = Vector3(0.12, 3.2, 0.12)
+
+[sub_resource type="BoxMesh" id="Box_4_0_0_14_0_14_ink"]
+material = ExtResource("toon_ink")
+size = Vector3(4.0, 0.14, 0.14)
+
+[node name="Gate" type="StaticBody3D"]
+script = ExtResource("1")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+position = Vector3(0.0, 1.6, 0.0)
+shape = SubResource("GateShape")
+
+[node name="Bar1" type="MeshInstance3D" parent="."]
+mesh = SubResource("Box_0_12_3_2_0_12_ink")
+position = Vector3(-1.8, 1.6, 0.0)
+
+[node name="Bar2" type="MeshInstance3D" parent="."]
+mesh = SubResource("Box_0_12_3_2_0_12_ink")
+position = Vector3(-1.2000000000000002, 1.6, 0.0)
+
+[node name="Bar3" type="MeshInstance3D" parent="."]
+mesh = SubResource("Box_0_12_3_2_0_12_ink")
+position = Vector3(-0.6000000000000001, 1.6, 0.0)
+
+[node name="Bar4" type="MeshInstance3D" parent="."]
+mesh = SubResource("Box_0_12_3_2_0_12_ink")
+position = Vector3(-2.220446049250313e-16, 1.6, 0.0)
+
+[node name="Bar5" type="MeshInstance3D" parent="."]
+mesh = SubResource("Box_0_12_3_2_0_12_ink")
+position = Vector3(0.5999999999999999, 1.6, 0.0)
+
+[node name="Bar6" type="MeshInstance3D" parent="."]
+mesh = SubResource("Box_0_12_3_2_0_12_ink")
+position = Vector3(1.2, 1.6, 0.0)
+
+[node name="Bar7" type="MeshInstance3D" parent="."]
+mesh = SubResource("Box_0_12_3_2_0_12_ink")
+position = Vector3(1.7999999999999996, 1.6, 0.0)
+
+[node name="Cross" type="MeshInstance3D" parent="."]
+mesh = SubResource("Box_4_0_0_14_0_14_ink")
+position = Vector3(0.0, 2.4, 0.0)

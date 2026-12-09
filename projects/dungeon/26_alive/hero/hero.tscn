@@ -1,0 +1,316 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://hero/hero.gd" id="1"]
+[ext_resource type="Script" path="res://equipment/equipment.gd" id="2"]
+[ext_resource type="Resource" path="res://items/rusty_sword.tres" id="3"]
+[ext_resource type="Script" path="res://health/health.gd" id="4"]
+[ext_resource type="Script" path="res://hurtbox/hurtbox.gd" id="5"]
+[ext_resource type="Script" path="res://lock_on/lock_on.gd" id="6"]
+[ext_resource type="Script" path="res://guard/guard.gd" id="7"]
+[ext_resource type="Script" path="res://dodge/dodge.gd" id="8"]
+[ext_resource type="PackedScene" path="res://shockwave/shockwave.tscn" id="9"]
+[ext_resource type="Script" path="res://stamina/stamina.gd" id="10"]
+[ext_resource type="PackedScene" path="res://glider/glider.tscn" id="11"]
+[ext_resource type="Script" path="res://bow/bow.gd" id="12"]
+[ext_resource type="PackedScene" path="res://bow/arrow.tscn" id="13"]
+[ext_resource type="Resource" path="res://items/traveler_bow.tres" id="14"]
+[ext_resource type="PackedScene" path="res://effects/dust_burst.tscn" id="15"]
+[ext_resource type="Material" path="res://effects/dissolve.tres" id="dissolve"]
+
+[sub_resource type="CapsuleShape3D" id="HeroShape"]
+radius = 0.4
+height = 1.6
+
+[sub_resource type="StandardMaterial3D" id="Mat_accent"]
+albedo_color = Color(0.9098, 0.3333, 0.1843, 1)
+
+[sub_resource type="CapsuleMesh" id="HeroMesh"]
+material = SubResource("Mat_accent")
+radius = 0.4
+height = 1.6
+
+[sub_resource type="StandardMaterial3D" id="Mat_ink"]
+albedo_color = Color(0.1686, 0.1294, 0.1098, 1)
+
+[sub_resource type="BoxMesh" id="Box_0_25_0_25_0_35_ink"]
+material = SubResource("Mat_ink")
+size = Vector3(0.25, 0.25, 0.35)
+
+[sub_resource type="SphereShape3D" id="ReachShape"]
+radius = 1.3
+
+[sub_resource type="CapsuleShape3D" id="HurtShape"]
+radius = 0.5
+height = 1.7
+
+[sub_resource type="Animation" id="Blink"]
+resource_name = "blink"
+length = 1.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Model:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.98),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, true, false, true, false, true, true]
+}
+
+[sub_resource type="AnimationLibrary" id="Effects"]
+_data = {
+&"blink": SubResource("Blink")
+}
+
+[sub_resource type="PrismMesh" id="MarkerMesh"]
+material = SubResource("Mat_accent")
+size = Vector3(0.5, 0.5, 0.1)
+
+[sub_resource type="BoxMesh" id="Box_0_07_0_65_0_07_ink"]
+material = SubResource("Mat_ink")
+size = Vector3(0.07, 0.65, 0.07)
+
+[sub_resource type="BoxMesh" id="Box_0_1_0_18_0_1_accent"]
+material = SubResource("Mat_accent")
+size = Vector3(0.1, 0.18, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_window"]
+albedo_color = Color(0.9569, 0.8941, 0.7882, 1)
+
+[sub_resource type="BoxMesh" id="Box_0_015_1_2_0_015_window"]
+material = SubResource("Mat_window")
+size = Vector3(0.015, 1.2, 0.015)
+
+[sub_resource type="StandardMaterial3D" id="DustMat"]
+shading_mode = 0
+transparency = 1
+albedo_color = Color(0.86, 0.8, 0.68, 0.7)
+
+[sub_resource type="SphereMesh" id="DustPuff"]
+material = SubResource("DustMat")
+radius = 0.12
+height = 0.24
+radial_segments = 6
+rings = 3
+
+[sub_resource type="Curve" id="DustGrow"]
+_data = [Vector2(0, 0.4), 0.0, 0.0, 0, 0, Vector2(0.3, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="StandardMaterial3D" id="Mat_muted"]
+albedo_color = Color(0.4902, 0.4157, 0.3529, 1)
+
+[sub_resource type="BoxMesh" id="Box_0_05_0_05_0_9_muted"]
+material = SubResource("Mat_muted")
+size = Vector3(0.05, 0.05, 0.9)
+
+[sub_resource type="BoxMesh" id="Box_0_1_0_1_0_14_ink"]
+material = SubResource("Mat_ink")
+size = Vector3(0.1, 0.1, 0.14)
+
+[sub_resource type="BoxMesh" id="Box_0_16_0_02_0_2_accent"]
+material = SubResource("Mat_accent")
+size = Vector3(0.16, 0.02, 0.2)
+
+[node name="Hero" type="CharacterBody3D" groups=["hero"]]
+collision_layer = 2
+collision_mask = 13
+script = ExtResource("1")
+dissolve_material = ExtResource("dissolve")
+shockwave_scene = ExtResource("9")
+dust_scene = ExtResource("15")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+shape = SubResource("HeroShape")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="Body" type="MeshInstance3D" parent="Model"]
+mesh = SubResource("HeroMesh")
+
+[node name="Nose" type="MeshInstance3D" parent="Model"]
+mesh = SubResource("Box_0_25_0_25_0_35_ink")
+position = Vector3(0.0, 0.35, -0.4)
+
+[node name="WeaponSlot" type="Node3D" parent="Model"]
+position = Vector3(0.0, 0.1, 0.0)
+
+[node name="Equipment" type="Node" parent="." node_paths=PackedStringArray("slot", "shield_slot", "health", "helmet_slot")]
+script = ExtResource("2")
+slot = NodePath("../Model/WeaponSlot")
+targets = 12
+starting_weapon = ExtResource("3")
+shield_slot = NodePath("../Model/ShieldSlot")
+health = NodePath("../Health")
+helmet_slot = NodePath("../Model/HelmetSlot")
+drawn = false
+
+[node name="Reach" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 8
+monitorable = false
+
+[node name="Shape" type="CollisionShape3D" parent="Reach"]
+shape = SubResource("ReachShape")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("4")
+maximum = 3
+
+[node name="Hurtbox" type="Area3D" parent="." node_paths=PackedStringArray("health", "guard")]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("5")
+health = NodePath("../Health")
+guard = NodePath("../Guard")
+
+[node name="Shape" type="CollisionShape3D" parent="Hurtbox"]
+shape = SubResource("HurtShape")
+
+[node name="Cooldown" type="Timer" parent="Hurtbox"]
+wait_time = 1.0
+one_shot = true
+
+[node name="Blink" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("Effects")
+}
+
+[node name="LockOn" type="Node3D" parent="." node_paths=PackedStringArray("marker")]
+script = ExtResource("6")
+marker = NodePath("Marker")
+
+[node name="Marker" type="MeshInstance3D" parent="LockOn"]
+top_level = true
+visible = false
+rotation_degrees = Vector3(180.0, 0.0, 0.0)
+mesh = SubResource("MarkerMesh")
+
+[node name="ShieldSlot" type="Node3D" parent="Model"]
+position = Vector3(0.0, 0.1, 0.0)
+
+[node name="Guard" type="Node" parent="." node_paths=PackedStringArray("facing")]
+script = ExtResource("7")
+facing = NodePath("../Model")
+
+[node name="Dodge" type="Node" parent="." node_paths=PackedStringArray("hurtbox")]
+script = ExtResource("8")
+hurtbox = NodePath("../Hurtbox")
+
+[node name="Stamina" type="Node" parent="." node_paths=PackedStringArray("body")]
+script = ExtResource("10")
+body = NodePath("..")
+
+[node name="WallCheck" type="RayCast3D" parent="Model"]
+position = Vector3(0.0, 0.3, 0.0)
+target_position = Vector3(0.0, 0.0, -0.9)
+
+[node name="HeadCheck" type="RayCast3D" parent="Model"]
+position = Vector3(0.0, 1.0, 0.0)
+target_position = Vector3(0.0, 0.0, -0.9)
+
+[node name="LedgeCheck" type="RayCast3D" parent="Model"]
+position = Vector3(0.0, 1.0, -0.7)
+target_position = Vector3(0.0, -1.3, 0.0)
+
+[node name="GroundCheck" type="RayCast3D" parent="."]
+target_position = Vector3(0.0, -2.8, 0.0)
+
+[node name="Glider" parent="Model" instance=ExtResource("11")]
+position = Vector3(0.0, 1.6, 0.0)
+visible = false
+
+[node name="BowHand" type="Node3D" parent="Model"]
+position = Vector3(0.42, 0.4, -0.7)
+rotation_degrees = Vector3(0.0, 0.0, 0.0)
+visible = false
+
+[node name="Upper" type="MeshInstance3D" parent="Model/BowHand"]
+mesh = SubResource("Box_0_07_0_65_0_07_ink")
+position = Vector3(0.0, 0.3, 0.07)
+rotation_degrees = Vector3(-18.0, 0.0, 0.0)
+
+[node name="Lower" type="MeshInstance3D" parent="Model/BowHand"]
+mesh = SubResource("Box_0_07_0_65_0_07_ink")
+position = Vector3(0.0, -0.3, 0.07)
+rotation_degrees = Vector3(18.0, 0.0, 0.0)
+
+[node name="Grip" type="MeshInstance3D" parent="Model/BowHand"]
+mesh = SubResource("Box_0_1_0_18_0_1_accent")
+
+[node name="String" type="MeshInstance3D" parent="Model/BowHand"]
+mesh = SubResource("Box_0_015_1_2_0_015_window")
+position = Vector3(0.0, 0.0, 0.18)
+
+[node name="BowBack" type="Node3D" parent="Model"]
+position = Vector3(0.05, 0.15, 0.56)
+rotation_degrees = Vector3(0.0, 0.0, 40.0)
+visible = true
+
+[node name="Upper" type="MeshInstance3D" parent="Model/BowBack"]
+mesh = SubResource("Box_0_07_0_65_0_07_ink")
+position = Vector3(0.0, 0.3, 0.07)
+rotation_degrees = Vector3(-18.0, 0.0, 0.0)
+
+[node name="Lower" type="MeshInstance3D" parent="Model/BowBack"]
+mesh = SubResource("Box_0_07_0_65_0_07_ink")
+position = Vector3(0.0, -0.3, 0.07)
+rotation_degrees = Vector3(18.0, 0.0, 0.0)
+
+[node name="Grip" type="MeshInstance3D" parent="Model/BowBack"]
+mesh = SubResource("Box_0_1_0_18_0_1_accent")
+
+[node name="String" type="MeshInstance3D" parent="Model/BowBack"]
+mesh = SubResource("Box_0_015_1_2_0_015_window")
+position = Vector3(0.0, 0.0, 0.18)
+
+[node name="Bow" type="Node3D" parent="." node_paths=PackedStringArray("stamina", "hand_model", "back_model", "nocked_arrow", "bow_string")]
+position = Vector3(0.0, 0.4, 0.0)
+script = ExtResource("12")
+arrow_scene = ExtResource("13")
+stamina = NodePath("../Stamina")
+hand_model = NodePath("../Model/BowHand")
+back_model = NodePath("../Model/BowBack")
+starting_bow = ExtResource("14")
+nocked_arrow = NodePath("../Model/BowHand/Nocked")
+bow_string = NodePath("../Model/BowHand/String")
+
+[node name="HelmetSlot" type="Node3D" parent="Model"]
+position = Vector3(0.0, 0.68, 0.0)
+
+[node name="Dust" type="CPUParticles3D" parent="."]
+position = Vector3(0.0, -0.85, 0.0)
+emitting = false
+amount = 24
+lifetime = 0.45
+local_coords = false
+mesh = SubResource("DustPuff")
+scale_amount_curve = SubResource("DustGrow")
+direction = Vector3(0.0, 1.0, 0.0)
+spread = 60.0
+gravity = Vector3(0.0, 0.4, 0.0)
+initial_velocity_min = 0.4
+initial_velocity_max = 1.0
+scale_amount_min = 0.6
+scale_amount_max = 1.2
+
+[node name="Nocked" type="Node3D" parent="Model/BowHand"]
+position = Vector3(0.0, 0.0, -0.27)
+
+[node name="Shaft" type="MeshInstance3D" parent="Model/BowHand/Nocked"]
+mesh = SubResource("Box_0_05_0_05_0_9_muted")
+
+[node name="Tip" type="MeshInstance3D" parent="Model/BowHand/Nocked"]
+mesh = SubResource("Box_0_1_0_1_0_14_ink")
+position = Vector3(0.0, 0.0, -0.5)
+
+[node name="Fletching" type="MeshInstance3D" parent="Model/BowHand/Nocked"]
+mesh = SubResource("Box_0_16_0_02_0_2_accent")
+position = Vector3(0.0, 0.0, 0.38)
+
+[connection signal="hit" from="Hurtbox" to="." method="_on_hurtbox_hit"]
+[connection signal="died" from="Health" to="." method="_on_health_died"]
+[connection signal="blocked" from="Guard" to="." method="_on_guard_blocked"]

@@ -1,0 +1,102 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://3d/basics/shaders/toon.gdshader" id="1"]
+[ext_resource type="Shader" path="res://3d/basics/shaders/dissolve.gdshader" id="2"]
+[ext_resource type="Shader" path="res://3d/basics/shaders/wave.gdshader" id="3"]
+[ext_resource type="Script" path="res://3d/basics/shaders/dissolve_driver.gd" id="4"]
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 1
+background_color = Color(0.9922, 0.9569, 0.8902, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.45
+
+[sub_resource type="StandardMaterial3D" id="Mat_window"]
+albedo_color = Color(0.9569, 0.8941, 0.7882, 1)
+
+[sub_resource type="BoxMesh" id="Box_14_1_8_window"]
+material = SubResource("Mat_window")
+size = Vector3(14.0, 1.0, 8.0)
+
+[sub_resource type="BoxShape3D" id="Box_14_1_8_shape"]
+size = Vector3(14.0, 1.0, 8.0)
+
+[sub_resource type="ShaderMaterial" id="ToonAccent"]
+shader = ExtResource("1")
+shader_parameter/albedo = Color(0.91, 0.33, 0.18, 1)
+
+[sub_resource type="ShaderMaterial" id="ToonLilac"]
+shader = ExtResource("1")
+shader_parameter/albedo = Color(0.78, 0.65, 0.86, 1)
+
+[sub_resource type="FastNoiseLite" id="Noise"]
+frequency = 0.03
+
+[sub_resource type="NoiseTexture2D" id="NoiseTex"]
+noise = SubResource("Noise")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="Dissolve"]
+shader = ExtResource("2")
+shader_parameter/noise = SubResource("NoiseTex")
+
+[sub_resource type="ShaderMaterial" id="Wave"]
+shader = ExtResource("3")
+
+[sub_resource type="SphereMesh" id="Sphere"]
+radius = 0.7
+height = 1.4
+
+[sub_resource type="BoxMesh" id="Box"]
+size = Vector3(1.1, 1.1, 1.1)
+
+[sub_resource type="PlaneMesh" id="Water"]
+size = Vector2(3, 3)
+subdivide_width = 40
+subdivide_depth = 40
+
+[node name="Showcase" type="Node3D"]
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-55.0, -35.0, 0.0)
+light_energy = 0.9
+shadow_enabled = true
+
+[node name="Camera" type="Camera3D" parent="."]
+position = Vector3(0.0, 3.5, 7.5)
+rotation_degrees = Vector3(-20.0, 0.0, 0.0)
+
+[node name="Floor" type="StaticBody3D" parent="."]
+position = Vector3(0.0, -0.5, 0.0)
+
+[node name="Shape" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("Box_14_1_8_shape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource("Box_14_1_8_window")
+
+[node name="ToonSphere" type="MeshInstance3D" parent="."]
+position = Vector3(-4.5, 0.7, 0.0)
+mesh = SubResource("Sphere")
+material_override = SubResource("ToonAccent")
+
+[node name="ToonBox" type="MeshInstance3D" parent="."]
+position = Vector3(-2.2, 0.55, 0.5)
+rotation_degrees = Vector3(0.0, 30.0, 0.0)
+mesh = SubResource("Box")
+material_override = SubResource("ToonLilac")
+
+[node name="DissolveSphere" type="MeshInstance3D" parent="."]
+position = Vector3(0.3, 0.7, 0.0)
+mesh = SubResource("Sphere")
+material_override = SubResource("Dissolve")
+script = ExtResource("4")
+
+[node name="Water" type="MeshInstance3D" parent="."]
+position = Vector3(3.8, 0.3, 0.0)
+mesh = SubResource("Water")
+material_override = SubResource("Wave")

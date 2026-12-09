@@ -42,6 +42,7 @@ from .media import (
 )
 from .projects import archive_name, pack_projects, resolve_projects_dir
 from .pwa import write_offline_files
+from .redirects import write_redirects
 from .roles import GodotRole, GodotSignalRole, ManualRole, ProjectRole, godot_docs_url
 
 __all__ = ["archive_name", "diff_lines", "godot_docs_url", "optimize_image", "resolve_docname", "setup"]
@@ -55,6 +56,7 @@ def refresh_all_pages(app: Sphinx, env, added: set, changed: set, removed: set) 
 
 def add_theme_script(app: Sphinx) -> None:
     if app.config.html_theme == "godot":
+        app.add_js_file("page-moves.js", loading_method="defer", priority=490)
         app.add_js_file("godot.js", loading_method="defer")
         app.add_css_file("godot.css", priority=900)
 
@@ -138,6 +140,7 @@ def setup(app: Sphinx) -> dict:
     app.connect("builder-inited", add_theme_script)
     app.connect("config-inited", resolve_projects_dir)
     app.connect("build-finished", pack_projects)
+    app.connect("build-finished", write_redirects)
     app.connect("build-finished", write_offline_files)
     app.connect("env-get-outdated", refresh_all_pages)
     return {"version": "1.0", "parallel_read_safe": True, "parallel_write_safe": True}

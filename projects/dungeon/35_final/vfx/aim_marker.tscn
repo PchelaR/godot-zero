@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://vfx/marker.gdshader" id="1"]
+
+[sub_resource type="ShaderMaterial" id="MarkerMat"]
+render_priority = 4
+shader = ExtResource("1")
+shader_parameter/strength = 0.0
+shader_parameter/color = Color(0.35, 0.75, 1, 1.0)
+
+[sub_resource type="QuadMesh" id="MarkerMesh"]
+size = Vector2(1.0, 1.0)
+
+[node name="AimMarker" type="MeshInstance3D"]
+top_level = true
+cast_shadow = 0
+mesh = SubResource("MarkerMesh")
+material_override = SubResource("MarkerMat")

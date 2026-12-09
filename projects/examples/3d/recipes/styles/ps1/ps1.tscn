@@ -1,0 +1,163 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://3d/recipes/styles/ps1/ps1.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://3d/recipes/styles/ps1/bricks.png" id="2"]
+[ext_resource type="Shader" path="res://3d/recipes/styles/ps1/ps1_screen.gdshader" id="3"]
+[ext_resource type="Script" path="res://3d/recipes/styles/orbit.gd" id="4"]
+
+[sub_resource type="ShaderMaterial" id="Ps1_window"]
+shader = ExtResource("1")
+shader_parameter/albedo = Color(0.9569, 0.8941, 0.7882, 1)
+shader_parameter/texture_albedo = ExtResource("2")
+shader_parameter/uv_scale = Vector2(12, 8)
+
+[sub_resource type="ShaderMaterial" id="Ps1_muted"]
+shader = ExtResource("1")
+shader_parameter/albedo = Color(0.4902, 0.4157, 0.3529, 1)
+shader_parameter/texture_albedo = ExtResource("2")
+
+[sub_resource type="ShaderMaterial" id="Ps1_accent"]
+shader = ExtResource("1")
+shader_parameter/albedo = Color(0.9098, 0.3333, 0.1843, 1)
+shader_parameter/texture_albedo = ExtResource("2")
+
+[sub_resource type="ShaderMaterial" id="Ps1_ink"]
+shader = ExtResource("1")
+shader_parameter/albedo = Color(0.1686, 0.1294, 0.1098, 1)
+shader_parameter/texture_albedo = ExtResource("2")
+
+[sub_resource type="ShaderMaterial" id="Ps1_lilac"]
+shader = ExtResource("1")
+shader_parameter/albedo = Color(0.7843, 0.651, 0.8627, 1)
+shader_parameter/texture_albedo = ExtResource("2")
+
+[sub_resource type="ShaderMaterial" id="Screen"]
+shader = ExtResource("3")
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 1
+background_color = Color(0.9922, 0.9569, 0.8902, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.3
+
+[sub_resource type="BoxMesh" id="GroundMesh"]
+material = SubResource("Ps1_window")
+size = Vector3(10.0, 0.2, 10.0)
+subdivide_width = 8
+subdivide_depth = 8
+
+[sub_resource type="BoxMesh" id="HouseMesh"]
+material = SubResource("Ps1_muted")
+size = Vector3(2.4, 2.0, 2.0)
+
+[sub_resource type="PrismMesh" id="RoofMesh"]
+material = SubResource("Ps1_accent")
+size = Vector3(2.8, 1.2, 2.2)
+
+[sub_resource type="BoxMesh" id="DoorMesh"]
+material = SubResource("Ps1_ink")
+size = Vector3(0.6, 1.1, 0.05)
+
+[sub_resource type="CylinderMesh" id="TrunkMesh"]
+material = SubResource("Ps1_ink")
+top_radius = 0.15
+bottom_radius = 0.15
+height = 1.4
+
+[sub_resource type="SphereMesh" id="CrownMesh"]
+material = SubResource("Ps1_lilac")
+radius = 0.9
+height = 1.8
+
+[sub_resource type="SphereMesh" id="RockMesh"]
+material = SubResource("Ps1_muted")
+radius = 0.45
+height = 0.9
+
+[sub_resource type="BoxMesh" id="CrateMesh"]
+material = SubResource("Ps1_muted")
+size = Vector3(0.6, 0.6, 0.6)
+
+[sub_resource type="CapsuleMesh" id="HeroMesh"]
+material = SubResource("Ps1_accent")
+radius = 0.35
+height = 1.6
+
+[node name="Ps1" type="Node3D"]
+
+[node name="Screen" type="SubViewportContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_filter = 1
+stretch = true
+stretch_shrink = 3
+material = SubResource("Screen")
+
+[node name="World" type="SubViewport" parent="Screen"]
+handle_input_locally = false
+size = Vector2i(288, 162)
+render_target_update_mode = 4
+
+[node name="Environment" type="WorldEnvironment" parent="Screen/World"]
+environment = SubResource("Env")
+
+[node name="Sun" type="DirectionalLight3D" parent="Screen/World"]
+rotation_degrees = Vector3(-50.0, -35.0, 0.0)
+light_color = Color(1, 1, 1, 1)
+light_energy = 1.0
+shadow_enabled = true
+shadow_blur = 0.0
+directional_shadow_mode = 0
+directional_shadow_max_distance = 20.0
+
+[node name="Ground" type="MeshInstance3D" parent="Screen/World"]
+position = Vector3(0.0, -0.1, 0.0)
+mesh = SubResource("GroundMesh")
+
+[node name="House" type="MeshInstance3D" parent="Screen/World"]
+position = Vector3(-1.5, 1.0, -1.0)
+mesh = SubResource("HouseMesh")
+
+[node name="Roof" type="MeshInstance3D" parent="Screen/World"]
+position = Vector3(-1.5, 2.6, -1.0)
+mesh = SubResource("RoofMesh")
+
+[node name="Door" type="MeshInstance3D" parent="Screen/World"]
+position = Vector3(-1.5, 0.55, 0.01)
+mesh = SubResource("DoorMesh")
+
+[node name="Trunk" type="MeshInstance3D" parent="Screen/World"]
+position = Vector3(2.0, 0.7, -1.5)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Screen/World"]
+position = Vector3(2.0, 1.9, -1.5)
+mesh = SubResource("CrownMesh")
+
+[node name="Rock" type="MeshInstance3D" parent="Screen/World"]
+position = Vector3(1.6, 0.2, 1.4)
+mesh = SubResource("RockMesh")
+scale = Vector3(1.0, 0.6, 1.0)
+
+[node name="Crate" type="MeshInstance3D" parent="Screen/World"]
+position = Vector3(-3.0, 0.3, 1.5)
+mesh = SubResource("CrateMesh")
+rotation_degrees = Vector3(0.0, 25.0, 0.0)
+
+[node name="Hero" type="MeshInstance3D" parent="Screen/World"]
+position = Vector3(0.3, 0.8, 1.0)
+mesh = SubResource("HeroMesh")
+
+[node name="Pivot" type="Node3D" parent="Screen/World"]
+script = ExtResource("4")
+
+[node name="Camera" type="Camera3D" parent="Screen/World/Pivot"]
+position = Vector3(0.0, 3.5, 7.5)
+rotation_degrees = Vector3(-20.0, 0.0, 0.0)
+fov = 50.0
+near = 0.5
+far = 300.0

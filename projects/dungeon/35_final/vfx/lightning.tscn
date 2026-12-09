@@ -1,0 +1,203 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://vfx/lightning.gd" id="1"]
+[ext_resource type="Shader" path="res://vfx/bolt.gdshader" id="2"]
+[ext_resource type="Shader" path="res://vfx/flare.gdshader" id="3"]
+[ext_resource type="Shader" path="res://vfx/glow.gdshader" id="4"]
+[ext_resource type="Shader" path="res://vfx/ring.gdshader" id="5"]
+[ext_resource type="Shader" path="res://vfx/puff.gdshader" id="6"]
+
+[sub_resource type="FastNoiseLite" id="Noise"]
+frequency = 0.025
+
+[sub_resource type="NoiseTexture2D" id="NoiseTex"]
+width = 128
+height = 128
+seamless = true
+noise = SubResource("Noise")
+
+[sub_resource type="ShaderMaterial" id="BoltMat"]
+render_priority = 4
+shader = ExtResource("2")
+shader_parameter/strength = 0.0
+shader_parameter/color = Color(0.3, 0.5, 1, 1.0)
+
+[sub_resource type="ShaderMaterial" id="SparkBoltMat"]
+render_priority = 5
+shader = ExtResource("2")
+shader_parameter/strength = 0.0
+shader_parameter/color = Color(1, 0.75, 0.2, 1.0)
+
+[sub_resource type="ShaderMaterial" id="FlashMat"]
+render_priority = 4
+shader = ExtResource("3")
+shader_parameter/color = Color(0.55, 0.75, 1, 1.0)
+shader_parameter/ray_width = 0.03
+
+[sub_resource type="QuadMesh" id="FlashQuad"]
+material = SubResource("FlashMat")
+size = Vector2(6.0, 6.0)
+
+[sub_resource type="ShaderMaterial" id="GlowMat"]
+shader = ExtResource("4")
+shader_parameter/strength = 0.0
+shader_parameter/color = Color(0.3, 0.5, 1, 1.0)
+
+[sub_resource type="PlaneMesh" id="GlowMesh"]
+size = Vector2(4.0, 4.0)
+
+[sub_resource type="ShaderMaterial" id="RingMat"]
+shader = ExtResource("5")
+shader_parameter/progress = 1.0
+shader_parameter/color = Color(0.5, 0.7, 1, 1.0)
+shader_parameter/noise = SubResource("NoiseTex")
+
+[sub_resource type="PlaneMesh" id="RingMesh"]
+size = Vector2(5.0, 5.0)
+
+[sub_resource type="Gradient" id="BurstColors"]
+offsets = PackedFloat32Array(0, 0.35, 0.7)
+colors = PackedColorArray(0.3, 0.45, 1, 1, 0.6, 0.75, 1, 1, 1, 1, 1, 1)
+interpolation_mode = 1
+
+[sub_resource type="GradientTexture1D" id="BurstColorsTex"]
+gradient = SubResource("BurstColors")
+width = 128
+
+[sub_resource type="ShaderMaterial" id="BurstMat"]
+render_priority = 3
+shader = ExtResource("6")
+shader_parameter/noise = SubResource("NoiseTex")
+shader_parameter/heat_colors = SubResource("BurstColorsTex")
+shader_parameter/erosion_start = 0.0
+
+[sub_resource type="QuadMesh" id="BurstQuad"]
+material = SubResource("BurstMat")
+size = Vector2(1.4, 1.4)
+
+[sub_resource type="Curve" id="BurstGrow"]
+_data = [Vector2(0, 0.5), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="StandardMaterial3D" id="RayMat"]
+shading_mode = 0
+albedo_color = Color(0.85, 0.92, 1, 1.0)
+disable_receive_shadows = true
+
+[sub_resource type="BoxMesh" id="RayMesh"]
+material = SubResource("RayMat")
+size = Vector3(0.04, 2.0, 0.04)
+
+[sub_resource type="Curve" id="RayShrink"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="ShaderMaterial" id="SparkMat"]
+render_priority = 3
+shader = ExtResource("3")
+shader_parameter/color = Color(1, 0.8, 0.35, 1.0)
+shader_parameter/ray_width = 0.02
+
+[sub_resource type="Gradient" id="SparkLife"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 0.6, 0.2, 0)
+
+[sub_resource type="QuadMesh" id="SparkQuad"]
+material = SubResource("SparkMat")
+size = Vector2(0.2, 0.2)
+
+[node name="Lightning" type="Node3D"]
+script = ExtResource("1")
+shake_strength = 0.0
+
+[node name="Bolt" type="MeshInstance3D" parent="."]
+top_level = true
+material_override = SubResource("BoltMat")
+cast_shadow = 0
+
+[node name="Spark" type="MeshInstance3D" parent="."]
+top_level = true
+material_override = SubResource("SparkBoltMat")
+cast_shadow = 0
+
+[node name="Flash" type="MeshInstance3D" parent="."]
+mesh = SubResource("FlashQuad")
+position = Vector3(0.0, 0.3, 0.0)
+scale = Vector3(0.01, 0.01, 0.01)
+cast_shadow = 0
+
+[node name="Glow" type="MeshInstance3D" parent="."]
+mesh = SubResource("GlowMesh")
+material_override = SubResource("GlowMat")
+position = Vector3(0.0, 0.04, 0.0)
+cast_shadow = 0
+
+[node name="Ring" type="MeshInstance3D" parent="."]
+mesh = SubResource("RingMesh")
+material_override = SubResource("RingMat")
+position = Vector3(0.0, 0.05, 0.0)
+cast_shadow = 0
+
+[node name="Burst" type="CPUParticles3D" parent="."]
+position = Vector3(0.0, 0.3, 0.0)
+emitting = false
+one_shot = true
+explosiveness = 1.0
+cast_shadow = 0
+amount = 18
+lifetime = 0.55
+mesh = SubResource("BurstQuad")
+emission_shape = 1
+emission_sphere_radius = 0.3
+spread = 180.0
+gravity = Vector3(0.0, 1.0, 0.0)
+initial_velocity_min = 2.0
+initial_velocity_max = 4.5
+damping_min = 5.0
+damping_max = 8.0
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_curve = SubResource("BurstGrow")
+
+[node name="Rays" type="CPUParticles3D" parent="."]
+position = Vector3(0.0, 0.4, 0.0)
+emitting = false
+one_shot = true
+explosiveness = 1.0
+cast_shadow = 0
+amount = 14
+lifetime = 0.25
+mesh = SubResource("RayMesh")
+particle_flag_align_y = true
+direction = Vector3(0.0, 1.0, 0.0)
+spread = 100.0
+gravity = Vector3(0.0, 0.0, 0.0)
+initial_velocity_min = 16.0
+initial_velocity_max = 26.0
+damping_min = 50.0
+damping_max = 80.0
+scale_amount_curve = SubResource("RayShrink")
+
+[node name="Sparks" type="CPUParticles3D" parent="."]
+position = Vector3(0.0, 0.2, 0.0)
+emitting = false
+one_shot = true
+explosiveness = 1.0
+cast_shadow = 0
+amount = 24
+lifetime = 0.7
+lifetime_randomness = 0.5
+mesh = SubResource("SparkQuad")
+direction = Vector3(0.0, 1.0, 0.0)
+spread = 80.0
+initial_velocity_min = 2.0
+initial_velocity_max = 6.0
+angle_min = -180.0
+angle_max = 180.0
+color_ramp = SubResource("SparkLife")
+
+[node name="Light" type="OmniLight3D" parent="."]
+position = Vector3(0.0, 2.0, 0.0)
+light_color = Color(0.65, 0.8, 1, 1.0)
+light_energy = 0.0
+omni_range = 14.0

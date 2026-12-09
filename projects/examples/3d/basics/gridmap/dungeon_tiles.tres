@@ -1,0 +1,59 @@
+[gd_resource type="MeshLibrary" format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_window"]
+albedo_color = Color(0.9569, 0.8941, 0.7882, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_muted"]
+albedo_color = Color(0.4902, 0.4157, 0.3529, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_ink"]
+albedo_color = Color(0.1686, 0.1294, 0.1098, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_lilac"]
+albedo_color = Color(0.7843, 0.651, 0.8627, 1)
+
+[sub_resource type="BoxShape3D" id="Block"]
+size = Vector3(2.0, 2.0, 2.0)
+
+[sub_resource type="BoxMesh" id="FloorMesh"]
+material = SubResource("Mat_window")
+size = Vector3(2.0, 2.0, 2.0)
+
+[sub_resource type="BoxMesh" id="WallMesh"]
+material = SubResource("Mat_muted")
+size = Vector3(2.0, 2.0, 2.0)
+
+[sub_resource type="CylinderMesh" id="PillarMesh"]
+material = SubResource("Mat_ink")
+top_radius = 0.4
+bottom_radius = 0.4
+height = 2.0
+
+[sub_resource type="CylinderShape3D" id="PillarShape"]
+radius = 0.4
+height = 2.0
+
+[sub_resource type="BoxMesh" id="CrateMesh"]
+material = SubResource("Mat_lilac")
+size = Vector3(1.6, 1.6, 1.6)
+
+[sub_resource type="BoxShape3D" id="CrateShape"]
+size = Vector3(1.6, 1.6, 1.6)
+
+[resource]
+item/0/name = "Floor"
+item/0/mesh = SubResource("FloorMesh")
+item/0/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/0/shapes = [SubResource("Block"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)]
+item/1/name = "Wall"
+item/1/mesh = SubResource("WallMesh")
+item/1/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/1/shapes = [SubResource("Block"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)]
+item/2/name = "Pillar"
+item/2/mesh = SubResource("PillarMesh")
+item/2/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/2/shapes = [SubResource("PillarShape"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)]
+item/3/name = "Crate"
+item/3/mesh = SubResource("CrateMesh")
+item/3/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+item/3/shapes = [SubResource("CrateShape"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)]

@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" load_steps=4 format=3]
+
+[ext_resource type="Shader" path="res://effects/dissolve.gdshader" id="1"]
+
+[sub_resource type="FastNoiseLite" id="Noise"]
+frequency = 0.08
+
+[sub_resource type="NoiseTexture2D" id="Texture"]
+width = 128
+height = 128
+noise = SubResource("Noise")
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/noise = SubResource("Texture")

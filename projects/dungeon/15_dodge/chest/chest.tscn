@@ -1,0 +1,93 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://chest/chest.gd" id="1"]
+[ext_resource type="Script" path="res://interactable/interactable.gd" id="2"]
+
+[sub_resource type="BoxShape3D" id="ChestShape"]
+size = Vector3(1.4, 1.0, 0.9)
+
+[sub_resource type="StandardMaterial3D" id="Mat_ink"]
+albedo_color = Color(0.1686, 0.1294, 0.1098, 1)
+
+[sub_resource type="BoxMesh" id="Box_1_4_0_7_0_9_ink"]
+material = SubResource("Mat_ink")
+size = Vector3(1.4, 0.7, 0.9)
+
+[sub_resource type="StandardMaterial3D" id="Mat_muted"]
+albedo_color = Color(0.4902, 0.4157, 0.3529, 1)
+
+[sub_resource type="BoxMesh" id="Box_1_4_0_3_0_9_muted"]
+material = SubResource("Mat_muted")
+size = Vector3(1.4, 0.3, 0.9)
+
+[sub_resource type="StandardMaterial3D" id="Mat_accent"]
+albedo_color = Color(0.9098, 0.3333, 0.1843, 1)
+
+[sub_resource type="BoxMesh" id="Box_0_2_0_25_0_1_accent"]
+material = SubResource("Mat_accent")
+size = Vector3(0.2, 0.25, 0.1)
+
+[sub_resource type="BoxShape3D" id="UseShape"]
+size = Vector3(2.0, 1.5, 2.0)
+
+[sub_resource type="Animation" id="Open"]
+resource_name = "open"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LidPivot:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(1.9, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="Lid"]
+_data = {
+&"open": SubResource("Open")
+}
+
+[node name="Chest" type="StaticBody3D"]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+position = Vector3(0.0, 0.5, 0.0)
+shape = SubResource("ChestShape")
+
+[node name="Base" type="MeshInstance3D" parent="."]
+mesh = SubResource("Box_1_4_0_7_0_9_ink")
+position = Vector3(0.0, 0.35, 0.0)
+
+[node name="LidPivot" type="Node3D" parent="."]
+position = Vector3(0.0, 0.7, 0.45)
+
+[node name="Lid" type="MeshInstance3D" parent="LidPivot"]
+mesh = SubResource("Box_1_4_0_3_0_9_muted")
+position = Vector3(0.0, 0.15, -0.45)
+
+[node name="Lock" type="MeshInstance3D" parent="LidPivot"]
+mesh = SubResource("Box_0_2_0_25_0_1_accent")
+position = Vector3(0.0, 0.05, -0.92)
+
+[node name="Interactable" type="Area3D" parent="."]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("2")
+
+[node name="Shape" type="CollisionShape3D" parent="Interactable"]
+position = Vector3(0.0, 0.75, 0.0)
+shape = SubResource("UseShape")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("Lid")
+}
+
+[connection signal="used" from="Interactable" to="." method="_on_interactable_used"]

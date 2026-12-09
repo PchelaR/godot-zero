@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://bow/arrow.gd" id="1"]
+[ext_resource type="StandardMaterial3D" path="res://bow/streak_material.tres" id="2"]
+[ext_resource type="Script" path="res://interactable/interactable.gd" id="3"]
+[ext_resource type="StandardMaterial3D" path="res://materials/accent.tres" id="toon_accent"]
+[ext_resource type="StandardMaterial3D" path="res://materials/ink.tres" id="toon_ink"]
+[ext_resource type="StandardMaterial3D" path="res://materials/muted.tres" id="toon_muted"]
+
+[sub_resource type="BoxMesh" id="StreakMesh"]
+material = ExtResource("2")
+size = Vector3(0.07, 0.07, 1.0)
+
+[sub_resource type="BoxMesh" id="Box_0_05_0_05_0_9_muted"]
+material = ExtResource("toon_muted")
+size = Vector3(0.05, 0.05, 0.9)
+
+[sub_resource type="BoxMesh" id="Box_0_1_0_1_0_14_ink"]
+material = ExtResource("toon_ink")
+size = Vector3(0.1, 0.1, 0.14)
+
+[sub_resource type="BoxMesh" id="Box_0_16_0_02_0_2_accent"]
+material = ExtResource("toon_accent")
+size = Vector3(0.16, 0.02, 0.2)
+
+[sub_resource type="SphereShape3D" id="PickupShape"]
+radius = 0.6
+
+[node name="Arrow" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Streak" type="MeshInstance3D" parent="."]
+mesh = SubResource("StreakMesh")
+scale = Vector3(1.0, 1.0, 0.01)
+
+[node name="Shaft" type="MeshInstance3D" parent="."]
+mesh = SubResource("Box_0_05_0_05_0_9_muted")
+
+[node name="Tip" type="MeshInstance3D" parent="."]
+mesh = SubResource("Box_0_1_0_1_0_14_ink")
+position = Vector3(0.0, 0.0, -0.5)
+
+[node name="Fletching" type="MeshInstance3D" parent="."]
+mesh = SubResource("Box_0_16_0_02_0_2_accent")
+position = Vector3(0.0, 0.0, 0.38)
+
+[node name="Pickup" type="Area3D" parent="."]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("3")
+prompt = "Подобрать стрелу"
+
+[node name="Shape" type="CollisionShape3D" parent="Pickup"]
+shape = SubResource("PickupShape")
+
+[connection signal="used" from="Pickup" to="." method="_on_pickup_used"]

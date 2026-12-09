@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="StandardMaterial3D" path="res://materials/ground.tres" id="toon_ground"]
+[ext_resource type="StandardMaterial3D" path="res://materials/ink.tres" id="toon_ink"]
+[ext_resource type="StandardMaterial3D" path="res://materials/stone.tres" id="toon_stone"]
+
+[sub_resource type="BoxMesh" id="FloorMesh"]
+material = ExtResource("toon_ground")
+size = Vector3(2.0, 1.0, 2.0)
+
+[sub_resource type="BoxShape3D" id="FloorShape"]
+size = Vector3(2.0, 1.0, 2.0)
+
+[sub_resource type="BoxMesh" id="RockMesh"]
+material = ExtResource("toon_stone")
+size = Vector3(2.0, 1.0, 2.0)
+
+[sub_resource type="BoxShape3D" id="RockShape"]
+size = Vector3(2.0, 1.0, 2.0)
+
+[sub_resource type="CylinderMesh" id="PillarMesh"]
+material = ExtResource("toon_ink")
+top_radius = 0.5
+bottom_radius = 0.5
+height = 1.0
+
+[sub_resource type="CylinderShape3D" id="PillarShape"]
+radius = 0.5
+height = 1.0
+
+[node name="Tiles" type="Node3D"]
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+position = Vector3(0.0, 0.0, 0.0)
+mesh = SubResource("FloorMesh")
+
+[node name="Body" type="StaticBody3D" parent="Floor"]
+
+[node name="Shape" type="CollisionShape3D" parent="Floor/Body"]
+shape = SubResource("FloorShape")
+
+[node name="Rock" type="MeshInstance3D" parent="."]
+position = Vector3(3.0, 0.0, 0.0)
+mesh = SubResource("RockMesh")
+
+[node name="Body" type="StaticBody3D" parent="Rock"]
+
+[node name="Shape" type="CollisionShape3D" parent="Rock/Body"]
+shape = SubResource("RockShape")
+
+[node name="Pillar" type="MeshInstance3D" parent="."]
+position = Vector3(6.0, 0.0, 0.0)
+mesh = SubResource("PillarMesh")
+
+[node name="Body" type="StaticBody3D" parent="Pillar"]
+
+[node name="Shape" type="CollisionShape3D" parent="Pillar/Body"]
+shape = SubResource("PillarShape")

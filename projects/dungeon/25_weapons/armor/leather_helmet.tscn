@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_muted"]
+albedo_color = Color(0.4902, 0.4157, 0.3529, 1)
+
+[sub_resource type="CylinderMesh" id="CapMesh"]
+material = SubResource("Mat_muted")
+top_radius = 0.3
+bottom_radius = 0.44
+height = 0.32
+radial_segments = 12
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="Mat_ink"]
+albedo_color = Color(0.1686, 0.1294, 0.1098, 1)
+
+[sub_resource type="BoxMesh" id="Box_0_92_0_08_0_92_ink"]
+material = SubResource("Mat_ink")
+size = Vector3(0.92, 0.08, 0.92)
+
+[node name="LeatherHelmet" type="Node3D"]
+
+[node name="Cap" type="MeshInstance3D" parent="."]
+position = Vector3(0.0, 0.1, 0.0)
+mesh = SubResource("CapMesh")
+
+[node name="Band" type="MeshInstance3D" parent="."]
+mesh = SubResource("Box_0_92_0_08_0_92_ink")
+position = Vector3(0.0, -0.04, 0.0)

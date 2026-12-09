@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="StandardMaterial3D" path="res://materials/ink.tres" id="toon_ink"]
+[ext_resource type="StandardMaterial3D" path="res://materials/muted.tres" id="toon_muted"]
+
+[sub_resource type="CylinderMesh" id="CapMesh"]
+material = ExtResource("toon_muted")
+top_radius = 0.3
+bottom_radius = 0.44
+height = 0.32
+radial_segments = 12
+rings = 1
+
+[sub_resource type="BoxMesh" id="Box_0_92_0_08_0_92_ink"]
+material = ExtResource("toon_ink")
+size = Vector3(0.92, 0.08, 0.92)
+
+[node name="LeatherHelmet" type="Node3D"]
+
+[node name="Cap" type="MeshInstance3D" parent="."]
+position = Vector3(0.0, 0.1, 0.0)
+mesh = SubResource("CapMesh")
+
+[node name="Band" type="MeshInstance3D" parent="."]
+mesh = SubResource("Box_0_92_0_08_0_92_ink")
+position = Vector3(0.0, -0.04, 0.0)

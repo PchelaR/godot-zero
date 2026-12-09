@@ -1,0 +1,101 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://3d/recipes/vfx/aura.gd" id="1"]
+[ext_resource type="Shader" path="res://3d/recipes/vfx/sigil.gdshader" id="2"]
+[ext_resource type="Shader" path="res://3d/recipes/vfx/whirl.gdshader" id="3"]
+[ext_resource type="Shader" path="res://3d/recipes/vfx/flare.gdshader" id="4"]
+
+[sub_resource type="FastNoiseLite" id="Noise"]
+frequency = 0.025
+
+[sub_resource type="NoiseTexture2D" id="NoiseTex"]
+width = 128
+height = 128
+seamless = true
+noise = SubResource("Noise")
+
+[sub_resource type="ShaderMaterial" id="SigilMat"]
+shader = ExtResource("2")
+shader_parameter/reveal = 0.0
+shader_parameter/strength = 0.0
+shader_parameter/color = Color(1, 0.15, 0.2, 1.0)
+
+[sub_resource type="PlaneMesh" id="SigilMesh"]
+size = Vector2(6.0, 6.0)
+
+[sub_resource type="ShaderMaterial" id="FlamesMat"]
+render_priority = 2
+shader = ExtResource("3")
+shader_parameter/strength = 0.0
+shader_parameter/color = Color(0.6, 0.03, 0.08, 1.0)
+shader_parameter/core_color = Color(1, 0.35, 0.4, 1.0)
+shader_parameter/noise = SubResource("NoiseTex")
+shader_parameter/speed = 0.25
+shader_parameter/twist = 0.3
+
+[sub_resource type="CylinderMesh" id="FlamesMesh"]
+top_radius = 3.1
+bottom_radius = 2.8
+height = 1.4
+cap_top = false
+cap_bottom = false
+radial_segments = 48
+
+[sub_resource type="ShaderMaterial" id="EmberMat"]
+render_priority = 3
+shader = ExtResource("4")
+shader_parameter/color = Color(1, 0.3, 0.35, 1.0)
+shader_parameter/ray_width = 0.02
+
+[sub_resource type="Gradient" id="EmberLife"]
+offsets = PackedFloat32Array(0, 0.2, 1)
+colors = PackedColorArray(1, 0.7, 0.7, 0, 1, 0.6, 0.6, 1, 1, 0.1, 0.2, 0)
+
+[sub_resource type="QuadMesh" id="EmberQuad"]
+material = SubResource("EmberMat")
+size = Vector2(0.18, 0.18)
+
+[node name="Aura" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Sigil" type="MeshInstance3D" parent="."]
+mesh = SubResource("SigilMesh")
+material_override = SubResource("SigilMat")
+position = Vector3(0.0, 0.03, 0.0)
+cast_shadow = 0
+
+[node name="Flames" type="MeshInstance3D" parent="."]
+mesh = SubResource("FlamesMesh")
+material_override = SubResource("FlamesMat")
+position = Vector3(0.0, 0.7, 0.0)
+cast_shadow = 0
+
+[node name="Embers" type="CPUParticles3D" parent="."]
+position = Vector3(0.0, 0.2, 0.0)
+emitting = false
+one_shot = false
+explosiveness = 0.0
+cast_shadow = 0
+amount = 40
+lifetime = 2.0
+lifetime_randomness = 0.5
+mesh = SubResource("EmberQuad")
+emission_shape = 6
+emission_ring_axis = Vector3(0.0, 1.0, 0.0)
+emission_ring_radius = 2.8
+emission_ring_inner_radius = 0.6
+emission_ring_height = 0.1
+direction = Vector3(0.0, 1.0, 0.0)
+spread = 15.0
+gravity = Vector3(0.0, 0.4, 0.0)
+initial_velocity_min = 0.4
+initial_velocity_max = 1.2
+angle_min = -180.0
+angle_max = 180.0
+color_ramp = SubResource("EmberLife")
+
+[node name="Light" type="OmniLight3D" parent="."]
+position = Vector3(0.0, 1.0, 0.0)
+light_color = Color(1, 0.25, 0.3, 1.0)
+light_energy = 0.0
+omni_range = 8.0

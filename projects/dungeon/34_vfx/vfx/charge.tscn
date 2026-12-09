@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://vfx/flare.gdshader" id="1"]
+
+[sub_resource type="ShaderMaterial" id="GlowMat"]
+render_priority = 4
+shader = ExtResource("1")
+shader_parameter/color = Color(0.35, 0.75, 1, 1.0)
+shader_parameter/ray_width = 0.04
+
+[sub_resource type="QuadMesh" id="GlowQuad"]
+material = SubResource("GlowMat")
+size = Vector2(0.9, 0.9)
+
+[sub_resource type="ShaderMaterial" id="MoteMat"]
+render_priority = 3
+shader = ExtResource("1")
+shader_parameter/color = Color(0.35, 0.75, 1, 1.0)
+shader_parameter/ray_width = 0.02
+
+[sub_resource type="Gradient" id="MoteLife"]
+offsets = PackedFloat32Array(0, 0.3, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 0.6, 0.85, 1, 0)
+
+[sub_resource type="QuadMesh" id="MoteQuad"]
+material = SubResource("MoteMat")
+size = Vector2(0.15, 0.15)
+
+[node name="Charge" type="Node3D"]
+
+[node name="Glow" type="MeshInstance3D" parent="."]
+mesh = SubResource("GlowQuad")
+visible = false
+cast_shadow = 0
+
+[node name="Gather" type="CPUParticles3D" parent="."]
+emitting = false
+one_shot = false
+explosiveness = 0.0
+cast_shadow = 0
+amount = 20
+lifetime = 0.3
+local_coords = true
+mesh = SubResource("MoteQuad")
+emission_shape = 2
+emission_sphere_radius = 0.6
+gravity = Vector3(0.0, 0.0, 0.0)
+initial_velocity_min = 0.0
+initial_velocity_max = 0.0
+radial_accel_min = -16.0
+radial_accel_max = -10.0
+angle_min = -180.0
+angle_max = 180.0
+color_ramp = SubResource("MoteLife")

@@ -1,0 +1,232 @@
+class_name Hero
+extends CharacterBody3D
+
+@export var speed: float = 5.0
+@export var jump_speed: float = 6.0
+@export var turn_speed: float = 12.0
+@export var knockback: float = 8.0
+@export var friction: float = 30.0
+@export var hold_delay: float = 0.2
+@export var charge_time: float = 1.0
+@export var spin_speed: float = 6.0
+@export var plunge_speed: float = 18.0
+@export var recovery_time: float = 0.4
+@export var shockwave_scene: PackedScene
+@export var block_speed: float = 2.0
+@export var tired_speed: float = 2.5
+@export var climb_speed: float = 2.0
+@export var climb_cost: float = 6.0
+@export var climb_jump_cost: float = 8.0
+@export var climb_jump_speed: float = 6.0
+@export var dodge_cost: float = 8.0
+
+var push: Vector3 = Vector3.ZERO
+var charge: float = -1.0
+var spin_direction: Vector3 = Vector3.ZERO
+var plunging: bool = false
+var recovery: float = 0.0
+var blocking: bool = false
+var climbing: bool = false
+var climb_boost: float = 0.0
+
+@onready var model: Node3D = $Model
+@onready var camera: Camera3D = get_viewport().get_camera_3d()
+@onready var lock_on: LockOn = $LockOn
+@onready var equipment: Equipment = $Equipment
+@onready var reach: Area3D = $Reach
+@onready var blink: AnimationPlayer = $Blink
+@onready var guard: Guard = $Guard
+@onready var dodge: Dodge = $Dodge
+@onready var stamina: Stamina = $Stamina
+@onready var wall_check: RayCast3D = $Model/WallCheck
+@onready var head_check: RayCast3D = $Model/HeadCheck
+@onready var ledge_check: RayCast3D = $Model/LedgeCheck
+
+
+func _physics_process(delta: float) -> void:
+	if climbing:
+		_climb(delta)
+		return
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+	if plunging:
+		velocity = Vector3(0.0, -plunge_speed, 0.0)
+		move_and_slide()
+		if is_on_floor():
+			_land()
+		return
+	recovery = maxf(recovery - delta, 0.0)
+	var can_move: bool = recovery == 0.0
+	if Input.is_action_just_pressed("jump") and is_on_floor() and can_move:
+		velocity.y = jump_speed
+	var input: Vector2 = (
+		Input.get_vector("move_left", "move_right", "move_up", "move_down") if can_move else Vector2.ZERO
+	)
+	var direction: Vector3 = camera.global_basis * Vector3(input.x, 0.0, input.y)
+	direction = Vector3(direction.x, 0.0, direction.z).normalized() * input.length()
+	if _try_climb(direction):
+		return
+	if Input.is_action_just_pressed("dash") and can_move and _can_dodge():
+		var dash_direction: Vector3 = direction.normalized() if direction.length() > 0.1 else model.global_basis.z
+		dodge.start(dash_direction)
+	var wants_block: bool = Input.is_action_pressed("block") and equipment.can_block() and not equipment.is_spinning()
+	if wants_block != blocking:
+		blocking = wants_block
+		guard.active = blocking
+		equipment.guard(blocking)
+		charge = -1.0
+	var current_speed: float = speed
+	if blocking:
+		current_speed = block_speed
+	elif charge > hold_delay:
+		current_speed = 0.0
+	elif stamina.exhausted:
+		current_speed = tired_speed
+	push = push.move_toward(Vector3.ZERO, friction * delta)
+	var move: Vector3 = direction * current_speed
+	if equipment.is_spinning():
+		move = spin_direction * spin_speed
+	if dodge.is_dodging():
+		move = dodge.velocity()
+	velocity.x = move.x + push.x
+	velocity.z = move.z + push.z
+	move_and_slide()
+	if direction.length() > 0.1:
+		var angle: float = atan2(-direction.x, -direction.z)
+		model.rotation.y = lerp_angle(model.rotation.y, angle, turn_speed * delta)
+	if is_instance_valid(lock_on.target):
+		var to_target: Vector3 = lock_on.target.global_position - global_position
+		model.rotation.y = atan2(-to_target.x, -to_target.z)
+	if Input.is_action_just_pressed("lock_on"):
+		lock_on.toggle()
+	if not blocking:
+		_handle_attack(delta)
+	if Input.is_action_just_pressed("use"):
+		_use()
+	if Input.is_action_just_pressed("switch_weapon"):
+		equipment.switch()
+
+
+func _can_dodge() -> bool:
+	return dodge.charges > 0 and not dodge.is_dodging() and stamina.spend(dodge_cost)
+
+
+func _handle_attack(delta: float) -> void:
+	if Input.is_action_just_pressed("attack") and not is_on_floor() and equipment.plunge():
+		plunging = true
+		charge = -1.0
+		return
+	if Input.is_action_just_pressed("attack"):
+		charge = 0.0
+	elif charge >= 0.0 and Input.is_action_pressed("attack"):
+		charge += delta
+		if charge > hold_delay:
+			equipment.hold(charge / charge_time)
+	elif charge >= 0.0:
+		var progress: float = charge / charge_time
+		if progress >= 0.5:
+			spin_direction = -model.global_basis.z
+			equipment.spin(4 if progress >= 1.0 else 2)
+		else:
+			equipment.release()
+			equipment.attack()
+		charge = -1.0
+
+
+func _try_climb(direction: Vector3) -> bool:
+	if direction.length() < 0.1 or blocking or plunging or not stamina.can_use():
+		return false
+	if not wall_check.is_colliding():
+		return false
+	var wall: Node = wall_check.get_collider() as Node
+	var normal: Vector3 = wall_check.get_collision_normal()
+	if wall.is_in_group("no_climb") or absf(normal.y) > 0.3 or direction.normalized().dot(-normal) < 0.7:
+		return false
+	if not head_check.is_colliding() and ledge_check.is_colliding():
+		_climb_onto_ledge()
+		return true
+	climbing = true
+	velocity = Vector3.ZERO
+	charge = -1.0
+	return true
+
+
+func _climb(delta: float) -> void:
+	if not wall_check.is_colliding() or stamina.exhausted or Input.is_action_just_pressed("dash"):
+		_stop_climbing()
+		return
+	var input: Vector2 = Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	var normal: Vector3 = wall_check.get_collision_normal()
+	var facing: Vector3 = -normal
+	model.rotation.y = atan2(normal.x, normal.z)
+	var right: Vector3 = facing.cross(Vector3.UP).normalized()
+	var move: Vector3 = (right * input.x + Vector3.UP * -input.y) * climb_speed
+	climb_boost = maxf(climb_boost - delta, 0.0)
+	if Input.is_action_just_pressed("jump") and climb_boost == 0.0 and stamina.spend(climb_jump_cost):
+		climb_boost = 0.3
+	if climb_boost > 0.0:
+		move = Vector3.UP * climb_jump_speed
+	elif move.length() > 0.1:
+		stamina.spend(climb_cost * delta)
+	if move.y > 0.0 and not head_check.is_colliding() and ledge_check.is_colliding():
+		_climb_onto_ledge()
+		return
+	velocity = move + facing * 0.5
+	move_and_slide()
+	if is_on_floor() and input.y > 0.1:
+		_stop_climbing()
+
+
+func _climb_onto_ledge() -> void:
+	global_position = ledge_check.get_collision_point() + Vector3.UP * 0.9
+	_stop_climbing()
+
+
+func _stop_climbing() -> void:
+	climbing = false
+	climb_boost = 0.0
+	velocity = Vector3.ZERO
+
+
+func _land() -> void:
+	plunging = false
+	recovery = recovery_time
+	equipment.land()
+	var wave: Shockwave = shockwave_scene.instantiate()
+	wave.position = global_position + Vector3.DOWN * 0.8
+	wave.landed.connect(equipment.wear.bind(1))
+	get_parent().add_child(wave)
+
+
+func _use() -> void:
+	for area: Area3D in reach.get_overlapping_areas():
+		var interactable: Interactable = area as Interactable
+		if interactable:
+			interactable.use(self)
+			return
+
+
+func _on_hurtbox_hit(from: Vector3) -> void:
+	var away: Vector3 = global_position - from
+	push = Vector3(away.x, 0.0, away.z).normalized() * knockback
+	blink.play("blink")
+
+
+func _on_guard_blocked(from: Vector3) -> void:
+	var away: Vector3 = global_position - from
+	push = Vector3(away.x, 0.0, away.z).normalized() * knockback * 0.4
+	equipment.absorb()
+
+
+func _on_health_died() -> void:
+	set_physics_process(false)
+	$Hurtbox.set_deferred("monitorable", false)
+	var tween: Tween = create_tween()
+	tween.tween_property(model, "rotation:x", -PI / 2.0, 0.5).set_ease(Tween.EASE_IN)
+	tween.parallel().tween_property(model, "position:y", -0.4, 0.5)
+	tween.tween_interval(1.0)
+	tween.tween_callback(_show_game_over)
+
+
+func _show_game_over() -> void:
+	get_tree().call_group("game_over", "open")

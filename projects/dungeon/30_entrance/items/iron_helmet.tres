@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ArmorData" format=3]
+
+[ext_resource type="Script" path="res://items/armor_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://armor/iron_helmet.tscn" id="2"]
+[ext_resource type="Texture2D" path="res://ui/icons/iron_helmet.svg" id="icon"]
+
+[resource]
+script = ExtResource("1")
+hearts = 2
+title = "Железный шлем"
+description = "Пока надет, у героя на два сердца больше."
+scene = ExtResource("2")
+icon = ExtResource("icon")

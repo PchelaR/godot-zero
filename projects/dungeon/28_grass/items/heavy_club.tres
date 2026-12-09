@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://items/weapon_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://weapons/heavy_club/heavy_club.tscn" id="2"]
+[ext_resource type="Texture2D" path="res://ui/icons/heavy_club.svg" id="icon"]
+
+[resource]
+script = ExtResource("1")
+damage = 4
+attack_speed = 0.45
+two_handed = true
+title = "Тяжёлая дубина"
+description = "Огромная двуручная дубина. Очень медленная и очень сильная."
+max_durability = 25
+scene = ExtResource("2")
+icon = ExtResource("icon")

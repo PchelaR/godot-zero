@@ -1,0 +1,164 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/inventory.gd" id="1"]
+[ext_resource type="Texture2D" path="res://ui/icons/arrows.svg" id="2"]
+[ext_resource type="Texture2D" path="res://ui/icons/iron_sword.svg" id="3"]
+[ext_resource type="Texture2D" path="res://ui/icons/wooden_shield.svg" id="4"]
+[ext_resource type="Texture2D" path="res://ui/icons/traveler_bow.svg" id="5"]
+[ext_resource type="Texture2D" path="res://ui/icons/leather_helmet.svg" id="6"]
+[ext_resource type="PackedScene" path="res://ui/slot.tscn" id="7"]
+[ext_resource type="Theme" path="res://ui/game_theme.tres" id="theme"]
+
+[node name="Inventory" type="CanvasLayer"]
+script = ExtResource("1")
+layer = 2
+process_mode = 3
+arrow_icon = ExtResource("2")
+
+[node name="Screen" type="Control" parent="."]
+theme = ExtResource("theme")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="Screen"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.05, 0.04, 0.8)
+
+[node name="Title" type="Label" parent="Screen"]
+theme_type_variation = &"Heading"
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -240.0
+offset_top = 26.0
+offset_right = 240.0
+offset_bottom = 74.0
+grow_horizontal = 2
+text = "Инвентарь"
+horizontal_alignment = 1
+
+[node name="Tabs" type="TabBar" parent="Screen"]
+focus_mode = 0
+tab_alignment = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -330.0
+offset_top = 86.0
+offset_right = 330.0
+offset_bottom = 132.0
+grow_horizontal = 2
+tab_count = 4
+tab_0/title = "Оружие"
+tab_0/icon = ExtResource("3")
+tab_1/title = "Щиты"
+tab_1/icon = ExtResource("4")
+tab_2/title = "Луки"
+tab_2/icon = ExtResource("5")
+tab_3/title = "Одежда"
+tab_3/icon = ExtResource("6")
+
+[node name="Slots" type="GridContainer" parent="Screen"]
+offset_left = 64.0
+offset_top = 196.0
+offset_right = 684.0
+offset_bottom = 308.0
+columns = 5
+theme_override_constants/h_separation = 14
+
+[node name="Slot1" parent="Screen/Slots" instance=ExtResource("7")]
+
+[node name="Slot2" parent="Screen/Slots" instance=ExtResource("7")]
+
+[node name="Slot3" parent="Screen/Slots" instance=ExtResource("7")]
+
+[node name="Slot4" parent="Screen/Slots" instance=ExtResource("7")]
+
+[node name="Arrows" parent="Screen/Slots" instance=ExtResource("7")]
+
+[node name="Details" type="PanelContainer" parent="Screen"]
+offset_left = 720.0
+offset_top = 176.0
+offset_right = 1100.0
+offset_bottom = 470.0
+
+[node name="Rows" type="VBoxContainer" parent="Screen/Details"]
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Screen/Details/Rows"]
+theme_type_variation = &"Heading"
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 28
+
+[node name="Stats" type="Label" parent="Screen/Details/Rows"]
+theme_type_variation = &"Stat"
+
+[node name="Description" type="Label" parent="Screen/Details/Rows"]
+size_flags_vertical = 3
+autowrap_mode = 3
+custom_minimum_size = Vector2(328, 0)
+
+[node name="Action" type="HBoxContainer" parent="Screen/Details/Rows"]
+theme_override_constants/separation = 10
+
+[node name="Key" type="Label" parent="Screen/Details/Rows/Action"]
+theme_type_variation = &"Key"
+text = "E"
+
+[node name="Text" type="Label" parent="Screen/Details/Rows/Action"]
+
+[node name="Hints" type="HBoxContainer" parent="Screen"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -640.0
+offset_top = -70.0
+offset_right = -52.0
+offset_bottom = -36.0
+grow_horizontal = 0
+grow_vertical = 0
+alignment = 2
+theme_override_constants/separation = 8
+
+[node name="Key1" type="Label" parent="Screen/Hints"]
+theme_type_variation = &"Key"
+text = "A"
+
+[node name="Key2" type="Label" parent="Screen/Hints"]
+theme_type_variation = &"Key"
+text = "D"
+
+[node name="Hint2" type="Label" parent="Screen/Hints"]
+theme_type_variation = &"Soft"
+text = "Выбор"
+
+[node name="Gap2" type="Control" parent="Screen/Hints"]
+custom_minimum_size = Vector2(18, 0)
+
+[node name="Key3" type="Label" parent="Screen/Hints"]
+theme_type_variation = &"Key"
+text = "E"
+
+[node name="Hint3" type="Label" parent="Screen/Hints"]
+theme_type_variation = &"Soft"
+text = "Взять"
+
+[node name="Gap3" type="Control" parent="Screen/Hints"]
+custom_minimum_size = Vector2(18, 0)
+
+[node name="Key4" type="Label" parent="Screen/Hints"]
+theme_type_variation = &"Key"
+text = "I"
+
+[node name="Hint4" type="Label" parent="Screen/Hints"]
+theme_type_variation = &"Soft"
+text = "Закрыть"

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://items/weapon_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://weapons/rusty_sword/rusty_sword.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+damage = 1
+title = "Ржавый меч"
+max_durability = 8
+scene = ExtResource("2")

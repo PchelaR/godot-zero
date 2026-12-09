@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ShieldData" format=3]
+
+[ext_resource type="Script" path="res://items/shield_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://shields/wooden_shield/wooden_shield.tscn" id="2"]
+[ext_resource type="Texture2D" path="res://ui/icons/wooden_shield.svg" id="icon"]
+
+[resource]
+script = ExtResource("1")
+title = "Деревянный щит"
+description = "Простой щит. Отбивает удары спереди, пока не сломается."
+max_durability = 10
+scene = ExtResource("2")
+icon = ExtResource("icon")

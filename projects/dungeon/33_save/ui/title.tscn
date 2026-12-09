@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/title.gd" id="1"]
+[ext_resource type="Theme" path="res://ui/game_theme.tres" id="theme"]
+
+[node name="Title" type="Control"]
+theme = ExtResource("theme")
+script = ExtResource("1")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+first_scene = "res://level/level.tscn"
+
+[node name="Sky" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.45, 0.68, 0.92, 1)
+
+[node name="Ground" type="ColorRect" parent="."]
+anchors_preset = 12
+anchor_top = 0.7
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.38, 0.58, 0.24, 1)
+
+[node name="Center" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Rows" type="VBoxContainer" parent="Center"]
+theme_override_constants/separation = 18
+
+[node name="Name" type="Label" parent="Center/Rows"]
+theme_type_variation = &"Heading"
+theme_type_variation = &"Heading"
+theme_type_variation = &"Heading"
+theme_type_variation = &"Heading"
+theme_type_variation = &"Heading"
+theme_type_variation = &"Heading"
+theme_type_variation = &"Heading"
+theme_type_variation = &"Heading"
+theme_type_variation = &"Heading"
+theme_type_variation = &"Heading"
+text = "DUNGEON ZERO"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.1686, 0.1294, 0.1098, 1)
+theme_override_font_sizes/font_size = 64
+
+[node name="Continue" type="Button" parent="Center/Rows"]
+text = "Продолжить"
+custom_minimum_size = Vector2(260, 48)
+theme_override_font_sizes/font_size = 24
+
+[node name="NewGame" type="Button" parent="Center/Rows"]
+text = "Новая игра"
+custom_minimum_size = Vector2(260, 48)
+theme_override_font_sizes/font_size = 24

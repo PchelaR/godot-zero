@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://items/weapon_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://weapons/great_sword/great_sword.tscn" id="2"]
+[ext_resource type="Texture2D" path="res://ui/icons/great_sword.svg" id="icon"]
+
+[resource]
+script = ExtResource("1")
+damage = 3
+attack_speed = 0.6
+two_handed = true
+title = "Двуручный меч"
+description = "Тяжёлый двуручный меч. Бьёт больно, но медленно. Щит с ним убран."
+max_durability = 20
+scene = ExtResource("2")
+icon = ExtResource("icon")

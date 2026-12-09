@@ -2,6 +2,9 @@ import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import urljoin
+
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "deploy"))
 
@@ -39,6 +42,31 @@ def test_manifest_and_icons(site, page):
 def test_not_found_page_resolves_from_site_root(page):
     assert page("404.html").select_one("head base")["href"] == "/"
     assert page("index.html").select_one("head base") is None
+
+
+@pytest.mark.parametrize(
+    ("old", "new", "carry_progress"),
+    [
+        ("game/maze", "2d/maze/maze", True),
+        ("defense/index", "2d/defense/index", True),
+        ("basics/tilemap", "2d/basics/tilemap", True),
+        ("recipes/attack/topdown/shoot", "2d/recipes/attack/topdown/shoot", True),
+        ("recipes/shaders/screen/crt", "2d/recipes/index", False),
+    ],
+)
+def test_moved_pages_redirect_and_keep_progress(site, page, old, new, carry_progress):
+    html = page(f"{old}.html")
+    target = html.select_one('link[rel="canonical"]')["href"]
+    base = f"https://example.test/course/{old}.html"
+    assert urljoin(base, target) == f"https://example.test/course/{new}.html"
+    assert html.select_one("a")["href"] == target
+    assert "location.search + location.hash" in html.select_one("script").get_text()
+    assert (site / f"{new}.html").is_file()
+    assert f"{old}.html" in precached(site)
+
+    script = (site / "_static/page-moves.js").read_text(encoding="utf-8")
+    moves = json.loads(re.search(r"Object\.entries\((\{.*?\})\)", script).group(1))
+    assert moves.get(old) == (new if carry_progress else None)
 
 
 def test_compress_writes_smaller_gzip_copies(tmp_path):

@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/found_dialog.gd" id="1"]
+[ext_resource type="Theme" path="res://ui/game_theme.tres" id="theme"]
+
+[node name="FoundDialog" type="CanvasLayer" groups=["found_dialog"]]
+script = ExtResource("1")
+layer = 3
+process_mode = 3
+
+[node name="Panel" type="PanelContainer" parent="."]
+theme = ExtResource("theme")
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -160.0
+offset_right = 250.0
+offset_bottom = 160.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Rows" type="VBoxContainer" parent="Panel"]
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="Picture" type="TextureRect" parent="Panel/Rows"]
+custom_minimum_size = Vector2(104, 104)
+size_flags_horizontal = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Panel/Rows"]
+theme_type_variation = &"Heading"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 28
+
+[node name="Description" type="Label" parent="Panel/Rows"]
+custom_minimum_size = Vector2(440, 0)
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Ok" type="Button" parent="Panel/Rows"]
+text = "Ок"
+custom_minimum_size = Vector2(160, 46)
+size_flags_horizontal = 4

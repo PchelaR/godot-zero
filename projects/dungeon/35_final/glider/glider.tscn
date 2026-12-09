@@ -1,0 +1,67 @@
+[gd_scene format=3]
+
+[ext_resource type="StandardMaterial3D" path="res://materials/accent.tres" id="toon_accent"]
+[ext_resource type="StandardMaterial3D" path="res://materials/ink.tres" id="toon_ink"]
+[ext_resource type="StandardMaterial3D" path="res://materials/paper.tres" id="toon_paper"]
+
+[sub_resource type="PrismMesh" id="WingMesh"]
+material = ExtResource("toon_paper")
+size = Vector3(2.4, 1.4, 0.04)
+
+[sub_resource type="BoxMesh" id="Box_0_08_0_05_1_45_accent"]
+material = ExtResource("toon_accent")
+size = Vector3(0.08, 0.05, 1.45)
+
+[sub_resource type="BoxMesh" id="Box_2_4_0_06_0_08_accent"]
+material = ExtResource("toon_accent")
+size = Vector3(2.4, 0.06, 0.08)
+
+[sub_resource type="BoxMesh" id="Box_0_95_0_05_0_05_ink"]
+material = ExtResource("toon_ink")
+size = Vector3(0.95, 0.05, 0.05)
+
+[sub_resource type="BoxMesh" id="Box_0_03_0_45_0_03_ink"]
+material = ExtResource("toon_ink")
+size = Vector3(0.03, 0.45, 0.03)
+
+[sub_resource type="BoxMesh" id="Box_0_12_0_75_0_12_accent"]
+material = ExtResource("toon_accent")
+size = Vector3(0.12, 0.75, 0.12)
+
+[node name="Glider" type="Node3D"]
+
+[node name="Wing" type="MeshInstance3D" parent="."]
+mesh = SubResource("WingMesh")
+rotation_degrees = Vector3(-84.0, 0.0, 0.0)
+position = Vector3(0.0, 0.0, 0.1)
+
+[node name="Spine" type="MeshInstance3D" parent="."]
+mesh = SubResource("Box_0_08_0_05_1_45_accent")
+position = Vector3(0.0, 0.03, 0.1)
+rotation_degrees = Vector3(6.0, 0.0, 0.0)
+
+[node name="Edge" type="MeshInstance3D" parent="."]
+mesh = SubResource("Box_2_4_0_06_0_08_accent")
+position = Vector3(0.0, -0.03, 0.78)
+
+[node name="Bar" type="MeshInstance3D" parent="."]
+mesh = SubResource("Box_0_95_0_05_0_05_ink")
+position = Vector3(0.0, -0.45, 0.1)
+
+[node name="LeftStrut" type="MeshInstance3D" parent="."]
+mesh = SubResource("Box_0_03_0_45_0_03_ink")
+position = Vector3(-0.46, -0.22, 0.1)
+
+[node name="LeftArm" type="MeshInstance3D" parent="."]
+mesh = SubResource("Box_0_12_0_75_0_12_accent")
+position = Vector3(-0.36, -0.82, 0.1)
+rotation_degrees = Vector3(0.0, 0.0, 5.0)
+
+[node name="RightStrut" type="MeshInstance3D" parent="."]
+mesh = SubResource("Box_0_03_0_45_0_03_ink")
+position = Vector3(0.46, -0.22, 0.1)
+
+[node name="RightArm" type="MeshInstance3D" parent="."]
+mesh = SubResource("Box_0_12_0_75_0_12_accent")
+position = Vector3(0.36, -0.82, 0.1)
+rotation_degrees = Vector3(0.0, 0.0, -5.0)

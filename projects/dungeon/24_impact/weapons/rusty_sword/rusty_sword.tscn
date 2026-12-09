@@ -1,0 +1,156 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://weapons/weapon.gd" id="1"]
+[ext_resource type="Script" path="res://hitbox/hitbox.gd" id="2"]
+[ext_resource type="StandardMaterial3D" path="res://effects/trail_material.tres" id="3"]
+
+[sub_resource type="StandardMaterial3D" id="Charged"]
+albedo_color = Color(0.9098, 0.3333, 0.1843, 1)
+emission_enabled = true
+emission = Color(0.9098, 0.3333, 0.1843, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="StandardMaterial3D" id="HalfCharged"]
+albedo_color = Color(0.9098, 0.3333, 0.1843, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_ink"]
+albedo_color = Color(0.1686, 0.1294, 0.1098, 1)
+
+[sub_resource type="BoxMesh" id="Box_0_12_0_12_1_2_ink"]
+material = SubResource("Mat_ink")
+size = Vector3(0.12, 0.12, 1.2)
+
+[sub_resource type="BoxShape3D" id="HitShape"]
+size = Vector3(0.8, 1.2, 1.5)
+
+[sub_resource type="Animation" id="Swing"]
+resource_name = "swing"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pivot:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 1.2, 0), Vector3(0, -1.2, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pivot:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.18),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Pivot/Hitbox:monitoring")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.18),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Spin"]
+resource_name = "spin"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pivot:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, -6.283, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pivot:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.23),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Pivot/Hitbox:monitoring")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.23),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="Moves"]
+_data = {
+&"swing": SubResource("Swing"), &"spin": SubResource("Spin")
+}
+
+[sub_resource type="SphereMesh" id="TrailPuff"]
+material = ExtResource("3")
+radius = 0.06
+height = 0.12
+radial_segments = 6
+rings = 3
+
+[node name="Weapon" type="Node3D"]
+script = ExtResource("1")
+half_material = SubResource("HalfCharged")
+charged_material = SubResource("Charged")
+
+[node name="Pivot" type="Node3D" parent="."]
+visible = false
+
+[node name="Blade" type="MeshInstance3D" parent="Pivot"]
+mesh = SubResource("Box_0_12_0_12_1_2_ink")
+position = Vector3(0.0, 0.0, -0.8999999999999999)
+
+[node name="Hitbox" type="Area3D" parent="Pivot"]
+collision_layer = 0
+collision_mask = 12
+monitoring = false
+monitorable = false
+script = ExtResource("2")
+
+[node name="Shape" type="CollisionShape3D" parent="Pivot/Hitbox"]
+position = Vector3(0.0, 0.0, -0.9)
+shape = SubResource("HitShape")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("Moves")
+}
+
+[node name="Trail" type="CPUParticles3D" parent="Pivot"]
+position = Vector3(0.0, 0.0, -1.5)
+emitting = false
+amount = 40
+lifetime = 0.2
+local_coords = false
+mesh = SubResource("TrailPuff")
+gravity = Vector3(0.0, 0.0, 0.0)
+
+[connection signal="area_entered" from="Pivot/Hitbox" to="Pivot/Hitbox" method="_on_area_entered"]
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

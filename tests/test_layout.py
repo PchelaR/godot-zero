@@ -47,8 +47,10 @@ def test_search_form_points_to_search_page(page):
 
 def test_navigation_contains_chapters(page):
     nav = page("index.html").select_one("nav.site-nav")
-    chapters, reference = nav.select(".caption + ul")
-    links = [a.get_text(strip=True) for a in chapters.select("a")]
+    captions = [caption.get_text(strip=True) for caption in nav.select("p.caption")]
+    assert captions == ["Общее", "2D", "3D", "Справочник"]
+    common, two_d, three_d, reference = nav.select(".caption + ul")
+    links = [a.get_text(strip=True) for a in [*common.select("a"), *two_d.select("a"), *three_d.select("a")]]
     assert "0. Знакомство с Godot" in links
     assert "1. GDScript" in links
     assert "0.1. Движок Godot" in links
@@ -67,49 +69,60 @@ def test_navigation_contains_chapters(page):
     assert "2.7. Экспорт переменных" in links
     assert "2.8. Сигналы" in links
     assert "2.9. Экземпляры сцен из кода" in links
-    assert "3. Разработка простой игры" in links
-    assert "3.1. Замысел игры" in links
-    assert "3.2. Проект и пиксельная графика" in links
-    assert "3.3. Порядок в проекте" in links
-    assert "3.4. Лабиринт" in links
-    assert "3.5. Движение по клеткам" in links
-    assert "3.6. Поворот заранее" in links
-    assert "3.7. Туннель" in links
-    assert "3.8. Анимация героя" in links
-    assert "3.9. Монеты" in links
-    assert "3.10. Счёт" in links
-    assert "3.11. Первый слайм" in links
-    assert "3.12. Режимы слайма" in links
-    assert "3.13. Характеры слаймов" in links
-    assert "3.14. Дом слаймов" in links
-    assert "3.15. Испуг" in links
-    assert "3.16. Кто кого поймал" in links
-    assert "3.17. Жизни" in links
-    assert "3.18. Уровни" in links
-    assert "3.19. Меню, пауза и Game Over" in links
-    assert "3.20. Рекорд" in links
-    assert "3.21. Камера" in links
-    assert "3.22. Звук" in links
-    assert "3.23. Сборка игры" in links
-    assert "4. Разработка игры посложнее" in links
+    assert "4. Разработка простой игры" in links
     assert "4.1. Замысел игры" in links
-    assert "4.13. Солдаты возвращаются" in links
-    assert "4.21. Эффекты" in links
-    assert chapters.select_one('a[href="recipes/index.html"]') is None
-    reference_links = {a.get_text(strip=True) for a in reference.select("a")}
+    assert "4.2. Проект и пиксельная графика" in links
+    assert "4.3. Порядок в проекте" in links
+    assert "4.4. Лабиринт" in links
+    assert "4.5. Движение по клеткам" in links
+    assert "4.6. Поворот заранее" in links
+    assert "4.7. Туннель" in links
+    assert "4.8. Анимация героя" in links
+    assert "4.9. Монеты" in links
+    assert "4.10. Счёт" in links
+    assert "4.11. Первый слайм" in links
+    assert "4.12. Режимы слайма" in links
+    assert "4.13. Характеры слаймов" in links
+    assert "4.14. Дом слаймов" in links
+    assert "4.15. Испуг" in links
+    assert "4.16. Кто кого поймал" in links
+    assert "4.17. Жизни" in links
+    assert "4.18. Уровни" in links
+    assert "4.19. Меню, пауза и Game Over" in links
+    assert "4.20. Рекорд" in links
+    assert "4.21. Камера" in links
+    assert "4.22. Звук" in links
+    assert "4.23. Сборка игры" in links
+    assert "5. Разработка игры посложнее" in links
+    assert "5.1. Замысел игры" in links
+    assert "5.13. Солдаты возвращаются" in links
+    assert "5.21. Эффекты" in links
+    assert "2.11. AnimationPlayer" in links
+    assert "2.15. Сохранение" in links
+    assert "3. Основы 2D" in links
+    assert "3.1. CharacterBody2D" in links
+    assert "3.5. Шейдеры" in links
+    assert "6. Основы 3D" in links
+    assert "6.1. Пространство и Vector3" in links
+    assert "6.10. Шейдеры 3D" in links
+    assert "6.11. Transform3D и локальные оси" in links
+    assert "6.12. Импорт 3D-моделей" in links
+    assert "6.13. Анимация в 3D" in links
+    assert "6.14. Частицы в 3D" in links
+    assert "7. Разработка 3D-игры" in links
+    assert "7.1. Замысел игры" in links
     assert {
-        "Рецепты",
+        "Рецепты 2D",
         "Движение",
         "Платформер",
         "Враги",
         "Камера",
         "Атака",
         "Строительство",
-        "Шейдеры",
         "Восемь направлений",
-        "Глоссарий",
-        "Трофеи",
-    } <= reference_links
+    } <= set(links)
+    assert "Шейдеры" not in links
+    assert {a.get_text(strip=True) for a in reference.select("a")} == {"Глоссарий", "Трофеи"}
 
 
 def test_current_page_is_marked(page):
@@ -147,7 +160,7 @@ def test_mobile_menu_toggle(page):
 
 def test_cards_on_index(page):
     cards = page("index.html").select(".sd-card")
-    assert len(cards) == 6
+    assert len(cards) == 10
 
 
 def test_chapter_links_glossary(page):
@@ -313,16 +326,16 @@ def test_brand_logo_and_favicons(site, page):
 
 
 def test_game_section_has_intro(site, page):
-    html = page("game/design.html")
+    html = page("2d/maze/design.html")
     intro = html.select_one("div.game-intro")
     assert intro is not None
     images = intro.select("img")
     assert len(images) == 2
     for image in images:
-        assert (site / "game" / image["src"]).resolve().is_file()
+        assert (site / "2d" / "maze" / image["src"]).resolve().is_file()
 
 
-@pytest.mark.parametrize("name", ["intro/godot", "basics/script_and_node", "game/design", "game/project"])
+@pytest.mark.parametrize("name", ["intro/godot", "basics/script_and_node", "2d/maze/design", "2d/maze/project"])
 def test_fun_fact_blocks(page, name):
     block = page(f"{name}.html").select_one("div.fun-fact")
     assert block is not None
@@ -330,7 +343,7 @@ def test_fun_fact_blocks(page, name):
 
 
 def test_game_demo_uses_project_pack(site, page):
-    demo = page("game/maze.html").select_one("div.godot-demo")
+    demo = page("2d/maze/maze.html").select_one("div.godot-demo")
     assert demo["data-src"].endswith("_static/godot/index.html?pack=maze-04_maze.pck")
     shell = (site / "_static" / "godot" / "index.html").read_text(encoding="utf-8")
     assert 'get("pack")' in shell
@@ -344,13 +357,13 @@ def test_theme_stylesheet_loads_last(page):
 
 
 def test_demo_hint_matches_demo_kind(page):
-    game = page("game/maze.html").select_one("p.godot-demo-hint")
+    game = page("2d/maze/maze.html").select_one("p.godot-demo-hint")
     assert game.select_one(".godot-demo-mouse") is None
     assert "камеры" not in game.get_text()
 
 
 def test_game_demo_matches_game_screen(page):
-    screen = page("game/score.html").select_one("div.godot-demo-screen")
+    screen = page("2d/maze/score.html").select_one("div.godot-demo-screen")
     assert "aspect-ratio: 400 / 256" in screen["style"]
 
 

@@ -1,0 +1,69 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://3d/recipes/vfx/floor.gdshader" id="1"]
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 1
+background_color = Color(0.05, 0.055, 0.07, 1.0)
+ambient_light_source = 2
+ambient_light_color = Color(0.55, 0.6, 0.8, 1.0)
+ambient_light_energy = 0.45
+glow_enabled = true
+glow_levels/1 = 1.0
+glow_levels/2 = 1.0
+glow_levels/3 = 1.0
+glow_levels/4 = 1.0
+glow_levels/5 = 0.0
+glow_intensity = 1.4
+glow_strength = 1.2
+glow_blend_mode = 0
+glow_hdr_threshold = 0.55
+
+[sub_resource type="ShaderMaterial" id="FloorMat"]
+shader = ExtResource("1")
+
+[sub_resource type="PlaneMesh" id="GroundMesh"]
+material = SubResource("FloorMat")
+size = Vector2(30, 30)
+
+[sub_resource type="StandardMaterial3D" id="StoneMat"]
+albedo_color = Color(0.2, 0.2, 0.24, 1.0)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="PillarMesh"]
+material = SubResource("StoneMat")
+size = Vector3(0.8, 3.0, 0.8)
+
+[node name="Stage" type="Node3D"]
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-55.0, -30.0, 0.0)
+light_energy = 0.35
+shadow_enabled = true
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+mesh = SubResource("GroundMesh")
+
+[node name="Pillar1" type="MeshInstance3D" parent="."]
+mesh = SubResource("PillarMesh")
+position = Vector3(-6.0, 1.5, -5.0)
+
+[node name="Pillar2" type="MeshInstance3D" parent="."]
+mesh = SubResource("PillarMesh")
+position = Vector3(6.0, 1.5, -5.0)
+
+[node name="Pillar3" type="MeshInstance3D" parent="."]
+mesh = SubResource("PillarMesh")
+position = Vector3(-8.0, 1.5, 0.0)
+
+[node name="Pillar4" type="MeshInstance3D" parent="."]
+mesh = SubResource("PillarMesh")
+position = Vector3(8.0, 1.5, 0.0)
+
+[node name="Camera" type="Camera3D" parent="."]
+position = Vector3(0.0, 6.5, 9.5)
+rotation_degrees = Vector3(-33.0, 0.0, 0.0)
+fov = 55.0

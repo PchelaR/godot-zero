@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://items/weapon_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://weapons/spear/spear.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+damage = 2
+attack_speed = 1.4
+two_handed = true
+title = "Копьё"
+max_durability = 18
+scene = ExtResource("2")

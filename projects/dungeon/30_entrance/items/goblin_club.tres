@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://items/weapon_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://weapons/goblin_club/goblin_club.tscn" id="2"]
+[ext_resource type="Texture2D" path="res://ui/icons/goblin_club.svg" id="icon"]
+
+[resource]
+script = ExtResource("1")
+damage = 1
+attack_speed = 0.8
+two_handed = false
+title = "Дубина гоблина"
+description = "Грубая дубина гоблина."
+max_durability = 30
+scene = ExtResource("2")
+icon = ExtResource("icon")

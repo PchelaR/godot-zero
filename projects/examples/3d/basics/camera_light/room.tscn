@@ -1,0 +1,126 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://3d/basics/camera_light/torch.gd" id="1"]
+[ext_resource type="Script" path="res://3d/basics/camera_light/orbit.gd" id="2"]
+[ext_resource type="Script" path="res://3d/basics/camera_light/projection_switch.gd" id="3"]
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 1
+background_color = Color(0.9922, 0.9569, 0.8902, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.12
+
+[sub_resource type="StandardMaterial3D" id="Mat_window"]
+albedo_color = Color(0.9569, 0.8941, 0.7882, 1)
+
+[sub_resource type="BoxMesh" id="Box_10_1_10_window"]
+material = SubResource("Mat_window")
+size = Vector3(10.0, 1.0, 10.0)
+
+[sub_resource type="BoxShape3D" id="Box_10_1_10_shape"]
+size = Vector3(10.0, 1.0, 10.0)
+
+[sub_resource type="StandardMaterial3D" id="Mat_muted"]
+albedo_color = Color(0.4902, 0.4157, 0.3529, 1)
+
+[sub_resource type="BoxMesh" id="Box_10_2_0_4_muted"]
+material = SubResource("Mat_muted")
+size = Vector3(10.0, 2.0, 0.4)
+
+[sub_resource type="BoxMesh" id="Box_10_0_6_0_4_muted"]
+material = SubResource("Mat_muted")
+size = Vector3(10.0, 0.6, 0.4)
+
+[sub_resource type="BoxMesh" id="Box_0_4_2_10_muted"]
+material = SubResource("Mat_muted")
+size = Vector3(0.4, 2.0, 10.0)
+
+[sub_resource type="StandardMaterial3D" id="Mat_ink"]
+albedo_color = Color(0.1686, 0.1294, 0.1098, 1)
+
+[sub_resource type="BoxMesh" id="Box_1_2_1_ink"]
+material = SubResource("Mat_ink")
+size = Vector3(1.0, 2.0, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="Mat_lilac"]
+albedo_color = Color(0.7843, 0.651, 0.8627, 1)
+
+[sub_resource type="SphereMesh" id="Ball"]
+material = SubResource("Mat_lilac")
+radius = 0.5
+height = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_accent"]
+albedo_color = Color(0.9098, 0.3333, 0.1843, 1)
+
+[sub_resource type="BoxMesh" id="Box_0_2_0_4_0_2_accent"]
+material = SubResource("Mat_accent")
+size = Vector3(0.2, 0.4, 0.2)
+
+[node name="Room" type="Node3D"]
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+
+[node name="Floor" type="StaticBody3D" parent="."]
+position = Vector3(0.0, -0.5, 0.0)
+
+[node name="Shape" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("Box_10_1_10_shape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource("Box_10_1_10_window")
+
+[node name="North" type="MeshInstance3D" parent="."]
+mesh = SubResource("Box_10_2_0_4_muted")
+position = Vector3(0.0, 1.0, -5.0)
+
+[node name="South" type="MeshInstance3D" parent="."]
+mesh = SubResource("Box_10_0_6_0_4_muted")
+position = Vector3(0.0, 0.3, 5.0)
+
+[node name="West" type="MeshInstance3D" parent="."]
+mesh = SubResource("Box_0_4_2_10_muted")
+position = Vector3(-5.0, 1.0, 0.0)
+
+[node name="East" type="MeshInstance3D" parent="."]
+mesh = SubResource("Box_0_4_2_10_muted")
+position = Vector3(5.0, 1.0, 0.0)
+
+[node name="Pillar" type="MeshInstance3D" parent="."]
+mesh = SubResource("Box_1_2_1_ink")
+position = Vector3(-1.5, 1.0, -1.0)
+
+[node name="Ball" type="MeshInstance3D" parent="."]
+position = Vector3(2.0, 0.5, 1.5)
+mesh = SubResource("Ball")
+
+[node name="TorchHolder" type="MeshInstance3D" parent="."]
+mesh = SubResource("Box_0_2_0_4_0_2_accent")
+position = Vector3(-2.0, 1.6, -4.6)
+
+[node name="Torch" type="OmniLight3D" parent="."]
+position = Vector3(-2.0, 1.6, -4.2)
+light_color = Color(1, 0.72, 0.45, 1)
+light_energy = 2.0
+omni_range = 7.0
+shadow_enabled = true
+script = ExtResource("1")
+
+[node name="Spot" type="SpotLight3D" parent="."]
+position = Vector3(2.0, 4.0, 1.5)
+rotation_degrees = Vector3(-90.0, 0.0, 0.0)
+light_energy = 4.0
+spot_range = 6.0
+spot_angle = 22.0
+shadow_enabled = true
+
+[node name="Pivot" type="Node3D" parent="."]
+script = ExtResource("2")
+
+[node name="Camera" type="Camera3D" parent="Pivot"]
+position = Vector3(0.0, 7.0, 8.0)
+rotation_degrees = Vector3(-40.0, 0.0, 0.0)
+size = 13.0
+script = ExtResource("3")

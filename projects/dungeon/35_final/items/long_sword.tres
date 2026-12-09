@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://items/weapon_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://weapons/long_sword/long_sword.tscn" id="2"]
+[ext_resource type="Texture2D" path="res://ui/icons/long_sword.svg" id="icon"]
+
+[resource]
+script = ExtResource("1")
+damage = 2
+attack_speed = 0.9
+two_handed = false
+title = "Длинный меч"
+description = "Длиннее обычного — бьёт дальше."
+max_durability = 12
+scene = ExtResource("2")
+icon = ExtResource("icon")

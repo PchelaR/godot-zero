@@ -25,9 +25,10 @@ def display_name(path: Path) -> str:
 
 def build_example(directive: SphinxDirective, name: str) -> list[nodes.Node]:
     root = Path(directive.config.godot_projects_dir)
-    script = root / "examples" / (name if name.endswith(".gdshader") else f"{name}.gd")
-    if not script.is_file() and (root / f"{name}.gd").is_file():
-        script = root / f"{name}.gd"
+    file_name = name if name.endswith(".gdshader") else f"{name}.gd"
+    script = root / "examples" / file_name
+    if not script.is_file() and (root / file_name).is_file():
+        script = root / file_name
     shader = root / "examples" / f"{name}.gdshader"
     if not script.is_file() and shader.is_file():
         script = shader

@@ -1,0 +1,322 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="FontFile" path="res://ui/fonts/rubik_regular.ttf" id="regular"]
+
+[sub_resource type="FontVariation" id="Bold"]
+base_font = ExtResource("regular")
+variation_embolden = 0.7
+
+[sub_resource type="StyleBoxFlat" id="Panel"]
+content_margin_left = 26.0
+content_margin_top = 22.0
+content_margin_right = 26.0
+content_margin_bottom = 22.0
+bg_color = Color(0.07, 0.08, 0.07, 0.82)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="Button"]
+content_margin_left = 20.0
+content_margin_top = 9.0
+content_margin_right = 20.0
+content_margin_bottom = 9.0
+bg_color = Color(1, 1, 1, 0.1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="ButtonHover"]
+content_margin_left = 20.0
+content_margin_top = 9.0
+content_margin_right = 20.0
+content_margin_bottom = 9.0
+bg_color = Color(1, 1, 1, 0.18)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="ButtonPressed"]
+content_margin_left = 20.0
+content_margin_top = 9.0
+content_margin_right = 20.0
+content_margin_bottom = 9.0
+bg_color = Color(0.9098, 0.3333, 0.1843, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="ButtonFocus"]
+content_margin_left = 20.0
+content_margin_top = 9.0
+content_margin_right = 20.0
+content_margin_bottom = 9.0
+bg_color = Color(1, 1, 1, 0.12)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="ButtonDisabled"]
+content_margin_left = 20.0
+content_margin_top = 9.0
+content_margin_right = 20.0
+content_margin_bottom = 9.0
+bg_color = Color(1, 1, 1, 0.05)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="Slot"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 22.0
+bg_color = Color(0, 0, 0, 0.45)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="SlotHover"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 22.0
+bg_color = Color(1, 1, 1, 0.1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="SlotFocus"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 22.0
+bg_color = Color(1, 1, 1, 0.2)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="SlotWorn"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 22.0
+bg_color = Color(0.9098, 0.3333, 0.1843, 0.55)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="SlotWornHover"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 22.0
+bg_color = Color(0.9098, 0.3333, 0.1843, 0.7)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="Tab"]
+content_margin_left = 16.0
+content_margin_top = 7.0
+content_margin_right = 16.0
+content_margin_bottom = 7.0
+bg_color = Color(0, 0, 0, 0)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="TabHover"]
+content_margin_left = 16.0
+content_margin_top = 7.0
+content_margin_right = 16.0
+content_margin_bottom = 7.0
+bg_color = Color(1, 1, 1, 0.08)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="TabSelected"]
+content_margin_left = 16.0
+content_margin_top = 7.0
+content_margin_right = 16.0
+content_margin_bottom = 7.0
+bg_color = Color(1, 1, 1, 0.16)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="Prompt"]
+content_margin_left = 20.0
+content_margin_top = 8.0
+content_margin_right = 20.0
+content_margin_bottom = 8.0
+bg_color = Color(0.07, 0.08, 0.07, 0.82)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="Key"]
+content_margin_left = 9.0
+content_margin_top = 1.0
+content_margin_right = 9.0
+content_margin_bottom = 1.0
+bg_color = Color(0.9922, 0.9569, 0.8902, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="BarBack"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0, 0, 0, 0.55)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="BarFill"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.9098, 0.3333, 0.1843, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="WearBack"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0, 0, 0, 0.55)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="WearFill"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.49, 0.76, 0.35, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 6
+
+[resource]
+default_font = ExtResource("regular")
+default_font_size = 20
+Label/colors/font_color = Color(0.9922, 0.9569, 0.8902, 1)
+Button/fonts/font = SubResource("Bold")
+Button/colors/font_color = Color(0.9922, 0.9569, 0.8902, 1)
+Button/colors/font_hover_color = Color(0.9922, 0.9569, 0.8902, 1)
+Button/colors/font_focus_color = Color(0.9922, 0.9569, 0.8902, 1)
+Button/colors/font_pressed_color = Color(0.9922, 0.9569, 0.8902, 1)
+Button/colors/font_hover_pressed_color = Color(0.9922, 0.9569, 0.8902, 1)
+Button/colors/font_disabled_color = Color(0.9922, 0.9569, 0.8902, 0.35)
+Button/colors/icon_disabled_color = Color(1, 1, 1, 0.35)
+Button/styles/normal = SubResource("Button")
+Button/styles/hover = SubResource("ButtonHover")
+Button/styles/pressed = SubResource("ButtonPressed")
+Button/styles/focus = SubResource("ButtonFocus")
+Button/styles/disabled = SubResource("ButtonDisabled")
+PanelContainer/styles/panel = SubResource("Panel")
+TabBar/fonts/font = SubResource("Bold")
+TabBar/colors/font_selected_color = Color(0.9922, 0.9569, 0.8902, 1)
+TabBar/colors/font_unselected_color = Color(0.9922, 0.9569, 0.8902, 0.65)
+TabBar/colors/font_hovered_color = Color(0.9922, 0.9569, 0.8902, 1)
+TabBar/constants/h_separation = 10
+TabBar/constants/icon_max_width = 30
+TabBar/styles/tab_selected = SubResource("TabSelected")
+TabBar/styles/tab_unselected = SubResource("Tab")
+TabBar/styles/tab_hovered = SubResource("TabHover")
+TabBar/styles/tab_focus = SubResource("TabHover")
+ProgressBar/styles/background = SubResource("BarBack")
+ProgressBar/styles/fill = SubResource("BarFill")
+Heading/base_type = &"Label"
+Heading/fonts/font = SubResource("Bold")
+Heading/font_sizes/font_size = 34
+Soft/base_type = &"Label"
+Soft/colors/font_color = Color(0.9922, 0.9569, 0.8902, 0.65)
+Soft/font_sizes/font_size = 18
+Stat/base_type = &"Label"
+Stat/colors/font_color = Color(0.98, 0.78, 0.45, 1)
+Stat/fonts/font = SubResource("Bold")
+Stat/font_sizes/font_size = 18
+HudText/base_type = &"Label"
+HudText/colors/font_color = Color(0.9922, 0.9569, 0.8902, 1)
+HudText/colors/font_shadow_color = Color(0, 0, 0, 0.5)
+HudText/constants/shadow_offset_x = 0
+HudText/constants/shadow_offset_y = 2
+HudText/fonts/font = SubResource("Bold")
+Prompt/base_type = &"Label"
+Prompt/fonts/font = SubResource("Bold")
+Prompt/styles/normal = SubResource("Prompt")
+Key/base_type = &"Label"
+Key/colors/font_color = Color(0.1686, 0.1294, 0.1098, 1)
+Key/fonts/font = SubResource("Bold")
+Key/font_sizes/font_size = 16
+Key/styles/normal = SubResource("Key")
+Count/base_type = &"Label"
+Count/colors/font_color = Color(0.9922, 0.9569, 0.8902, 1)
+Count/colors/font_shadow_color = Color(0, 0, 0, 0.6)
+Count/constants/shadow_offset_x = 0
+Count/constants/shadow_offset_y = 1
+Count/fonts/font = SubResource("Bold")
+Count/font_sizes/font_size = 17
+Slot/base_type = &"Button"
+Slot/styles/normal = SubResource("Slot")
+Slot/styles/hover = SubResource("SlotHover")
+Slot/styles/pressed = SubResource("SlotFocus")
+Slot/styles/focus = SubResource("SlotFocus")
+Slot/styles/disabled = SubResource("Slot")
+SlotWorn/base_type = &"Slot"
+SlotWorn/styles/normal = SubResource("SlotWorn")
+SlotWorn/styles/hover = SubResource("SlotWornHover")
+SlotWorn/styles/disabled = SubResource("SlotWorn")
+Wear/base_type = &"ProgressBar"
+Wear/styles/background = SubResource("WearBack")
+Wear/styles/fill = SubResource("WearFill")

@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_window"]
+albedo_color = Color(0.9569, 0.8941, 0.7882, 1)
+
+[sub_resource type="BoxMesh" id="FloorMesh"]
+material = SubResource("Mat_window")
+size = Vector3(2.0, 1.0, 2.0)
+
+[sub_resource type="BoxShape3D" id="FloorShape"]
+size = Vector3(2.0, 1.0, 2.0)
+
+[sub_resource type="StandardMaterial3D" id="Mat_muted"]
+albedo_color = Color(0.4902, 0.4157, 0.3529, 1)
+
+[sub_resource type="BoxMesh" id="RockMesh"]
+material = SubResource("Mat_muted")
+size = Vector3(2.0, 1.0, 2.0)
+
+[sub_resource type="BoxShape3D" id="RockShape"]
+size = Vector3(2.0, 1.0, 2.0)
+
+[sub_resource type="StandardMaterial3D" id="Mat_ink"]
+albedo_color = Color(0.1686, 0.1294, 0.1098, 1)
+
+[sub_resource type="CylinderMesh" id="PillarMesh"]
+material = SubResource("Mat_ink")
+top_radius = 0.5
+bottom_radius = 0.5
+height = 1.0
+
+[sub_resource type="CylinderShape3D" id="PillarShape"]
+radius = 0.5
+height = 1.0
+
+[node name="Tiles" type="Node3D"]
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+position = Vector3(0.0, 0.0, 0.0)
+mesh = SubResource("FloorMesh")
+
+[node name="Body" type="StaticBody3D" parent="Floor"]
+
+[node name="Shape" type="CollisionShape3D" parent="Floor/Body"]
+shape = SubResource("FloorShape")
+
+[node name="Rock" type="MeshInstance3D" parent="."]
+position = Vector3(3.0, 0.0, 0.0)
+mesh = SubResource("RockMesh")
+
+[node name="Body" type="StaticBody3D" parent="Rock"]
+
+[node name="Shape" type="CollisionShape3D" parent="Rock/Body"]
+shape = SubResource("RockShape")
+
+[node name="Pillar" type="MeshInstance3D" parent="."]
+position = Vector3(6.0, 0.0, 0.0)
+mesh = SubResource("PillarMesh")
+
+[node name="Body" type="StaticBody3D" parent="Pillar"]
+
+[node name="Shape" type="CollisionShape3D" parent="Pillar/Body"]
+shape = SubResource("PillarShape")

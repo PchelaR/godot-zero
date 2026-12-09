@@ -166,6 +166,13 @@ BUTTONS = {
     "jump": "Прыжок",
     "handbrake": "Ручник",
     "accelerate": "Газ",
+    "use": "Действие",
+    "switch_weapon": "Смена",
+    "block": "Щит",
+    "crouch": "Красться",
+    "lock_on": "Фиксация",
+    "bow": "Лук",
+    "inventory": "Инвентарь",
     "ui_accept": "Действие",
     "dash": "Рывок",
     "pause": "Пауза",
@@ -213,11 +220,9 @@ def scene_scripts(root: Path, scene: Path) -> list[Path]:
 
 
 def has_camera(root: Path, scene: Path) -> bool:
-    return any(
-        'type="Camera2D"' in path.read_text(encoding="utf-8")
-        for path in scene_files(root, scene)
-        if path.suffix == ".tscn"
-    )
+    cameras = ('type="Camera2D"', 'type="Camera3D"')
+    texts = [path.read_text(encoding="utf-8") for path in scene_files(root, scene) if path.suffix == ".tscn"]
+    return any(camera in text for text in texts for camera in cameras)
 
 
 def project_scripts(project: Path) -> list[Path]:

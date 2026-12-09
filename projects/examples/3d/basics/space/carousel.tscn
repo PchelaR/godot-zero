@@ -1,0 +1,82 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://3d/basics/space/carousel.gd" id="1"]
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 1
+background_color = Color(0.9922, 0.9569, 0.8902, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.45
+
+[sub_resource type="StandardMaterial3D" id="Mat_window"]
+albedo_color = Color(0.9569, 0.8941, 0.7882, 1)
+
+[sub_resource type="BoxMesh" id="Box_16_1_12_window"]
+material = SubResource("Mat_window")
+size = Vector3(16.0, 1.0, 12.0)
+
+[sub_resource type="BoxShape3D" id="Box_16_1_12_shape"]
+size = Vector3(16.0, 1.0, 12.0)
+
+[sub_resource type="StandardMaterial3D" id="Mat_muted"]
+albedo_color = Color(0.4902, 0.4157, 0.3529, 1)
+
+[sub_resource type="CylinderMesh" id="Post"]
+material = SubResource("Mat_muted")
+top_radius = 0.3
+bottom_radius = 0.3
+height = 1.5
+
+[sub_resource type="StandardMaterial3D" id="Mat_ink"]
+albedo_color = Color(0.1686, 0.1294, 0.1098, 1)
+
+[sub_resource type="BoxMesh" id="Box_3_0_1_0_1_ink"]
+material = SubResource("Mat_ink")
+size = Vector3(3.0, 0.1, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_accent"]
+albedo_color = Color(0.9098, 0.3333, 0.1843, 1)
+
+[sub_resource type="BoxMesh" id="Box_0_8_0_8_0_8_accent"]
+material = SubResource("Mat_accent")
+size = Vector3(0.8, 0.8, 0.8)
+
+[node name="Carousel" type="Node3D"]
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-55.0, -35.0, 0.0)
+light_energy = 0.9
+shadow_enabled = true
+
+[node name="Camera" type="Camera3D" parent="."]
+position = Vector3(0.0, 4.5, 7.0)
+rotation_degrees = Vector3(-28.0, 0.0, 0.0)
+
+[node name="Floor" type="StaticBody3D" parent="."]
+position = Vector3(0.0, -0.5, 0.0)
+
+[node name="Shape" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("Box_16_1_12_shape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource("Box_16_1_12_window")
+
+[node name="Post" type="MeshInstance3D" parent="."]
+position = Vector3(0.0, 0.75, 0.0)
+mesh = SubResource("Post")
+
+[node name="Pivot" type="Node3D" parent="."]
+position = Vector3(0.0, 1.5, 0.0)
+script = ExtResource("1")
+
+[node name="Arm" type="MeshInstance3D" parent="Pivot"]
+mesh = SubResource("Box_3_0_1_0_1_ink")
+position = Vector3(1.5, 0.0, 0.0)
+
+[node name="Cube" type="MeshInstance3D" parent="Pivot"]
+mesh = SubResource("Box_0_8_0_8_0_8_accent")
+position = Vector3(3.0, 0.0, 0.0)

@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://dungeon/torch.gd" id="1"]
+[ext_resource type="StandardMaterial3D" path="res://materials/ink.tres" id="toon_ink"]
+[ext_resource type="StandardMaterial3D" path="res://materials/muted.tres" id="toon_muted"]
+
+[sub_resource type="BoxMesh" id="Box_0_14_1_4_0_14_muted"]
+material = ExtResource("toon_muted")
+size = Vector3(0.14, 1.4, 0.14)
+
+[sub_resource type="BoxMesh" id="Box_0_4_0_15_0_4_ink"]
+material = ExtResource("toon_ink")
+size = Vector3(0.4, 0.15, 0.4)
+
+[sub_resource type="StandardMaterial3D" id="TorchFire"]
+shading_mode = 0
+albedo_color = Color(1, 0.6, 0.2, 1)
+
+[sub_resource type="CylinderMesh" id="TorchFlame"]
+material = SubResource("TorchFire")
+top_radius = 0.0
+bottom_radius = 0.18
+height = 0.45
+radial_segments = 6
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="EmberMat"]
+shading_mode = 0
+albedo_color = Color(1, 0.75, 0.3, 1)
+
+[sub_resource type="BoxMesh" id="EmberMesh"]
+material = SubResource("EmberMat")
+size = Vector3(0.04, 0.04, 0.04)
+
+[node name="Torch" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Stick" type="MeshInstance3D" parent="."]
+mesh = SubResource("Box_0_14_1_4_0_14_muted")
+position = Vector3(0.0, 0.7, 0.0)
+
+[node name="Bowl" type="MeshInstance3D" parent="."]
+mesh = SubResource("Box_0_4_0_15_0_4_ink")
+position = Vector3(0.0, 1.45, 0.0)
+
+[node name="Flame" type="MeshInstance3D" parent="."]
+position = Vector3(0.0, 1.72, 0.0)
+mesh = SubResource("TorchFlame")
+cast_shadow = 0
+
+[node name="Light" type="OmniLight3D" parent="."]
+position = Vector3(0.0, 2.0, 0.0)
+light_color = Color(1, 0.66, 0.35, 1)
+light_energy = 2.0
+omni_range = 8.0
+
+[node name="Embers" type="CPUParticles3D" parent="."]
+position = Vector3(0.0, 1.8, 0.0)
+amount = 6
+lifetime = 1.2
+mesh = SubResource("EmberMesh")
+direction = Vector3(0.0, 1.0, 0.0)
+spread = 25.0
+gravity = Vector3(0.0, 0.6, 0.0)
+initial_velocity_min = 0.3
+initial_velocity_max = 0.8
+emission_shape = 1
+emission_sphere_radius = 0.1

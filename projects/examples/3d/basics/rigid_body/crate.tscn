@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[sub_resource type="BoxShape3D" id="CrateShape"]
+size = Vector3(1.0, 1.0, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="Mat_muted"]
+albedo_color = Color(0.4902, 0.4157, 0.3529, 1)
+
+[sub_resource type="BoxMesh" id="CrateMesh"]
+material = SubResource("Mat_muted")
+size = Vector3(1.0, 1.0, 1.0)
+
+[node name="Crate" type="RigidBody3D"]
+mass = 1.0
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+shape = SubResource("CrateShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("CrateMesh")

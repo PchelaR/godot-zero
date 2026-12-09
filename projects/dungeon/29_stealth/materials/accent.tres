@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+diffuse_mode = 3
+specular_mode = 2
+disable_receive_shadows = true
+albedo_color = Color(0.9098, 0.3333, 0.1843, 1)
+roughness = 0.02

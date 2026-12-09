@@ -1,0 +1,129 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://boss/boss.gd" id="1"]
+[ext_resource type="PackedScene" path="res://shockwave/shockwave.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://enemy/enemy_guard.tscn" id="3"]
+[ext_resource type="StandardMaterial3D" path="res://effects/windup_glow.tres" id="4"]
+[ext_resource type="StandardMaterial3D" path="res://effects/hit_flash.tres" id="5"]
+[ext_resource type="ShaderMaterial" path="res://effects/dissolve.tres" id="6"]
+[ext_resource type="Script" path="res://health/health.gd" id="7"]
+[ext_resource type="Script" path="res://hurtbox/hurtbox.gd" id="8"]
+[ext_resource type="Script" path="res://equipment/equipment.gd" id="9"]
+[ext_resource type="Resource" path="res://items/heavy_club.tres" id="10"]
+[ext_resource type="Script" path="res://hitbox/hitbox.gd" id="11"]
+[ext_resource type="StandardMaterial3D" path="res://materials/ink.tres" id="toon_ink"]
+[ext_resource type="StandardMaterial3D" path="res://materials/lilac.tres" id="toon_lilac"]
+[ext_resource type="StandardMaterial3D" path="res://materials/window.tres" id="toon_window"]
+
+[sub_resource type="CapsuleShape3D" id="BossShape"]
+radius = 0.9
+height = 3.0
+
+[sub_resource type="CapsuleMesh" id="BossBody"]
+material = ExtResource("toon_lilac")
+radius = 0.9
+height = 3.0
+
+[sub_resource type="BoxMesh" id="Box_0_4_0_4_0_5_ink"]
+material = ExtResource("toon_ink")
+size = Vector3(0.4, 0.4, 0.5)
+
+[sub_resource type="CylinderMesh" id="HornMesh"]
+material = ExtResource("toon_window")
+top_radius = 0.0
+bottom_radius = 0.15
+height = 0.6
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CapsuleShape3D" id="BossHurtShape"]
+radius = 1.0
+height = 3.2
+
+[sub_resource type="SphereShape3D" id="ContactShape"]
+radius = 1.4
+
+[node name="Boss" type="CharacterBody3D"]
+script = ExtResource("1")
+collision_layer = 4
+collision_mask = 1
+shockwave_scene = ExtResource("2")
+minion_scene = ExtResource("3")
+windup_material = ExtResource("4")
+flash_material = ExtResource("5")
+dissolve_material = ExtResource("6")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+position = Vector3(0.0, 0.0, 0.0)
+shape = SubResource("BossShape")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="Body" type="MeshInstance3D" parent="Model"]
+mesh = SubResource("BossBody")
+
+[node name="Nose" type="MeshInstance3D" parent="Model"]
+mesh = SubResource("Box_0_4_0_4_0_5_ink")
+position = Vector3(0.0, 0.7, -0.85)
+
+[node name="LeftHorn" type="MeshInstance3D" parent="Model"]
+mesh = SubResource("HornMesh")
+position = Vector3(-0.5, 1.5, -0.2)
+rotation_degrees = Vector3(-20.0, 0.0, 25.0)
+
+[node name="RightHorn" type="MeshInstance3D" parent="Model"]
+mesh = SubResource("HornMesh")
+position = Vector3(0.5, 1.5, -0.2)
+rotation_degrees = Vector3(-20.0, 0.0, -25.0)
+
+[node name="WeaponSlot" type="Node3D" parent="Model"]
+position = Vector3(0.3, 0.2, 0.0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="ShieldSlot" type="Node3D" parent="Model"]
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("7")
+maximum = 24
+
+[node name="Hurtbox" type="Area3D" parent="." node_paths=PackedStringArray("health")]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("8")
+health = NodePath("../Health")
+
+[node name="Shape" type="CollisionShape3D" parent="Hurtbox"]
+shape = SubResource("BossHurtShape")
+
+[node name="Cooldown" type="Timer" parent="Hurtbox"]
+wait_time = 0.2
+one_shot = true
+
+[node name="Equipment" type="Node" parent="." node_paths=PackedStringArray("slot", "shield_slot")]
+script = ExtResource("9")
+slot = NodePath("../Model/WeaponSlot")
+shield_slot = NodePath("../Model/ShieldSlot")
+starting_weapon = ExtResource("10")
+targets = 2
+
+[node name="Contact" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+monitorable = false
+script = ExtResource("11")
+damage = 2
+
+[node name="Shape" type="CollisionShape3D" parent="Contact"]
+shape = SubResource("ContactShape")
+
+[node name="Agent" type="NavigationAgent3D" parent="."]
+path_desired_distance = 2.0
+target_desired_distance = 2.0
+radius = 0.9
+height = 3.0
+
+[connection signal="area_entered" from="Contact" to="Contact" method="_on_area_entered"]
+[connection signal="changed" from="Health" to="." method="_on_health_changed"]
+[connection signal="died" from="Health" to="." method="_on_health_died"]
+[connection signal="hit" from="Hurtbox" to="." method="_on_hurtbox_hit"]

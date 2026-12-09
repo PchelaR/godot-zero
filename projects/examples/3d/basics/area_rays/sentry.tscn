@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://3d/basics/area_rays/sentry.gd" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_ink"]
+albedo_color = Color(0.1686, 0.1294, 0.1098, 1)
+
+[sub_resource type="CylinderMesh" id="SentryBase"]
+material = SubResource("Mat_ink")
+top_radius = 0.35
+bottom_radius = 0.45
+height = 1.0
+
+[sub_resource type="BoxMesh" id="Box_0_5_0_35_0_5_ink"]
+material = SubResource("Mat_ink")
+size = Vector3(0.5, 0.35, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="BeamMat"]
+albedo_color = Color(0.7843, 0.651, 0.8627, 1)
+shading_mode = 0
+
+[sub_resource type="BoxMesh" id="BeamMesh"]
+material = SubResource("BeamMat")
+size = Vector3(0.06, 0.06, 1.0)
+
+[node name="Sentry" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Base" type="MeshInstance3D" parent="."]
+position = Vector3(0.0, 0.5, 0.0)
+mesh = SubResource("SentryBase")
+
+[node name="Head" type="MeshInstance3D" parent="."]
+mesh = SubResource("Box_0_5_0_35_0_5_ink")
+position = Vector3(0.0, 1.15, 0.0)
+
+[node name="Ray" type="RayCast3D" parent="."]
+position = Vector3(0.0, 1.0, -0.3)
+target_position = Vector3(0.0, 0.0, -12.0)
+collision_mask = 3
+
+[node name="Beam" type="MeshInstance3D" parent="Ray"]
+mesh = SubResource("BeamMesh")

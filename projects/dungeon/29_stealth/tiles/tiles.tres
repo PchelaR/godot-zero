@@ -1,0 +1,43 @@
+[gd_resource type="MeshLibrary" format=3]
+
+[ext_resource type="StandardMaterial3D" path="res://materials/ground.tres" id="toon_ground"]
+[ext_resource type="StandardMaterial3D" path="res://materials/ink.tres" id="toon_ink"]
+[ext_resource type="StandardMaterial3D" path="res://materials/stone.tres" id="toon_stone"]
+
+[sub_resource type="BoxMesh" id="FloorMesh"]
+material = ExtResource("toon_ground")
+size = Vector3(2.0, 1.0, 2.0)
+
+[sub_resource type="BoxShape3D" id="FloorShape"]
+size = Vector3(2.0, 1.0, 2.0)
+
+[sub_resource type="BoxMesh" id="RockMesh"]
+material = ExtResource("toon_stone")
+size = Vector3(2.0, 1.0, 2.0)
+
+[sub_resource type="BoxShape3D" id="RockShape"]
+size = Vector3(2.0, 1.0, 2.0)
+
+[sub_resource type="CylinderMesh" id="PillarMesh"]
+material = ExtResource("toon_ink")
+top_radius = 0.5
+bottom_radius = 0.5
+height = 1.0
+
+[sub_resource type="CylinderShape3D" id="PillarShape"]
+radius = 0.5
+height = 1.0
+
+[resource]
+item/0/name = "Floor"
+item/0/mesh = SubResource("FloorMesh")
+item/0/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/0/shapes = [SubResource("FloorShape"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)]
+item/1/name = "Rock"
+item/1/mesh = SubResource("RockMesh")
+item/1/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/1/shapes = [SubResource("RockShape"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)]
+item/2/name = "Pillar"
+item/2/mesh = SubResource("PillarMesh")
+item/2/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/2/shapes = [SubResource("PillarShape"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)]

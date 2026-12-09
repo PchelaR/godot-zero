@@ -797,6 +797,29 @@ p {
   margin: 0 0 18px;
 }
 
+div.body p.rubric.site-part {
+  margin: 48px 0 18px;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+div.body p.rubric.site-part::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 14px;
+  background: var(--accent);
+  border: var(--border);
+  box-shadow: var(--shadow-small);
+  vertical-align: 0.05em;
+}
+
+
 ul,
 ol {
   margin: 0 0 18px;
@@ -2386,33 +2409,37 @@ html.site-crt body::before {
   mask-size: 100% 100%;
 }
 
-.site[data-page="index"] .sd-row > :nth-child(1) .sd-card-title::after {
+.site[data-page="index"] .card-book .sd-card-title::after {
   -webkit-mask-image: url("icons/book-open.svg");
   mask-image: url("icons/book-open.svg");
 }
 
-.site[data-page="index"] .sd-row > :nth-child(2) .sd-card-title::after {
+.site[data-page="index"] .card-code .sd-card-title::after {
   -webkit-mask-image: url("icons/code.svg");
   mask-image: url("icons/code.svg");
 }
 
-.site[data-page="index"] .sd-row > :nth-child(3) .sd-card-title::after {
+.site[data-page="index"] .card-blocks .sd-card-title::after {
   -webkit-mask-image: url("icons/blocks.svg");
   mask-image: url("icons/blocks.svg");
 }
 
-.site[data-page="index"] .sd-row > :nth-child(4) .sd-card-title::after {
+.site[data-page="index"] .card-car .sd-card-title::after {
+  -webkit-mask-image: url("icons/car.svg");
+  mask-image: url("icons/car.svg");
+}
+
+.site[data-page="index"] .card-gamepad .sd-card-title::after {
   -webkit-mask-image: url("icons/gamepad.svg");
   mask-image: url("icons/gamepad.svg");
 }
 
-.site[data-page="index"] .sd-row > :nth-child(4) .sd-card-title::after,
-.site[data-page="index"] .sd-row > :nth-child(5) .sd-card-title::after {
-  -webkit-mask-image: url("icons/gamepad.svg");
-  mask-image: url("icons/gamepad.svg");
+.site[data-page="index"] .card-joystick .sd-card-title::after {
+  -webkit-mask-image: url("icons/joystick.svg");
+  mask-image: url("icons/joystick.svg");
 }
 
-.site[data-page="index"] .sd-row > :nth-child(6) .sd-card-title::after {
+.site[data-page="index"] .card-notes .sd-card-title::after {
   -webkit-mask-image: url("icons/notes.svg");
   mask-image: url("icons/notes.svg");
 }

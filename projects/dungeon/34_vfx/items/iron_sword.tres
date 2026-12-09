@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://items/weapon_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://weapons/iron_sword/iron_sword.tscn" id="2"]
+[ext_resource type="Texture2D" path="res://ui/icons/iron_sword.svg" id="icon"]
+
+[resource]
+script = ExtResource("1")
+damage = 2
+attack_speed = 1.0
+two_handed = false
+title = "Железный меч"
+description = "Надёжный одноручный меч. Хорош для начала."
+max_durability = 15
+scene = ExtResource("2")
+icon = ExtResource("icon")

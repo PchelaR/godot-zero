@@ -1,0 +1,91 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/door.gd" id="1"]
+[ext_resource type="StandardMaterial3D" path="res://materials/stone.tres" id="2"]
+[ext_resource type="Script" path="res://interactable/interactable.gd" id="3"]
+
+[sub_resource type="StandardMaterial3D" id="DarkMat"]
+shading_mode = 0
+albedo_color = Color(0.03, 0.025, 0.04, 1)
+
+[sub_resource type="BoxMesh" id="LeftMesh"]
+material = ExtResource("2")
+size = Vector3(1.0, 3.2, 1.0)
+
+[sub_resource type="BoxShape3D" id="LeftShape"]
+size = Vector3(1.0, 3.2, 1.0)
+
+[sub_resource type="BoxMesh" id="RightMesh"]
+material = ExtResource("2")
+size = Vector3(1.0, 3.2, 1.0)
+
+[sub_resource type="BoxShape3D" id="RightShape"]
+size = Vector3(1.0, 3.2, 1.0)
+
+[sub_resource type="BoxMesh" id="TopMesh"]
+material = ExtResource("2")
+size = Vector3(4.2, 0.8, 1.2)
+
+[sub_resource type="BoxShape3D" id="TopShape"]
+size = Vector3(4.2, 0.8, 1.2)
+
+[sub_resource type="BoxMesh" id="DarkMesh"]
+material = SubResource("DarkMat")
+size = Vector3(2.2, 3.2, 0.1)
+
+[sub_resource type="BoxShape3D" id="DoorShape"]
+size = Vector3(2.2, 3.2, 0.4)
+
+[sub_resource type="BoxShape3D" id="UseShape"]
+size = Vector3(2.2, 2.0, 1.5)
+
+[node name="Arch" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Left" type="StaticBody3D" parent="." groups=["no_climb"]]
+position = Vector3(-1.6, 1.6, 0.0)
+
+[node name="Shape" type="CollisionShape3D" parent="Left"]
+shape = SubResource("LeftShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Left"]
+mesh = SubResource("LeftMesh")
+
+[node name="Right" type="StaticBody3D" parent="." groups=["no_climb"]]
+position = Vector3(1.6, 1.6, 0.0)
+
+[node name="Shape" type="CollisionShape3D" parent="Right"]
+shape = SubResource("RightShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Right"]
+mesh = SubResource("RightMesh")
+
+[node name="Top" type="StaticBody3D" parent="." groups=["no_climb"]]
+position = Vector3(0.0, 3.6, 0.0)
+
+[node name="Shape" type="CollisionShape3D" parent="Top"]
+shape = SubResource("TopShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Top"]
+mesh = SubResource("TopMesh")
+
+[node name="Dark" type="MeshInstance3D" parent="."]
+position = Vector3(0.0, 1.6, -0.3)
+mesh = SubResource("DarkMesh")
+
+[node name="Doorway" type="StaticBody3D" parent="." groups=["no_climb"]]
+position = Vector3(0.0, 1.6, -0.2)
+
+[node name="Shape" type="CollisionShape3D" parent="Doorway"]
+shape = SubResource("DoorShape")
+
+[node name="Interactable" type="Area3D" parent="."]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("3")
+
+[node name="Shape" type="CollisionShape3D" parent="Interactable"]
+position = Vector3(0.0, 1.0, 0.7)
+shape = SubResource("UseShape")
+
+[connection signal="used" from="Interactable" to="." method="_on_interactable_used"]

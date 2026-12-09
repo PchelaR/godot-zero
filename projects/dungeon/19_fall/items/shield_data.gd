@@ -1,0 +1,2 @@
+class_name ShieldData
+extends ItemData

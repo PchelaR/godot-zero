@@ -1,0 +1,742 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://3d/recipes/styles/pan.gd" id="1"]
+[ext_resource type="Shader" path="res://3d/recipes/styles/silhouette/screen.gdshader" id="2"]
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 1
+background_color = Color(0.78, 0.78, 0.76, 1)
+fog_enabled = true
+fog_light_color = Color(0.78, 0.78, 0.76, 1)
+fog_density = 0.03
+fog_sky_affect = 0.0
+
+[sub_resource type="StandardMaterial3D" id="Black"]
+shading_mode = 0
+albedo_color = Color(0.04, 0.04, 0.04, 1)
+
+[sub_resource type="Gradient" id="GlowGradient"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(1, 1, 0.97, 0.9, 1, 1, 0.97, 0)
+
+[sub_resource type="GradientTexture2D" id="GlowTexture"]
+gradient = SubResource("GlowGradient")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="Glow"]
+shading_mode = 0
+transparency = 1
+albedo_texture = SubResource("GlowTexture")
+disable_fog = true
+
+[sub_resource type="QuadMesh" id="GlowMesh"]
+material = SubResource("Glow")
+size = Vector2(40, 40)
+
+[sub_resource type="BoxMesh" id="GroundMesh"]
+material = SubResource("Black")
+size = Vector3(80.0, 4.0, 70.0)
+
+[sub_resource type="BoxMesh" id="CliffMesh"]
+material = SubResource("Black")
+size = Vector3(7.0, 3.2, 3.0)
+
+[sub_resource type="CapsuleMesh" id="HeroMesh"]
+material = SubResource("Black")
+radius = 0.22
+height = 1.0
+
+[sub_resource type="SphereMesh" id="HeadMesh"]
+material = SubResource("Black")
+radius = 0.2
+height = 0.4
+
+[sub_resource type="CylinderMesh" id="BigTrunkMesh"]
+material = SubResource("Black")
+top_radius = 0.5
+bottom_radius = 0.9
+height = 12.0
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="BranchMesh"]
+material = SubResource("Black")
+top_radius = 0.08
+bottom_radius = 0.3
+height = 9.0
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="RopeMesh"]
+material = SubResource("Black")
+top_radius = 0.02
+bottom_radius = 0.02
+height = 1.0
+radial_segments = 4
+rings = 1
+
+[sub_resource type="BoxMesh" id="BarMesh"]
+material = SubResource("Black")
+size = Vector3(0.06, 1.0, 0.06)
+
+[sub_resource type="BoxMesh" id="PlankMesh"]
+material = SubResource("Black")
+size = Vector3(0.9, 0.1, 0.5)
+
+[sub_resource type="CylinderMesh" id="TrunkMesh"]
+material = SubResource("Black")
+top_radius = 0.12
+bottom_radius = 0.3
+height = 9.0
+radial_segments = 6
+rings = 1
+
+[sub_resource type="ShaderMaterial" id="ScreenMaterial"]
+shader = ExtResource("2")
+
+[node name="Silhouette" type="Node3D"]
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+
+[node name="Glow" type="MeshInstance3D" parent="."]
+position = Vector3(-1.0, 5.0, -35.0)
+mesh = SubResource("GlowMesh")
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+position = Vector3(0.0, -2.0, -29.0)
+mesh = SubResource("GroundMesh")
+
+[node name="Cliff" type="MeshInstance3D" parent="."]
+position = Vector3(7.5, 1.3, 1.5)
+mesh = SubResource("CliffMesh")
+rotation_degrees = Vector3(0.0, 0.0, 4.0)
+
+[node name="Hero" type="MeshInstance3D" parent="."]
+position = Vector3(4.6, 3.55, 1.5)
+mesh = SubResource("HeroMesh")
+
+[node name="HeroHead" type="MeshInstance3D" parent="."]
+position = Vector3(4.6, 4.2, 1.5)
+mesh = SubResource("HeadMesh")
+
+[node name="BigTrunk" type="MeshInstance3D" parent="."]
+position = Vector3(-5.0, 5.0, -4.0)
+mesh = SubResource("BigTrunkMesh")
+
+[node name="Branch" type="MeshInstance3D" parent="."]
+position = Vector3(-0.5, 7.2, -3.0)
+mesh = SubResource("BranchMesh")
+rotation_degrees = Vector3(0.0, 0.0, -78.0)
+
+[node name="Cage1" type="Node3D" parent="."]
+position = Vector3(-2.0, 4.9, -3.0)
+
+[node name="Rope" type="MeshInstance3D" parent="Cage1"]
+position = Vector3(0.0, 1.0, 0.0)
+scale = Vector3(1.0, 2.0, 1.0)
+mesh = SubResource("RopeMesh")
+
+[node name="Top" type="MeshInstance3D" parent="Cage1"]
+position = Vector3(0.0, -0.05, 0.0)
+mesh = SubResource("PlankMesh")
+
+[node name="Bottom" type="MeshInstance3D" parent="Cage1"]
+position = Vector3(0.0, -1.05, 0.0)
+mesh = SubResource("PlankMesh")
+
+[node name="Bar1" type="MeshInstance3D" parent="Cage1"]
+position = Vector3(-0.4, -0.55, 0.22)
+mesh = SubResource("BarMesh")
+
+[node name="Bar2" type="MeshInstance3D" parent="Cage1"]
+position = Vector3(-0.2, -0.55, 0.22)
+mesh = SubResource("BarMesh")
+
+[node name="Bar3" type="MeshInstance3D" parent="Cage1"]
+position = Vector3(0.0, -0.55, 0.22)
+mesh = SubResource("BarMesh")
+
+[node name="Bar4" type="MeshInstance3D" parent="Cage1"]
+position = Vector3(0.20000000000000007, -0.55, 0.22)
+mesh = SubResource("BarMesh")
+
+[node name="Bar5" type="MeshInstance3D" parent="Cage1"]
+position = Vector3(0.4, -0.55, 0.22)
+mesh = SubResource("BarMesh")
+
+[node name="Cage2" type="Node3D" parent="."]
+position = Vector3(1.4, 4.78, -3.0)
+
+[node name="Rope" type="MeshInstance3D" parent="Cage2"]
+position = Vector3(0.0, 1.4, 0.0)
+scale = Vector3(1.0, 2.8, 1.0)
+mesh = SubResource("RopeMesh")
+
+[node name="Top" type="MeshInstance3D" parent="Cage2"]
+position = Vector3(0.0, -0.05, 0.0)
+mesh = SubResource("PlankMesh")
+
+[node name="Bottom" type="MeshInstance3D" parent="Cage2"]
+position = Vector3(0.0, -1.05, 0.0)
+mesh = SubResource("PlankMesh")
+
+[node name="Bar1" type="MeshInstance3D" parent="Cage2"]
+position = Vector3(-0.4, -0.55, 0.22)
+mesh = SubResource("BarMesh")
+
+[node name="Bar2" type="MeshInstance3D" parent="Cage2"]
+position = Vector3(-0.2, -0.55, 0.22)
+mesh = SubResource("BarMesh")
+
+[node name="Bar3" type="MeshInstance3D" parent="Cage2"]
+position = Vector3(0.0, -0.55, 0.22)
+mesh = SubResource("BarMesh")
+
+[node name="Bar4" type="MeshInstance3D" parent="Cage2"]
+position = Vector3(0.20000000000000007, -0.55, 0.22)
+mesh = SubResource("BarMesh")
+
+[node name="Bar5" type="MeshInstance3D" parent="Cage2"]
+position = Vector3(0.4, -0.55, 0.22)
+mesh = SubResource("BarMesh")
+
+[node name="Tree1" type="Node3D" parent="."]
+position = Vector3(-12.58, 0.0, -8.91)
+rotation_degrees = Vector3(0.0, 0.0, -1.6)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree1"]
+position = Vector3(0.0, 4.5, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Branch" type="MeshInstance3D" parent="Tree1"]
+position = Vector3(-0.75, 6.31, 0.0)
+rotation_degrees = Vector3(0.0, 0.0, 40.0)
+mesh = SubResource("BranchMesh")
+
+[node name="Tree2" type="Node3D" parent="."]
+position = Vector3(5.07, 0.0, -8.18)
+rotation_degrees = Vector3(0.0, 0.0, -0.4)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree2"]
+position = Vector3(0.0, 4.5, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Branch" type="MeshInstance3D" parent="Tree2"]
+position = Vector3(-0.75, 6.15, 0.0)
+rotation_degrees = Vector3(0.0, 0.0, 40.0)
+mesh = SubResource("BranchMesh")
+
+[node name="Tree3" type="Node3D" parent="."]
+position = Vector3(23.79, 0.0, -9.06)
+rotation_degrees = Vector3(0.0, 0.0, 4.0)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree3"]
+position = Vector3(0.0, 4.5, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Branch" type="MeshInstance3D" parent="Tree3"]
+position = Vector3(-0.75, 5.93, 0.0)
+rotation_degrees = Vector3(0.0, 0.0, 40.0)
+mesh = SubResource("BranchMesh")
+
+[node name="Tree4" type="Node3D" parent="."]
+position = Vector3(-12.87, 0.0, -9.7)
+rotation_degrees = Vector3(0.0, 0.0, 5.1)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree4"]
+position = Vector3(0.0, 4.5, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Branch" type="MeshInstance3D" parent="Tree4"]
+position = Vector3(-0.75, 5.67, 0.0)
+rotation_degrees = Vector3(0.0, 0.0, 40.0)
+mesh = SubResource("BranchMesh")
+
+[node name="Tree5" type="Node3D" parent="."]
+position = Vector3(8.23, 0.0, -9.87)
+rotation_degrees = Vector3(0.0, 0.0, 3.1)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree5"]
+position = Vector3(0.0, 4.5, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Branch" type="MeshInstance3D" parent="Tree5"]
+position = Vector3(0.75, 6.27, 0.0)
+rotation_degrees = Vector3(0.0, 0.0, -40.0)
+mesh = SubResource("BranchMesh")
+
+[node name="Tree6" type="Node3D" parent="."]
+position = Vector3(13.44, 0.0, -8.35)
+rotation_degrees = Vector3(0.0, 0.0, -2.8)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree6"]
+position = Vector3(0.0, 4.5, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Branch" type="MeshInstance3D" parent="Tree6"]
+position = Vector3(0.75, 6.28, 0.0)
+rotation_degrees = Vector3(0.0, 0.0, -40.0)
+mesh = SubResource("BranchMesh")
+
+[node name="Tree7" type="Node3D" parent="."]
+position = Vector3(10.28, 0.0, -8.16)
+rotation_degrees = Vector3(0.0, 0.0, -1.3)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree7"]
+position = Vector3(0.0, 4.5, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Branch" type="MeshInstance3D" parent="Tree7"]
+position = Vector3(0.75, 6.9, 0.0)
+rotation_degrees = Vector3(0.0, 0.0, -40.0)
+mesh = SubResource("BranchMesh")
+
+[node name="Tree8" type="Node3D" parent="."]
+position = Vector3(22.28, 0.0, -9.73)
+rotation_degrees = Vector3(0.0, 0.0, -1.6)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree8"]
+position = Vector3(0.0, 4.5, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Branch" type="MeshInstance3D" parent="Tree8"]
+position = Vector3(0.75, 4.61, 0.0)
+rotation_degrees = Vector3(0.0, 0.0, -40.0)
+mesh = SubResource("BranchMesh")
+
+[node name="Tree9" type="Node3D" parent="."]
+position = Vector3(-13.58, 0.0, -14.07)
+rotation_degrees = Vector3(0.0, 0.0, -0.8)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree9"]
+position = Vector3(0.0, 4.5, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Branch" type="MeshInstance3D" parent="Tree9"]
+position = Vector3(0.75, 6.38, 0.0)
+rotation_degrees = Vector3(0.0, 0.0, -40.0)
+mesh = SubResource("BranchMesh")
+
+[node name="Tree10" type="Node3D" parent="."]
+position = Vector3(-3.78, 0.0, -14.33)
+rotation_degrees = Vector3(0.0, 0.0, 0.9)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree10"]
+position = Vector3(0.0, 4.5, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Branch" type="MeshInstance3D" parent="Tree10"]
+position = Vector3(0.75, 6.1, 0.0)
+rotation_degrees = Vector3(0.0, 0.0, -40.0)
+mesh = SubResource("BranchMesh")
+
+[node name="Tree11" type="Node3D" parent="."]
+position = Vector3(4.04, 0.0, -14.19)
+rotation_degrees = Vector3(0.0, 0.0, 2.2)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree11"]
+position = Vector3(0.0, 4.5, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Branch" type="MeshInstance3D" parent="Tree11"]
+position = Vector3(0.75, 7.29, 0.0)
+rotation_degrees = Vector3(0.0, 0.0, -40.0)
+mesh = SubResource("BranchMesh")
+
+[node name="Tree12" type="Node3D" parent="."]
+position = Vector3(23.57, 0.0, -14.66)
+rotation_degrees = Vector3(0.0, 0.0, -4.0)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree12"]
+position = Vector3(0.0, 4.5, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Branch" type="MeshInstance3D" parent="Tree12"]
+position = Vector3(-0.75, 7.08, 0.0)
+rotation_degrees = Vector3(0.0, 0.0, 40.0)
+mesh = SubResource("BranchMesh")
+
+[node name="Tree13" type="Node3D" parent="."]
+position = Vector3(10.26, 0.0, -15.58)
+rotation_degrees = Vector3(0.0, 0.0, 4.0)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree13"]
+position = Vector3(0.0, 4.5, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Branch" type="MeshInstance3D" parent="Tree13"]
+position = Vector3(0.75, 6.22, 0.0)
+rotation_degrees = Vector3(0.0, 0.0, -40.0)
+mesh = SubResource("BranchMesh")
+
+[node name="Tree14" type="Node3D" parent="."]
+position = Vector3(-18.03, 0.0, -15.04)
+rotation_degrees = Vector3(0.0, 0.0, 1.7)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree14"]
+position = Vector3(0.0, 4.5, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Branch" type="MeshInstance3D" parent="Tree14"]
+position = Vector3(0.75, 5.95, 0.0)
+rotation_degrees = Vector3(0.0, 0.0, -40.0)
+mesh = SubResource("BranchMesh")
+
+[node name="Tree15" type="Node3D" parent="."]
+position = Vector3(14.43, 0.0, -15.18)
+rotation_degrees = Vector3(0.0, 0.0, -4.2)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree15"]
+position = Vector3(0.0, 4.5, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Branch" type="MeshInstance3D" parent="Tree15"]
+position = Vector3(0.75, 5.38, 0.0)
+rotation_degrees = Vector3(0.0, 0.0, -40.0)
+mesh = SubResource("BranchMesh")
+
+[node name="Tree16" type="Node3D" parent="."]
+position = Vector3(17.89, 0.0, -15.91)
+rotation_degrees = Vector3(0.0, 0.0, 1.4)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree16"]
+position = Vector3(0.0, 4.5, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Branch" type="MeshInstance3D" parent="Tree16"]
+position = Vector3(0.75, 4.63, 0.0)
+rotation_degrees = Vector3(0.0, 0.0, -40.0)
+mesh = SubResource("BranchMesh")
+
+[node name="Tree17" type="Node3D" parent="."]
+position = Vector3(2.44, 0.0, -21.16)
+rotation_degrees = Vector3(0.0, 0.0, -2.7)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree17"]
+position = Vector3(0.0, 4.5, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Branch" type="MeshInstance3D" parent="Tree17"]
+position = Vector3(-0.75, 5.21, 0.0)
+rotation_degrees = Vector3(0.0, 0.0, 40.0)
+mesh = SubResource("BranchMesh")
+
+[node name="Tree18" type="Node3D" parent="."]
+position = Vector3(-9.14, 0.0, -22.85)
+rotation_degrees = Vector3(0.0, 0.0, 1.2)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree18"]
+position = Vector3(0.0, 4.5, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Branch" type="MeshInstance3D" parent="Tree18"]
+position = Vector3(-0.75, 4.59, 0.0)
+rotation_degrees = Vector3(0.0, 0.0, 40.0)
+mesh = SubResource("BranchMesh")
+
+[node name="Tree19" type="Node3D" parent="."]
+position = Vector3(22.63, 0.0, -22.42)
+rotation_degrees = Vector3(0.0, 0.0, -2.8)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree19"]
+position = Vector3(0.0, 4.5, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Branch" type="MeshInstance3D" parent="Tree19"]
+position = Vector3(0.75, 6.57, 0.0)
+rotation_degrees = Vector3(0.0, 0.0, -40.0)
+mesh = SubResource("BranchMesh")
+
+[node name="Tree20" type="Node3D" parent="."]
+position = Vector3(-8.94, 0.0, -21.08)
+rotation_degrees = Vector3(0.0, 0.0, 4.8)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree20"]
+position = Vector3(0.0, 4.5, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Branch" type="MeshInstance3D" parent="Tree20"]
+position = Vector3(0.75, 5.63, 0.0)
+rotation_degrees = Vector3(0.0, 0.0, -40.0)
+mesh = SubResource("BranchMesh")
+
+[node name="Tree21" type="Node3D" parent="."]
+position = Vector3(17.75, 0.0, -22.23)
+rotation_degrees = Vector3(0.0, 0.0, 4.4)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree21"]
+position = Vector3(0.0, 4.5, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Branch" type="MeshInstance3D" parent="Tree21"]
+position = Vector3(-0.75, 6.54, 0.0)
+rotation_degrees = Vector3(0.0, 0.0, 40.0)
+mesh = SubResource("BranchMesh")
+
+[node name="Tree22" type="Node3D" parent="."]
+position = Vector3(5.77, 0.0, -21.12)
+rotation_degrees = Vector3(0.0, 0.0, 0.1)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree22"]
+position = Vector3(0.0, 4.5, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Branch" type="MeshInstance3D" parent="Tree22"]
+position = Vector3(-0.75, 5.79, 0.0)
+rotation_degrees = Vector3(0.0, 0.0, 40.0)
+mesh = SubResource("BranchMesh")
+
+[node name="Tree23" type="Node3D" parent="."]
+position = Vector3(20.95, 0.0, -22.13)
+rotation_degrees = Vector3(0.0, 0.0, -2.9)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree23"]
+position = Vector3(0.0, 4.5, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Branch" type="MeshInstance3D" parent="Tree23"]
+position = Vector3(0.75, 5.41, 0.0)
+rotation_degrees = Vector3(0.0, 0.0, -40.0)
+mesh = SubResource("BranchMesh")
+
+[node name="Tree24" type="Node3D" parent="."]
+position = Vector3(-23.45, 0.0, -22.17)
+rotation_degrees = Vector3(0.0, 0.0, 1.0)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree24"]
+position = Vector3(0.0, 4.5, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Branch" type="MeshInstance3D" parent="Tree24"]
+position = Vector3(-0.75, 4.56, 0.0)
+rotation_degrees = Vector3(0.0, 0.0, 40.0)
+mesh = SubResource("BranchMesh")
+
+[node name="Tree25" type="Node3D" parent="."]
+position = Vector3(-21.12, 0.0, -29.75)
+rotation_degrees = Vector3(0.0, 0.0, -0.4)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree25"]
+position = Vector3(0.0, 4.5, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Branch" type="MeshInstance3D" parent="Tree25"]
+position = Vector3(0.75, 6.54, 0.0)
+rotation_degrees = Vector3(0.0, 0.0, -40.0)
+mesh = SubResource("BranchMesh")
+
+[node name="Tree26" type="Node3D" parent="."]
+position = Vector3(5.23, 0.0, -30.44)
+rotation_degrees = Vector3(0.0, 0.0, -0.1)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree26"]
+position = Vector3(0.0, 4.5, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Branch" type="MeshInstance3D" parent="Tree26"]
+position = Vector3(-0.75, 6.27, 0.0)
+rotation_degrees = Vector3(0.0, 0.0, 40.0)
+mesh = SubResource("BranchMesh")
+
+[node name="Tree27" type="Node3D" parent="."]
+position = Vector3(22.24, 0.0, -30.5)
+rotation_degrees = Vector3(0.0, 0.0, -0.5)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree27"]
+position = Vector3(0.0, 4.5, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Branch" type="MeshInstance3D" parent="Tree27"]
+position = Vector3(0.75, 6.28, 0.0)
+rotation_degrees = Vector3(0.0, 0.0, -40.0)
+mesh = SubResource("BranchMesh")
+
+[node name="Tree28" type="Node3D" parent="."]
+position = Vector3(-15.48, 0.0, -30.63)
+rotation_degrees = Vector3(0.0, 0.0, 3.1)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree28"]
+position = Vector3(0.0, 4.5, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Branch" type="MeshInstance3D" parent="Tree28"]
+position = Vector3(0.75, 7.03, 0.0)
+rotation_degrees = Vector3(0.0, 0.0, -40.0)
+mesh = SubResource("BranchMesh")
+
+[node name="Tree29" type="Node3D" parent="."]
+position = Vector3(-9.58, 0.0, -30.25)
+rotation_degrees = Vector3(0.0, 0.0, 3.3)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree29"]
+position = Vector3(0.0, 4.5, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Branch" type="MeshInstance3D" parent="Tree29"]
+position = Vector3(-0.75, 4.58, 0.0)
+rotation_degrees = Vector3(0.0, 0.0, 40.0)
+mesh = SubResource("BranchMesh")
+
+[node name="Tree30" type="Node3D" parent="."]
+position = Vector3(-9.12, 0.0, -30.55)
+rotation_degrees = Vector3(0.0, 0.0, 3.6)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree30"]
+position = Vector3(0.0, 4.5, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Branch" type="MeshInstance3D" parent="Tree30"]
+position = Vector3(-0.75, 5.22, 0.0)
+rotation_degrees = Vector3(0.0, 0.0, 40.0)
+mesh = SubResource("BranchMesh")
+
+[node name="Tree31" type="Node3D" parent="."]
+position = Vector3(8.55, 0.0, -29.7)
+rotation_degrees = Vector3(0.0, 0.0, -4.8)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree31"]
+position = Vector3(0.0, 4.5, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Branch" type="MeshInstance3D" parent="Tree31"]
+position = Vector3(0.75, 6.3, 0.0)
+rotation_degrees = Vector3(0.0, 0.0, -40.0)
+mesh = SubResource("BranchMesh")
+
+[node name="Tree32" type="Node3D" parent="."]
+position = Vector3(8.4, 0.0, -30.55)
+rotation_degrees = Vector3(0.0, 0.0, 3.7)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree32"]
+position = Vector3(0.0, 4.5, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Branch" type="MeshInstance3D" parent="Tree32"]
+position = Vector3(-0.75, 7.38, 0.0)
+rotation_degrees = Vector3(0.0, 0.0, 40.0)
+mesh = SubResource("BranchMesh")
+
+[node name="Tree33" type="Node3D" parent="."]
+position = Vector3(-7.84, 0.0, -39.7)
+rotation_degrees = Vector3(0.0, 0.0, 4.6)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree33"]
+position = Vector3(0.0, 4.5, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Branch" type="MeshInstance3D" parent="Tree33"]
+position = Vector3(-0.75, 5.85, 0.0)
+rotation_degrees = Vector3(0.0, 0.0, 40.0)
+mesh = SubResource("BranchMesh")
+
+[node name="Tree34" type="Node3D" parent="."]
+position = Vector3(13.78, 0.0, -40.93)
+rotation_degrees = Vector3(0.0, 0.0, 5.5)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree34"]
+position = Vector3(0.0, 4.5, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Branch" type="MeshInstance3D" parent="Tree34"]
+position = Vector3(-0.75, 5.45, 0.0)
+rotation_degrees = Vector3(0.0, 0.0, 40.0)
+mesh = SubResource("BranchMesh")
+
+[node name="Tree35" type="Node3D" parent="."]
+position = Vector3(17.46, 0.0, -40.32)
+rotation_degrees = Vector3(0.0, 0.0, 3.9)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree35"]
+position = Vector3(0.0, 4.5, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Branch" type="MeshInstance3D" parent="Tree35"]
+position = Vector3(0.75, 4.76, 0.0)
+rotation_degrees = Vector3(0.0, 0.0, -40.0)
+mesh = SubResource("BranchMesh")
+
+[node name="Tree36" type="Node3D" parent="."]
+position = Vector3(4.3, 0.0, -40.16)
+rotation_degrees = Vector3(0.0, 0.0, 0.2)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree36"]
+position = Vector3(0.0, 4.5, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Branch" type="MeshInstance3D" parent="Tree36"]
+position = Vector3(0.75, 7.05, 0.0)
+rotation_degrees = Vector3(0.0, 0.0, -40.0)
+mesh = SubResource("BranchMesh")
+
+[node name="Tree37" type="Node3D" parent="."]
+position = Vector3(-7.37, 0.0, -40.17)
+rotation_degrees = Vector3(0.0, 0.0, -1.0)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree37"]
+position = Vector3(0.0, 4.5, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Branch" type="MeshInstance3D" parent="Tree37"]
+position = Vector3(0.75, 5.73, 0.0)
+rotation_degrees = Vector3(0.0, 0.0, -40.0)
+mesh = SubResource("BranchMesh")
+
+[node name="Tree38" type="Node3D" parent="."]
+position = Vector3(-16.51, 0.0, -40.99)
+rotation_degrees = Vector3(0.0, 0.0, 5.3)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree38"]
+position = Vector3(0.0, 4.5, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Branch" type="MeshInstance3D" parent="Tree38"]
+position = Vector3(0.75, 7.14, 0.0)
+rotation_degrees = Vector3(0.0, 0.0, -40.0)
+mesh = SubResource("BranchMesh")
+
+[node name="Tree39" type="Node3D" parent="."]
+position = Vector3(2.83, 0.0, -39.03)
+rotation_degrees = Vector3(0.0, 0.0, 2.6)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree39"]
+position = Vector3(0.0, 4.5, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Branch" type="MeshInstance3D" parent="Tree39"]
+position = Vector3(0.75, 4.6, 0.0)
+rotation_degrees = Vector3(0.0, 0.0, -40.0)
+mesh = SubResource("BranchMesh")
+
+[node name="Tree40" type="Node3D" parent="."]
+position = Vector3(16.16, 0.0, -39.67)
+rotation_degrees = Vector3(0.0, 0.0, 0.2)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree40"]
+position = Vector3(0.0, 4.5, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Branch" type="MeshInstance3D" parent="Tree40"]
+position = Vector3(0.75, 5.37, 0.0)
+rotation_degrees = Vector3(0.0, 0.0, -40.0)
+mesh = SubResource("BranchMesh")
+
+[node name="Camera" type="Camera3D" parent="."]
+position = Vector3(0.0, 3.2, 7.5)
+fov = 60.0
+far = 100.0
+script = ExtResource("1")
+distance = 2.5
+
+[node name="Overlay" type="CanvasLayer" parent="."]
+
+[node name="Screen" type="ColorRect" parent="Overlay"]
+material = SubResource("ScreenMaterial")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

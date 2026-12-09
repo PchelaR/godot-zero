@@ -30,14 +30,29 @@ document.addEventListener("DOMContentLoaded", () => {
   updateExpand();
 
   const pagePath = (href) => new URL(href, window.location.href).pathname.replace(/index\.html$/, "");
-  const readDone = () => {
+  const readSet = (key) => {
     try {
-      return new Set(JSON.parse(localStorage.getItem("done-pages") || "[]"));
+      return new Set(JSON.parse(localStorage.getItem(key) || "[]"));
     } catch (error) {
       return new Set();
     }
   };
-  const done = readDone();
+  const writeSet = (key, set) => {
+    try {
+      localStorage.setItem(key, JSON.stringify([...set]));
+    } catch (error) {
+    }
+  };
+  const migrateSet = (key, transform) => {
+    const stored = readSet(key);
+    const migrated = new Set([...stored].map(transform));
+    if (migrated.size !== stored.size || [...stored].some((value) => !migrated.has(value))) {
+      writeSet(key, migrated);
+    }
+    return migrated;
+  };
+  const movedPage = (path) => window.godotPageMoves?.[path] ?? path;
+  const done = migrateSet("done-pages", movedPage);
   const here = pagePath(window.location.href);
   const navLinks = [...document.querySelectorAll(".site-nav a[href]")];
   const inNav = navLinks.some((link) => pagePath(link.href) === here);
@@ -70,10 +85,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
     done.add(here);
-    try {
-      localStorage.setItem("done-pages", JSON.stringify([...done]));
-    } catch (error) {
-    }
+    writeSet("done-pages", done);
     markNav();
     document.dispatchEvent(new CustomEvent("site-page-done"));
   };
@@ -415,21 +427,11 @@ document.addEventListener("DOMContentLoaded", () => {
     link.addEventListener("blur", hideTip);
   }
 
-  const readSet = (key) => {
-    try {
-      return new Set(JSON.parse(localStorage.getItem(key) || "[]"));
-    } catch (error) {
-      return new Set();
-    }
-  };
-  const writeSet = (key, set) => {
-    try {
-      localStorage.setItem(key, JSON.stringify([...set]));
-    } catch (error) {
-    }
-  };
-  const unlocked = readSet("achievements");
-  const demosRun = readSet("demos-run");
+  const unlocked = migrateSet("achievements", (id) => (
+    id.startsWith("section:") ? `section:${movedPage(id.slice("section:".length))}` : id
+  ));
+  const demoId = (src) => src.includes("?") ? src.slice(src.indexOf("?")) : src;
+  const demosRun = migrateSet("demos-run", demoId);
   const sectionTrophies = navSections
     .map((item) => item.querySelector(":scope > a"))
     .filter(Boolean)
@@ -474,8 +476,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const leafLinks = navLinks.filter((link) => !link.parentElement.querySelector(":scope > ul"));
   const leafPages = [...new Set(leafLinks.map((link) => pagePath(link.href)))];
-  const recipesPath = pagePath(new URL("recipes/", document.querySelector(".site-brand").href));
-  const requiredPages = leafPages.filter((page) => !page.startsWith(recipesPath));
+  const requiredPages = leafPages.filter((page) => !page.includes("/recipes/"));
   const hiscore = document.querySelector(".site-hiscore");
   const pad = (value) => String(value).padStart(3, "0");
   const checkProgress = () => {
@@ -889,6 +890,13 @@ document.addEventListener("DOMContentLoaded", () => {
     attack: { code: "KeyF", key: "f" },
     pause: { code: "KeyP", key: "p" },
     accelerate: { code: "KeyG", key: "g" },
+    use: { code: "KeyE", key: "e" },
+    switch_weapon: { code: "KeyQ", key: "q" },
+    block: { code: "KeyV", key: "v" },
+    crouch: { code: "KeyC", key: "c" },
+    lock_on: { code: "KeyZ", key: "z" },
+    bow: { code: "KeyR", key: "r" },
+    inventory: { code: "KeyI", key: "i" },
     rotate: { code: "KeyR", key: "r" },
   };
 
@@ -1038,7 +1046,7 @@ document.addEventListener("DOMContentLoaded", () => {
       screen.replaceChildren(frame);
       screen.classList.add("godot-demo-running");
       showPad();
-      demosRun.add(demo.dataset.src);
+      demosRun.add(demoId(demo.dataset.src));
       writeSet("demos-run", demosRun);
       unlock("demo");
       if (demosRun.size >= 10) {

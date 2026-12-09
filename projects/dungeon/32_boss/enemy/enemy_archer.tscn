@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://enemy/enemy.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://bow/arrow.tscn" id="2"]
+[ext_resource type="StandardMaterial3D" path="res://materials/muted.tres" id="toon_muted"]
+
+[sub_resource type="BoxMesh" id="Box_0_06_1_2_0_06_muted"]
+material = ExtResource("toon_muted")
+size = Vector3(0.06, 1.2, 0.06)
+
+[node name="EnemyArcher" instance=ExtResource("1")]
+archer = true
+arrow_scene = ExtResource("2")
+
+[node name="Equipment" parent="."]
+starting_weapon = null
+
+[node name="BowModel" type="Node3D" parent="Model"]
+position = Vector3(-0.45, 0.25, -0.35)
+
+[node name="Limb" type="MeshInstance3D" parent="Model/BowModel"]
+mesh = SubResource("Box_0_06_1_2_0_06_muted")

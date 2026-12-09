@@ -1,0 +1,164 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://3d/basics/area_rays/crystal.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://3d/basics/area_rays/sentry.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://3d/basics/character_body/hero.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://3d/basics/character_body/camera_rig.tscn" id="4"]
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 1
+background_color = Color(0.9922, 0.9569, 0.8902, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.45
+
+[sub_resource type="StandardMaterial3D" id="Mat_window"]
+albedo_color = Color(0.9569, 0.8941, 0.7882, 1)
+
+[sub_resource type="BoxMesh" id="Box_20_1_20_window"]
+material = SubResource("Mat_window")
+size = Vector3(20.0, 1.0, 20.0)
+
+[sub_resource type="BoxShape3D" id="Box_20_1_20_shape"]
+size = Vector3(20.0, 1.0, 20.0)
+
+[sub_resource type="StandardMaterial3D" id="Mat_muted"]
+albedo_color = Color(0.4902, 0.4157, 0.3529, 1)
+
+[sub_resource type="BoxMesh" id="Box_20_1_5_0_5_muted"]
+material = SubResource("Mat_muted")
+size = Vector3(20.0, 1.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="Box_20_1_5_0_5_shape"]
+size = Vector3(20.0, 1.5, 0.5)
+
+[sub_resource type="BoxMesh" id="Box_0_5_1_5_20_muted"]
+material = SubResource("Mat_muted")
+size = Vector3(0.5, 1.5, 20.0)
+
+[sub_resource type="BoxShape3D" id="Box_0_5_1_5_20_shape"]
+size = Vector3(0.5, 1.5, 20.0)
+
+[sub_resource type="BoxMesh" id="Box_1_2_2_5_1_2_muted"]
+material = SubResource("Mat_muted")
+size = Vector3(1.2, 2.5, 1.2)
+
+[sub_resource type="BoxShape3D" id="Box_1_2_2_5_1_2_shape"]
+size = Vector3(1.2, 2.5, 1.2)
+
+[node name="Vault" type="Node3D"]
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-55.0, -35.0, 0.0)
+light_energy = 0.9
+shadow_enabled = true
+
+[node name="Floor" type="StaticBody3D" parent="."]
+position = Vector3(0.0, -0.5, 0.0)
+
+[node name="Shape" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("Box_20_1_20_shape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource("Box_20_1_20_window")
+
+[node name="North" type="StaticBody3D" parent="."]
+position = Vector3(0.0, 0.75, -10.0)
+
+[node name="Shape" type="CollisionShape3D" parent="North"]
+shape = SubResource("Box_20_1_5_0_5_shape")
+
+[node name="Mesh" type="MeshInstance3D" parent="North"]
+mesh = SubResource("Box_20_1_5_0_5_muted")
+
+[node name="South" type="StaticBody3D" parent="."]
+position = Vector3(0.0, 0.75, 10.0)
+
+[node name="Shape" type="CollisionShape3D" parent="South"]
+shape = SubResource("Box_20_1_5_0_5_shape")
+
+[node name="Mesh" type="MeshInstance3D" parent="South"]
+mesh = SubResource("Box_20_1_5_0_5_muted")
+
+[node name="West" type="StaticBody3D" parent="."]
+position = Vector3(-10.0, 0.75, 0.0)
+
+[node name="Shape" type="CollisionShape3D" parent="West"]
+shape = SubResource("Box_0_5_1_5_20_shape")
+
+[node name="Mesh" type="MeshInstance3D" parent="West"]
+mesh = SubResource("Box_0_5_1_5_20_muted")
+
+[node name="East" type="StaticBody3D" parent="."]
+position = Vector3(10.0, 0.75, 0.0)
+
+[node name="Shape" type="CollisionShape3D" parent="East"]
+shape = SubResource("Box_0_5_1_5_20_shape")
+
+[node name="Mesh" type="MeshInstance3D" parent="East"]
+mesh = SubResource("Box_0_5_1_5_20_muted")
+
+[node name="Pillar1" type="StaticBody3D" parent="."]
+position = Vector3(-3.0, 1.25, -3.0)
+
+[node name="Shape" type="CollisionShape3D" parent="Pillar1"]
+shape = SubResource("Box_1_2_2_5_1_2_shape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Pillar1"]
+mesh = SubResource("Box_1_2_2_5_1_2_muted")
+
+[node name="Pillar2" type="StaticBody3D" parent="."]
+position = Vector3(3.0, 1.25, -3.0)
+
+[node name="Shape" type="CollisionShape3D" parent="Pillar2"]
+shape = SubResource("Box_1_2_2_5_1_2_shape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Pillar2"]
+mesh = SubResource("Box_1_2_2_5_1_2_muted")
+
+[node name="Pillar3" type="StaticBody3D" parent="."]
+position = Vector3(-3.0, 1.25, 3.0)
+
+[node name="Shape" type="CollisionShape3D" parent="Pillar3"]
+shape = SubResource("Box_1_2_2_5_1_2_shape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Pillar3"]
+mesh = SubResource("Box_1_2_2_5_1_2_muted")
+
+[node name="Pillar4" type="StaticBody3D" parent="."]
+position = Vector3(3.0, 1.25, 3.0)
+
+[node name="Shape" type="CollisionShape3D" parent="Pillar4"]
+shape = SubResource("Box_1_2_2_5_1_2_shape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Pillar4"]
+mesh = SubResource("Box_1_2_2_5_1_2_muted")
+
+[node name="Crystal1" parent="." instance=ExtResource("1")]
+position = Vector3(-7.0, 0.8, -7.0)
+
+[node name="Crystal2" parent="." instance=ExtResource("1")]
+position = Vector3(7.0, 0.8, -7.0)
+
+[node name="Crystal3" parent="." instance=ExtResource("1")]
+position = Vector3(-7.0, 0.8, 7.0)
+
+[node name="Crystal4" parent="." instance=ExtResource("1")]
+position = Vector3(7.0, 0.8, 7.0)
+
+[node name="Crystal5" parent="." instance=ExtResource("1")]
+position = Vector3(0.0, 0.8, -7.0)
+
+[node name="Crystal6" parent="." instance=ExtResource("1")]
+position = Vector3(0.0, 0.8, 7.0)
+
+[node name="Sentry" parent="." instance=ExtResource("2")]
+
+[node name="Hero" parent="." instance=ExtResource("3")]
+position = Vector3(-6.0, 1.0, 3.0)
+
+[node name="CameraRig" parent="." node_paths=PackedStringArray("target") instance=ExtResource("4")]
+target = NodePath("../Hero")

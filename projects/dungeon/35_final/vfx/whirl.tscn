@@ -1,0 +1,105 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://vfx/whirl.gd" id="1"]
+[ext_resource type="Shader" path="res://vfx/whirl.gdshader" id="2"]
+[ext_resource type="Shader" path="res://vfx/glow.gdshader" id="3"]
+[ext_resource type="Shader" path="res://vfx/flare.gdshader" id="4"]
+
+[sub_resource type="FastNoiseLite" id="Noise"]
+frequency = 0.025
+
+[sub_resource type="NoiseTexture2D" id="NoiseTex"]
+width = 128
+height = 128
+seamless = true
+noise = SubResource("Noise")
+
+[sub_resource type="ShaderMaterial" id="InnerMat"]
+render_priority = 2
+shader = ExtResource("2")
+shader_parameter/strength = 0.0
+shader_parameter/noise = SubResource("NoiseTex")
+shader_parameter/speed = 2.2
+shader_parameter/twist = 0.8
+
+[sub_resource type="ShaderMaterial" id="OuterMat"]
+render_priority = 1
+shader = ExtResource("2")
+shader_parameter/strength = 0.0
+shader_parameter/noise = SubResource("NoiseTex")
+shader_parameter/speed = 1.4
+shader_parameter/twist = 0.4
+shader_parameter/layers = 5.0
+
+[sub_resource type="ShaderMaterial" id="GroundMat"]
+shader = ExtResource("3")
+shader_parameter/strength = 0.0
+shader_parameter/color = Color(1, 0.45, 0.08, 1.0)
+
+[sub_resource type="PlaneMesh" id="GroundMesh"]
+size = Vector2(5.0, 5.0)
+
+[sub_resource type="ShaderMaterial" id="EmberMat"]
+render_priority = 3
+shader = ExtResource("4")
+shader_parameter/color = Color(1, 0.6, 0.2, 1.0)
+shader_parameter/ray_width = 0.02
+
+[sub_resource type="Gradient" id="EmberLife"]
+offsets = PackedFloat32Array(0, 0.6, 1)
+colors = PackedColorArray(1, 0.95, 0.7, 1, 1, 0.5, 0.15, 1, 1, 0.25, 0.05, 0)
+
+[sub_resource type="QuadMesh" id="EmberQuad"]
+material = SubResource("EmberMat")
+size = Vector2(0.25, 0.25)
+
+[node name="Whirl" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Funnel" type="Node3D" parent="."]
+
+[node name="Inner" type="MeshInstance3D" parent="Funnel"]
+material_override = SubResource("InnerMat")
+cast_shadow = 0
+
+[node name="Outer" type="MeshInstance3D" parent="Funnel"]
+material_override = SubResource("OuterMat")
+cast_shadow = 0
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+mesh = SubResource("GroundMesh")
+material_override = SubResource("GroundMat")
+position = Vector3(0.0, 0.03, 0.0)
+cast_shadow = 0
+
+[node name="Embers" type="CPUParticles3D" parent="."]
+position = Vector3(0.0, 0.3, 0.0)
+emitting = false
+one_shot = true
+explosiveness = 0.0
+cast_shadow = 0
+amount = 40
+lifetime = 1.4
+lifetime_randomness = 0.4
+mesh = SubResource("EmberQuad")
+emission_shape = 6
+emission_ring_axis = Vector3(0.0, 1.0, 0.0)
+emission_ring_radius = 1.2
+emission_ring_inner_radius = 0.5
+emission_ring_height = 0.2
+direction = Vector3(0.0, 1.0, 0.0)
+spread = 20.0
+gravity = Vector3(0.0, 2.0, 0.0)
+initial_velocity_min = 2.0
+initial_velocity_max = 4.0
+tangential_accel_min = 8.0
+tangential_accel_max = 14.0
+angle_min = -180.0
+angle_max = 180.0
+color_ramp = SubResource("EmberLife")
+
+[node name="Light" type="OmniLight3D" parent="."]
+position = Vector3(0.0, 1.5, 0.0)
+light_color = Color(1, 0.55, 0.2, 1.0)
+light_energy = 0.0
+omni_range = 7.0

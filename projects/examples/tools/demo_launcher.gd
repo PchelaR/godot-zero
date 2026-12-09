@@ -18,6 +18,7 @@ var dark_colors: Dictionary[String, Color] = {
 	"c8a6dc": Color("#b39bd1"),
 }
 var painted: Array[Dictionary] = []
+var known: Dictionary[Object, bool] = {}
 var dark: bool = false
 var applied: bool = false
 var debug_view: bool = false
@@ -37,7 +38,7 @@ func _ready() -> void:
 	var scene: PackedScene = load(path)
 	var demo: Node = scene.instantiate()
 	add_child(demo)
-	if not (demo is Camera2D) and demo.find_children("*", "Camera2D").is_empty():
+	if not (demo is Node3D or demo is Camera2D) and demo.find_children("*", "Camera2D").is_empty():
 		add_camera()
 	if OS.has_feature("web"):
 		collect_colors(demo)
@@ -66,8 +67,34 @@ func collect_colors(node: Node) -> void:
 			painted.append({"node": node, "property": property, "light": value})
 	if node is Control and (node as Control).theme:
 		collect_theme((node as Control).theme)
+	collect_materials(node)
 	for child: Node in node.get_children():
 		collect_colors(child)
+
+
+func collect_materials(node: Node) -> void:
+	var materials: Array[Material] = []
+	if node is GeometryInstance3D:
+		materials.append((node as GeometryInstance3D).material_override)
+	if node is MeshInstance3D and (node as MeshInstance3D).mesh is PrimitiveMesh:
+		materials.append(((node as MeshInstance3D).mesh as PrimitiveMesh).material)
+	if node is CSGPrimitive3D:
+		materials.append((node as CSGPrimitive3D).material)
+	if node is GridMap and (node as GridMap).mesh_library:
+		var library: MeshLibrary = (node as GridMap).mesh_library
+		for item: int in library.get_item_list():
+			var mesh: PrimitiveMesh = library.get_item_mesh(item) as PrimitiveMesh
+			if mesh:
+				materials.append(mesh.material)
+	for material: Material in materials:
+		if material is BaseMaterial3D and not known.has(material):
+			known[material] = true
+			painted.append({"node": material, "property": "albedo_color", "light": material.get("albedo_color")})
+	if node is WorldEnvironment and (node as WorldEnvironment).environment:
+		var environment: Environment = (node as WorldEnvironment).environment
+		if not known.has(environment):
+			known[environment] = true
+			painted.append({"node": environment, "property": "background_color", "light": environment.background_color})
 
 
 func collect_theme(theme: Theme) -> void:
@@ -114,6 +141,10 @@ func sync_debug() -> void:
 
 
 func _on_node_added(node: Node) -> void:
+	var first: int = painted.size()
+	collect_materials(node)
+	for index: int in range(first, painted.size()):
+		(painted[index]["node"] as Object).set(painted[index]["property"], themed(painted[index]["light"]))
 	for property: String in PAINTED:
 		var value: Variant = node.get(property)
 		if value is Color:

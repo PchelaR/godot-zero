@@ -1,0 +1,1787 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://3d/recipes/styles/pan.gd" id="1"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMaterial"]
+sky_top_color = Color(0.42, 0.3, 0.52, 1)
+sky_horizon_color = Color(1.0, 0.7, 0.45, 1)
+sky_curve = 0.25
+ground_bottom_color = Color(1.0, 0.7, 0.45, 1)
+ground_horizon_color = Color(1.0, 0.7, 0.45, 1)
+sun_angle_max = 0.0
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyMaterial")
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.5, 0.36, 0.58, 1)
+ambient_light_energy = 0.45
+fog_enabled = true
+fog_light_color = Color(1.0, 0.7, 0.45, 1)
+fog_density = 0.02
+fog_sky_affect = 0.0
+
+[sub_resource type="StandardMaterial3D" id="GroundMat"]
+albedo_color = Color(0.3, 0.2, 0.2, 1)
+specular_mode = 2
+roughness = 1.0
+
+[sub_resource type="PlaneMesh" id="GroundMesh"]
+material = SubResource("GroundMat")
+size = Vector2(300, 300)
+
+[sub_resource type="StandardMaterial3D" id="HillMat"]
+albedo_color = Color(0.3, 0.24, 0.3, 1)
+specular_mode = 2
+roughness = 1.0
+
+[sub_resource type="SphereMesh" id="HillMesh"]
+material = SubResource("HillMat")
+radius = 1.0
+height = 2.0
+
+[sub_resource type="StandardMaterial3D" id="CrownMat"]
+albedo_color = Color(0.12, 0.18, 0.22, 1)
+specular_mode = 2
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="TrunkMat"]
+albedo_color = Color(0.22, 0.14, 0.14, 1)
+specular_mode = 2
+roughness = 1.0
+
+[sub_resource type="CylinderMesh" id="CrownMesh"]
+material = SubResource("CrownMat")
+top_radius = 0.0
+bottom_radius = 1.0
+height = 3.5
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="TrunkMesh"]
+material = SubResource("TrunkMat")
+top_radius = 0.15
+bottom_radius = 0.2
+height = 1.2
+radial_segments = 6
+rings = 1
+
+[node name="Landscape" type="Node3D"]
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-14.0, 160.0, 0.0)
+light_color = Color(1, 0.8, 0.55, 1)
+light_energy = 1.4
+shadow_enabled = true
+shadow_blur = 0.0
+directional_shadow_mode = 0
+directional_shadow_max_distance = 40.0
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+mesh = SubResource("GroundMesh")
+
+[node name="Hill1" type="MeshInstance3D" parent="."]
+position = Vector3(-30.0, -12.100000000000001, -60.0)
+scale = Vector3(22.0, 22.0, 22.0)
+mesh = SubResource("HillMesh")
+
+[node name="Hill2" type="MeshInstance3D" parent="."]
+position = Vector3(25.0, -15.400000000000002, -75.0)
+scale = Vector3(28.0, 28.0, 28.0)
+mesh = SubResource("HillMesh")
+
+[node name="Hill3" type="MeshInstance3D" parent="."]
+position = Vector3(0.0, -19.25, -110.0)
+scale = Vector3(35.0, 35.0, 35.0)
+mesh = SubResource("HillMesh")
+
+[node name="Hill4" type="MeshInstance3D" parent="."]
+position = Vector3(-60.0, -16.5, -95.0)
+scale = Vector3(30.0, 30.0, 30.0)
+mesh = SubResource("HillMesh")
+
+[node name="Hill5" type="MeshInstance3D" parent="."]
+position = Vector3(60.0, -11.0, -50.0)
+scale = Vector3(20.0, 20.0, 20.0)
+mesh = SubResource("HillMesh")
+
+[node name="Tree1" type="Node3D" parent="."]
+position = Vector3(-15.86, 0.0, -59.89)
+scale = Vector3(1.3207475784318832, 1.3207475784318832, 1.3207475784318832)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree1"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree1"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree2" type="Node3D" parent="."]
+position = Vector3(-38.48, 0.0, -34.1)
+scale = Vector3(1.0925511335300686, 1.0925511335300686, 1.0925511335300686)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree2"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree2"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree3" type="Node3D" parent="."]
+position = Vector3(-39.78, 0.0, -36.0)
+scale = Vector3(0.8299965267535879, 0.8299965267535879, 0.8299965267535879)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree3"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree3"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree4" type="Node3D" parent="."]
+position = Vector3(-5.97, 0.0, -65.32)
+scale = Vector3(0.8725704106750921, 0.8725704106750921, 0.8725704106750921)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree4"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree4"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree5" type="Node3D" parent="."]
+position = Vector3(-6.79, 0.0, -14.6)
+scale = Vector3(0.8990415689197165, 0.8990415689197165, 0.8990415689197165)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree5"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree5"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree6" type="Node3D" parent="."]
+position = Vector3(-24.91, 0.0, -27.96)
+scale = Vector3(1.5581671539656046, 1.5581671539656046, 1.5581671539656046)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree6"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree6"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree7" type="Node3D" parent="."]
+position = Vector3(6.94, 0.0, -43.42)
+scale = Vector3(1.581004084474336, 1.581004084474336, 1.581004084474336)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree7"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree7"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree8" type="Node3D" parent="."]
+position = Vector3(-40.81, 0.0, -12.48)
+scale = Vector3(1.031687429065341, 1.031687429065341, 1.031687429065341)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree8"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree8"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree9" type="Node3D" parent="."]
+position = Vector3(-32.02, 0.0, -62.11)
+scale = Vector3(1.0467854592815475, 1.0467854592815475, 1.0467854592815475)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree9"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree9"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree10" type="Node3D" parent="."]
+position = Vector3(28.45, 0.0, -57.89)
+scale = Vector3(1.265280130929973, 1.265280130929973, 1.265280130929973)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree10"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree10"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree11" type="Node3D" parent="."]
+position = Vector3(12.5, 0.0, -45.05)
+scale = Vector3(1.2381955725676463, 1.2381955725676463, 1.2381955725676463)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree11"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree11"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree12" type="Node3D" parent="."]
+position = Vector3(-39.35, 0.0, -66.01)
+scale = Vector3(0.9647669702554613, 0.9647669702554613, 0.9647669702554613)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree12"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree12"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree13" type="Node3D" parent="."]
+position = Vector3(16.24, 0.0, -41.35)
+scale = Vector3(1.0513177363014332, 1.0513177363014332, 1.0513177363014332)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree13"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree13"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree14" type="Node3D" parent="."]
+position = Vector3(7.7, 0.0, -39.64)
+scale = Vector3(1.039813597490946, 1.039813597490946, 1.039813597490946)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree14"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree14"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree15" type="Node3D" parent="."]
+position = Vector3(26.49, 0.0, -23.17)
+scale = Vector3(0.9952772085777224, 0.9952772085777224, 0.9952772085777224)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree15"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree15"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree16" type="Node3D" parent="."]
+position = Vector3(6.7, 0.0, -34.81)
+scale = Vector3(1.5001099964587432, 1.5001099964587432, 1.5001099964587432)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree16"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree16"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree17" type="Node3D" parent="."]
+position = Vector3(20.65, 0.0, -50.71)
+scale = Vector3(1.5841398779940659, 1.5841398779940659, 1.5841398779940659)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree17"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree17"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree18" type="Node3D" parent="."]
+position = Vector3(-34.37, 0.0, -41.99)
+scale = Vector3(1.4057127436521997, 1.4057127436521997, 1.4057127436521997)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree18"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree18"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree19" type="Node3D" parent="."]
+position = Vector3(-31.32, 0.0, -37.24)
+scale = Vector3(0.8313658056379502, 0.8313658056379502, 0.8313658056379502)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree19"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree19"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree20" type="Node3D" parent="."]
+position = Vector3(15.14, 0.0, -18.77)
+scale = Vector3(1.2584207522219073, 1.2584207522219073, 1.2584207522219073)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree20"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree20"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree21" type="Node3D" parent="."]
+position = Vector3(33.79, 0.0, -48.98)
+scale = Vector3(1.3562362930189273, 1.3562362930189273, 1.3562362930189273)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree21"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree21"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree22" type="Node3D" parent="."]
+position = Vector3(8.49, 0.0, -31.15)
+scale = Vector3(1.1649642650411305, 1.1649642650411305, 1.1649642650411305)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree22"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree22"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree23" type="Node3D" parent="."]
+position = Vector3(30.6, 0.0, -6.71)
+scale = Vector3(1.1792786699357156, 1.1792786699357156, 1.1792786699357156)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree23"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree23"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree24" type="Node3D" parent="."]
+position = Vector3(14.77, 0.0, -65.94)
+scale = Vector3(1.361193617043539, 1.361193617043539, 1.361193617043539)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree24"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree24"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree25" type="Node3D" parent="."]
+position = Vector3(13.24, 0.0, -3.46)
+scale = Vector3(1.457539829287772, 1.457539829287772, 1.457539829287772)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree25"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree25"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree26" type="Node3D" parent="."]
+position = Vector3(-19.39, 0.0, -44.15)
+scale = Vector3(1.3349221727073506, 1.3349221727073506, 1.3349221727073506)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree26"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree26"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree27" type="Node3D" parent="."]
+position = Vector3(-42.97, 0.0, -39.07)
+scale = Vector3(0.9344387031252357, 0.9344387031252357, 0.9344387031252357)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree27"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree27"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree28" type="Node3D" parent="."]
+position = Vector3(-34.46, 0.0, -66.05)
+scale = Vector3(1.4145863907780167, 1.4145863907780167, 1.4145863907780167)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree28"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree28"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree29" type="Node3D" parent="."]
+position = Vector3(-33.36, 0.0, -53.41)
+scale = Vector3(1.1127597625065817, 1.1127597625065817, 1.1127597625065817)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree29"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree29"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree30" type="Node3D" parent="."]
+position = Vector3(33.43, 0.0, -64.6)
+scale = Vector3(1.1593499207594649, 1.1593499207594649, 1.1593499207594649)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree30"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree30"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree31" type="Node3D" parent="."]
+position = Vector3(4.45, 0.0, -10.81)
+scale = Vector3(1.455423870268593, 1.455423870268593, 1.455423870268593)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree31"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree31"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree32" type="Node3D" parent="."]
+position = Vector3(32.76, 0.0, -51.35)
+scale = Vector3(1.132237213769359, 1.132237213769359, 1.132237213769359)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree32"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree32"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree33" type="Node3D" parent="."]
+position = Vector3(-12.71, 0.0, -10.76)
+scale = Vector3(1.566184963171193, 1.566184963171193, 1.566184963171193)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree33"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree33"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree34" type="Node3D" parent="."]
+position = Vector3(-31.42, 0.0, -58.19)
+scale = Vector3(0.9855654934556286, 0.9855654934556286, 0.9855654934556286)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree34"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree34"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree35" type="Node3D" parent="."]
+position = Vector3(-24.0, 0.0, -37.51)
+scale = Vector3(1.2712988029858046, 1.2712988029858046, 1.2712988029858046)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree35"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree35"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree36" type="Node3D" parent="."]
+position = Vector3(-21.35, 0.0, -69.73)
+scale = Vector3(1.1351572009002624, 1.1351572009002624, 1.1351572009002624)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree36"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree36"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree37" type="Node3D" parent="."]
+position = Vector3(-11.77, 0.0, -32.06)
+scale = Vector3(1.5624783404200764, 1.5624783404200764, 1.5624783404200764)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree37"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree37"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree38" type="Node3D" parent="."]
+position = Vector3(17.14, 0.0, -35.46)
+scale = Vector3(1.2940741995273022, 1.2940741995273022, 1.2940741995273022)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree38"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree38"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree39" type="Node3D" parent="."]
+position = Vector3(15.86, 0.0, -66.38)
+scale = Vector3(1.5196264080463617, 1.5196264080463617, 1.5196264080463617)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree39"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree39"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree40" type="Node3D" parent="."]
+position = Vector3(25.2, 0.0, -11.41)
+scale = Vector3(1.438298496957253, 1.438298496957253, 1.438298496957253)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree40"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree40"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree41" type="Node3D" parent="."]
+position = Vector3(-9.69, 0.0, -43.27)
+scale = Vector3(0.8828296749682595, 0.8828296749682595, 0.8828296749682595)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree41"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree41"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree42" type="Node3D" parent="."]
+position = Vector3(12.09, 0.0, -65.83)
+scale = Vector3(0.8538780926744199, 0.8538780926744199, 0.8538780926744199)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree42"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree42"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree43" type="Node3D" parent="."]
+position = Vector3(-26.21, 0.0, -59.13)
+scale = Vector3(1.072042921785875, 1.072042921785875, 1.072042921785875)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree43"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree43"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree44" type="Node3D" parent="."]
+position = Vector3(-40.27, 0.0, -69.98)
+scale = Vector3(0.9210119458235424, 0.9210119458235424, 0.9210119458235424)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree44"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree44"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree45" type="Node3D" parent="."]
+position = Vector3(-35.87, 0.0, -45.64)
+scale = Vector3(0.8204007093329166, 0.8204007093329166, 0.8204007093329166)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree45"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree45"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree46" type="Node3D" parent="."]
+position = Vector3(33.69, 0.0, -28.86)
+scale = Vector3(0.9188403882647131, 0.9188403882647131, 0.9188403882647131)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree46"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree46"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree47" type="Node3D" parent="."]
+position = Vector3(-22.3, 0.0, -46.72)
+scale = Vector3(1.091330751622626, 1.091330751622626, 1.091330751622626)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree47"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree47"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree48" type="Node3D" parent="."]
+position = Vector3(-33.94, 0.0, -13.12)
+scale = Vector3(1.5944821773637712, 1.5944821773637712, 1.5944821773637712)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree48"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree48"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree49" type="Node3D" parent="."]
+position = Vector3(-3.06, 0.0, -37.58)
+scale = Vector3(0.8687077292449326, 0.8687077292449326, 0.8687077292449326)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree49"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree49"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree50" type="Node3D" parent="."]
+position = Vector3(-35.8, 0.0, -47.04)
+scale = Vector3(1.0118055133737442, 1.0118055133737442, 1.0118055133737442)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree50"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree50"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree51" type="Node3D" parent="."]
+position = Vector3(29.6, 0.0, -59.18)
+scale = Vector3(0.8184765768361986, 0.8184765768361986, 0.8184765768361986)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree51"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree51"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree52" type="Node3D" parent="."]
+position = Vector3(40.59, 0.0, -34.61)
+scale = Vector3(0.9172820311192726, 0.9172820311192726, 0.9172820311192726)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree52"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree52"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree53" type="Node3D" parent="."]
+position = Vector3(3.89, 0.0, -68.19)
+scale = Vector3(1.2224875527506454, 1.2224875527506454, 1.2224875527506454)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree53"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree53"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree54" type="Node3D" parent="."]
+position = Vector3(43.07, 0.0, -12.16)
+scale = Vector3(1.3569574287262416, 1.3569574287262416, 1.3569574287262416)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree54"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree54"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree55" type="Node3D" parent="."]
+position = Vector3(-21.5, 0.0, -45.43)
+scale = Vector3(0.933633627627469, 0.933633627627469, 0.933633627627469)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree55"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree55"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree56" type="Node3D" parent="."]
+position = Vector3(24.47, 0.0, -34.32)
+scale = Vector3(1.4232439130705419, 1.4232439130705419, 1.4232439130705419)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree56"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree56"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree57" type="Node3D" parent="."]
+position = Vector3(-15.33, 0.0, -55.06)
+scale = Vector3(1.449208997418876, 1.449208997418876, 1.449208997418876)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree57"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree57"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree58" type="Node3D" parent="."]
+position = Vector3(43.64, 0.0, -12.87)
+scale = Vector3(1.444862867828534, 1.444862867828534, 1.444862867828534)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree58"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree58"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree59" type="Node3D" parent="."]
+position = Vector3(28.65, 0.0, -20.43)
+scale = Vector3(0.9813915920252679, 0.9813915920252679, 0.9813915920252679)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree59"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree59"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree60" type="Node3D" parent="."]
+position = Vector3(1.59, 0.0, -46.18)
+scale = Vector3(0.8231841205930923, 0.8231841205930923, 0.8231841205930923)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree60"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree60"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree61" type="Node3D" parent="."]
+position = Vector3(-42.49, 0.0, -51.28)
+scale = Vector3(1.0073394906142052, 1.0073394906142052, 1.0073394906142052)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree61"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree61"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree62" type="Node3D" parent="."]
+position = Vector3(17.33, 0.0, -5.91)
+scale = Vector3(1.157782142213379, 1.157782142213379, 1.157782142213379)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree62"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree62"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree63" type="Node3D" parent="."]
+position = Vector3(39.33, 0.0, -3.8)
+scale = Vector3(1.5640005050570667, 1.5640005050570667, 1.5640005050570667)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree63"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree63"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree64" type="Node3D" parent="."]
+position = Vector3(-12.18, 0.0, -55.23)
+scale = Vector3(0.9814766613845824, 0.9814766613845824, 0.9814766613845824)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree64"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree64"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree65" type="Node3D" parent="."]
+position = Vector3(-27.3, 0.0, -56.31)
+scale = Vector3(1.2992531179502547, 1.2992531179502547, 1.2992531179502547)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree65"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree65"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree66" type="Node3D" parent="."]
+position = Vector3(36.03, 0.0, -13.69)
+scale = Vector3(1.1835787410092307, 1.1835787410092307, 1.1835787410092307)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree66"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree66"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree67" type="Node3D" parent="."]
+position = Vector3(13.77, 0.0, -16.42)
+scale = Vector3(0.8678227891603041, 0.8678227891603041, 0.8678227891603041)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree67"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree67"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree68" type="Node3D" parent="."]
+position = Vector3(14.45, 0.0, -9.04)
+scale = Vector3(1.425842307278472, 1.425842307278472, 1.425842307278472)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree68"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree68"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree69" type="Node3D" parent="."]
+position = Vector3(22.51, 0.0, -37.97)
+scale = Vector3(0.9428173746700589, 0.9428173746700589, 0.9428173746700589)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree69"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree69"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree70" type="Node3D" parent="."]
+position = Vector3(26.02, 0.0, -47.72)
+scale = Vector3(1.440658855117353, 1.440658855117353, 1.440658855117353)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree70"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree70"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree71" type="Node3D" parent="."]
+position = Vector3(42.45, 0.0, -43.48)
+scale = Vector3(1.1211094542941613, 1.1211094542941613, 1.1211094542941613)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree71"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree71"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree72" type="Node3D" parent="."]
+position = Vector3(40.21, 0.0, -21.44)
+scale = Vector3(0.9360029279775164, 0.9360029279775164, 0.9360029279775164)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree72"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree72"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree73" type="Node3D" parent="."]
+position = Vector3(-33.57, 0.0, -59.87)
+scale = Vector3(1.5238816765865915, 1.5238816765865915, 1.5238816765865915)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree73"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree73"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree74" type="Node3D" parent="."]
+position = Vector3(27.59, 0.0, -60.21)
+scale = Vector3(1.4612083828203097, 1.4612083828203097, 1.4612083828203097)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree74"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree74"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree75" type="Node3D" parent="."]
+position = Vector3(43.23, 0.0, -25.96)
+scale = Vector3(1.0803260097260023, 1.0803260097260023, 1.0803260097260023)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree75"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree75"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree76" type="Node3D" parent="."]
+position = Vector3(4.38, 0.0, -61.22)
+scale = Vector3(0.8113943505248845, 0.8113943505248845, 0.8113943505248845)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree76"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree76"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree77" type="Node3D" parent="."]
+position = Vector3(42.38, 0.0, -26.47)
+scale = Vector3(1.2212648376792445, 1.2212648376792445, 1.2212648376792445)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree77"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree77"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree78" type="Node3D" parent="."]
+position = Vector3(39.03, 0.0, -40.93)
+scale = Vector3(1.4973943423915235, 1.4973943423915235, 1.4973943423915235)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree78"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree78"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree79" type="Node3D" parent="."]
+position = Vector3(29.35, 0.0, -55.86)
+scale = Vector3(1.0014678490923632, 1.0014678490923632, 1.0014678490923632)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree79"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree79"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree80" type="Node3D" parent="."]
+position = Vector3(-18.63, 0.0, -53.88)
+scale = Vector3(1.2691497345327694, 1.2691497345327694, 1.2691497345327694)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree80"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree80"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree81" type="Node3D" parent="."]
+position = Vector3(-21.66, 0.0, -41.93)
+scale = Vector3(0.9048589412027868, 0.9048589412027868, 0.9048589412027868)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree81"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree81"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree82" type="Node3D" parent="."]
+position = Vector3(36.9, 0.0, -46.3)
+scale = Vector3(1.166528789177387, 1.166528789177387, 1.166528789177387)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree82"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree82"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree83" type="Node3D" parent="."]
+position = Vector3(7.5, 0.0, -9.41)
+scale = Vector3(1.1365026165672523, 1.1365026165672523, 1.1365026165672523)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree83"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree83"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree84" type="Node3D" parent="."]
+position = Vector3(37.59, 0.0, -36.39)
+scale = Vector3(1.2254599699487472, 1.2254599699487472, 1.2254599699487472)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree84"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree84"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree85" type="Node3D" parent="."]
+position = Vector3(2.12, 0.0, -68.75)
+scale = Vector3(1.1520999299079548, 1.1520999299079548, 1.1520999299079548)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree85"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree85"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree86" type="Node3D" parent="."]
+position = Vector3(-28.52, 0.0, -69.74)
+scale = Vector3(1.4393363603937774, 1.4393363603937774, 1.4393363603937774)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree86"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree86"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree87" type="Node3D" parent="."]
+position = Vector3(-29.49, 0.0, -38.28)
+scale = Vector3(1.3801546163579024, 1.3801546163579024, 1.3801546163579024)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree87"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree87"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree88" type="Node3D" parent="."]
+position = Vector3(5.08, 0.0, -48.16)
+scale = Vector3(1.2146789701624296, 1.2146789701624296, 1.2146789701624296)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree88"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree88"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree89" type="Node3D" parent="."]
+position = Vector3(4.99, 0.0, -17.45)
+scale = Vector3(0.8848875336839427, 0.8848875336839427, 0.8848875336839427)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree89"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree89"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree90" type="Node3D" parent="."]
+position = Vector3(5.43, 0.0, -53.35)
+scale = Vector3(1.0215336563718254, 1.0215336563718254, 1.0215336563718254)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree90"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree90"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree91" type="Node3D" parent="."]
+position = Vector3(24.5, 0.0, -35.98)
+scale = Vector3(1.249383509325181, 1.249383509325181, 1.249383509325181)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree91"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree91"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree92" type="Node3D" parent="."]
+position = Vector3(23.4, 0.0, -8.86)
+scale = Vector3(1.1545987148619512, 1.1545987148619512, 1.1545987148619512)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree92"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree92"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree93" type="Node3D" parent="."]
+position = Vector3(10.13, 0.0, -36.13)
+scale = Vector3(1.2097291779482555, 1.2097291779482555, 1.2097291779482555)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree93"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree93"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree94" type="Node3D" parent="."]
+position = Vector3(17.35, 0.0, -39.69)
+scale = Vector3(1.2266283500633368, 1.2266283500633368, 1.2266283500633368)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree94"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree94"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree95" type="Node3D" parent="."]
+position = Vector3(17.93, 0.0, -11.27)
+scale = Vector3(1.5537444706428607, 1.5537444706428607, 1.5537444706428607)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree95"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree95"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree96" type="Node3D" parent="."]
+position = Vector3(-21.64, 0.0, -32.51)
+scale = Vector3(1.554613627210787, 1.554613627210787, 1.554613627210787)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree96"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree96"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree97" type="Node3D" parent="."]
+position = Vector3(30.6, 0.0, -60.81)
+scale = Vector3(0.8972975635073446, 0.8972975635073446, 0.8972975635073446)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree97"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree97"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree98" type="Node3D" parent="."]
+position = Vector3(-5.21, 0.0, -65.14)
+scale = Vector3(0.9925110067626159, 0.9925110067626159, 0.9925110067626159)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree98"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree98"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree99" type="Node3D" parent="."]
+position = Vector3(-38.42, 0.0, -25.15)
+scale = Vector3(1.4271488137385242, 1.4271488137385242, 1.4271488137385242)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree99"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree99"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree100" type="Node3D" parent="."]
+position = Vector3(35.73, 0.0, -59.65)
+scale = Vector3(1.372895906230557, 1.372895906230557, 1.372895906230557)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree100"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree100"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree101" type="Node3D" parent="."]
+position = Vector3(14.42, 0.0, -60.42)
+scale = Vector3(1.5062662669256603, 1.5062662669256603, 1.5062662669256603)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree101"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree101"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree102" type="Node3D" parent="."]
+position = Vector3(42.08, 0.0, -55.29)
+scale = Vector3(1.5620033031351892, 1.5620033031351892, 1.5620033031351892)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree102"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree102"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree103" type="Node3D" parent="."]
+position = Vector3(-9.16, 0.0, -37.35)
+scale = Vector3(1.5918971637954293, 1.5918971637954293, 1.5918971637954293)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree103"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree103"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree104" type="Node3D" parent="."]
+position = Vector3(29.92, 0.0, -59.18)
+scale = Vector3(1.1452174543981113, 1.1452174543981113, 1.1452174543981113)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree104"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree104"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree105" type="Node3D" parent="."]
+position = Vector3(1.4, 0.0, -47.28)
+scale = Vector3(0.956595732907145, 0.956595732907145, 0.956595732907145)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree105"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree105"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree106" type="Node3D" parent="."]
+position = Vector3(-16.33, 0.0, -21.62)
+scale = Vector3(0.8155863424419145, 0.8155863424419145, 0.8155863424419145)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree106"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree106"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree107" type="Node3D" parent="."]
+position = Vector3(4.86, 0.0, -40.49)
+scale = Vector3(0.8144655846616301, 0.8144655846616301, 0.8144655846616301)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree107"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree107"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree108" type="Node3D" parent="."]
+position = Vector3(-15.17, 0.0, -28.2)
+scale = Vector3(1.2098098275707645, 1.2098098275707645, 1.2098098275707645)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree108"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree108"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree109" type="Node3D" parent="."]
+position = Vector3(-39.21, 0.0, -4.0)
+scale = Vector3(1.4306904448780648, 1.4306904448780648, 1.4306904448780648)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree109"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree109"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree110" type="Node3D" parent="."]
+position = Vector3(42.45, 0.0, -62.98)
+scale = Vector3(1.0124514178748159, 1.0124514178748159, 1.0124514178748159)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree110"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree110"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree111" type="Node3D" parent="."]
+position = Vector3(-41.44, 0.0, -17.81)
+scale = Vector3(1.0163568780170473, 1.0163568780170473, 1.0163568780170473)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree111"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree111"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree112" type="Node3D" parent="."]
+position = Vector3(-33.34, 0.0, -41.71)
+scale = Vector3(1.5291310529468873, 1.5291310529468873, 1.5291310529468873)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree112"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree112"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree113" type="Node3D" parent="."]
+position = Vector3(28.71, 0.0, -52.67)
+scale = Vector3(0.9194943579232626, 0.9194943579232626, 0.9194943579232626)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree113"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree113"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree114" type="Node3D" parent="."]
+position = Vector3(37.73, 0.0, -31.77)
+scale = Vector3(1.3603339572372943, 1.3603339572372943, 1.3603339572372943)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree114"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree114"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree115" type="Node3D" parent="."]
+position = Vector3(-36.95, 0.0, -66.15)
+scale = Vector3(1.3505644570788387, 1.3505644570788387, 1.3505644570788387)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree115"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree115"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree116" type="Node3D" parent="."]
+position = Vector3(-6.72, 0.0, -65.15)
+scale = Vector3(1.5506797672321304, 1.5506797672321304, 1.5506797672321304)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree116"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree116"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree117" type="Node3D" parent="."]
+position = Vector3(12.1, 0.0, -16.29)
+scale = Vector3(0.8669940209876145, 0.8669940209876145, 0.8669940209876145)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree117"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree117"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree118" type="Node3D" parent="."]
+position = Vector3(32.06, 0.0, -65.54)
+scale = Vector3(1.4902199752430771, 1.4902199752430771, 1.4902199752430771)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree118"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree118"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree119" type="Node3D" parent="."]
+position = Vector3(-4.16, 0.0, -47.28)
+scale = Vector3(1.2424512947664281, 1.2424512947664281, 1.2424512947664281)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree119"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree119"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree120" type="Node3D" parent="."]
+position = Vector3(38.4, 0.0, -52.05)
+scale = Vector3(0.9033798399162631, 0.9033798399162631, 0.9033798399162631)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree120"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree120"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree121" type="Node3D" parent="."]
+position = Vector3(2.42, 0.0, -54.02)
+scale = Vector3(0.8875611720634271, 0.8875611720634271, 0.8875611720634271)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree121"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree121"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree122" type="Node3D" parent="."]
+position = Vector3(-30.47, 0.0, -66.62)
+scale = Vector3(0.9614145990148001, 0.9614145990148001, 0.9614145990148001)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree122"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree122"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree123" type="Node3D" parent="."]
+position = Vector3(-16.92, 0.0, -49.56)
+scale = Vector3(1.407598603998849, 1.407598603998849, 1.407598603998849)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree123"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree123"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree124" type="Node3D" parent="."]
+position = Vector3(-18.9, 0.0, -36.49)
+scale = Vector3(0.942319907370343, 0.942319907370343, 0.942319907370343)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree124"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree124"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree125" type="Node3D" parent="."]
+position = Vector3(-13.77, 0.0, -68.78)
+scale = Vector3(1.0003590049561821, 1.0003590049561821, 1.0003590049561821)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree125"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree125"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree126" type="Node3D" parent="."]
+position = Vector3(-43.62, 0.0, -20.88)
+scale = Vector3(1.240839302409003, 1.240839302409003, 1.240839302409003)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree126"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree126"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree127" type="Node3D" parent="."]
+position = Vector3(-27.95, 0.0, -38.19)
+scale = Vector3(1.5477142718258832, 1.5477142718258832, 1.5477142718258832)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree127"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree127"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree128" type="Node3D" parent="."]
+position = Vector3(-35.43, 0.0, -15.13)
+scale = Vector3(1.145742068627533, 1.145742068627533, 1.145742068627533)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree128"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree128"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree129" type="Node3D" parent="."]
+position = Vector3(-0.45, 0.0, -14.08)
+scale = Vector3(1.1144688604492687, 1.1144688604492687, 1.1144688604492687)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree129"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree129"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree130" type="Node3D" parent="."]
+position = Vector3(0.6, 0.0, -23.92)
+scale = Vector3(1.5859524323318377, 1.5859524323318377, 1.5859524323318377)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree130"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree130"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree131" type="Node3D" parent="."]
+position = Vector3(-14.16, 0.0, -14.24)
+scale = Vector3(1.3653803213169824, 1.3653803213169824, 1.3653803213169824)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree131"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree131"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree132" type="Node3D" parent="."]
+position = Vector3(12.24, 0.0, -42.89)
+scale = Vector3(1.0780417441241856, 1.0780417441241856, 1.0780417441241856)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree132"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree132"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree133" type="Node3D" parent="."]
+position = Vector3(-40.11, 0.0, -61.3)
+scale = Vector3(0.856578252467205, 0.856578252467205, 0.856578252467205)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree133"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree133"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree134" type="Node3D" parent="."]
+position = Vector3(21.68, 0.0, -52.88)
+scale = Vector3(0.9305972162211007, 0.9305972162211007, 0.9305972162211007)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree134"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree134"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree135" type="Node3D" parent="."]
+position = Vector3(-37.4, 0.0, -13.63)
+scale = Vector3(1.4964302569981986, 1.4964302569981986, 1.4964302569981986)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree135"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree135"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree136" type="Node3D" parent="."]
+position = Vector3(15.35, 0.0, -51.11)
+scale = Vector3(0.9937703471939893, 0.9937703471939893, 0.9937703471939893)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree136"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree136"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree137" type="Node3D" parent="."]
+position = Vector3(-18.62, 0.0, -39.22)
+scale = Vector3(0.9260263518633646, 0.9260263518633646, 0.9260263518633646)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree137"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree137"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree138" type="Node3D" parent="."]
+position = Vector3(-4.88, 0.0, -52.36)
+scale = Vector3(1.5694292266900907, 1.5694292266900907, 1.5694292266900907)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree138"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree138"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Tree139" type="Node3D" parent="."]
+position = Vector3(42.54, 0.0, -33.35)
+scale = Vector3(0.9955571951535149, 0.9955571951535149, 0.9955571951535149)
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree139"]
+position = Vector3(0.0, 0.6, 0.0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Tree139"]
+position = Vector3(0.0, 2.8, 0.0)
+mesh = SubResource("CrownMesh")
+
+[node name="Camera" type="Camera3D" parent="."]
+position = Vector3(0.0, 2.2, 6.0)
+rotation_degrees = Vector3(-2.0, 0.0, 0.0)
+fov = 55.0
+far = 150.0
+script = ExtResource("1")

@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://vfx/slash.gd" id="1"]
+[ext_resource type="Shader" path="res://vfx/slash.gdshader" id="2"]
+[ext_resource type="Shader" path="res://vfx/flare.gdshader" id="3"]
+
+[sub_resource type="FastNoiseLite" id="Noise"]
+frequency = 0.025
+
+[sub_resource type="NoiseTexture2D" id="NoiseTex"]
+width = 128
+height = 128
+seamless = true
+noise = SubResource("Noise")
+
+[sub_resource type="ShaderMaterial" id="SlashMat"]
+shader = ExtResource("2")
+shader_parameter/progress = 1.0
+shader_parameter/fade = 1.0
+shader_parameter/noise = SubResource("NoiseTex")
+shader_parameter/sweep = 2.8
+
+[sub_resource type="PlaneMesh" id="ArcMesh"]
+size = Vector2(3.2, 3.2)
+
+[sub_resource type="ShaderMaterial" id="SparkMat"]
+render_priority = 2
+shader = ExtResource("3")
+shader_parameter/color = Color(1, 0.6, 0.25, 1.0)
+shader_parameter/ray_width = 0.03
+
+[sub_resource type="Gradient" id="SparkLife"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 0.4, 0.1, 0)
+
+[sub_resource type="QuadMesh" id="SparkQuad"]
+material = SubResource("SparkMat")
+size = Vector2(0.32, 0.32)
+
+[sub_resource type="Curve" id="Shrink"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="Slash" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Arc" type="MeshInstance3D" parent="."]
+mesh = SubResource("ArcMesh")
+material_override = SubResource("SlashMat")
+position = Vector3(0.0, 1.0, 0.0)
+cast_shadow = 0
+
+[node name="Tip" type="Node3D" parent="Arc"]
+
+[node name="Sparks" type="CPUParticles3D" parent="Arc/Tip"]
+emitting = false
+one_shot = false
+explosiveness = 0.0
+cast_shadow = 0
+amount = 40
+lifetime = 0.35
+local_coords = false
+mesh = SubResource("SparkQuad")
+spread = 180.0
+gravity = Vector3(0.0, -4.0, 0.0)
+initial_velocity_min = 0.5
+initial_velocity_max = 2.0
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_curve = SubResource("Shrink")
+color_ramp = SubResource("SparkLife")
